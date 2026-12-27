@@ -35,7 +35,9 @@ PHPStan is configured at `max`. Set `AXOLOTL_PM_DIR` to a checkout of the target
 AXOLOTL_PM_DIR=/path/to/Axolotl-PM /path/to/phpstan analyse -c phpstan.neon
 ```
 
-The target-server analysis reported 84 inherited findings, down from 108 on the original source. The boot probe and Golem scenario cover selected behavior. A real Bedrock client connection and all editing commands remain unverified. Block conversion uses the bundled data and its version fallback where an exact mapping is unavailable. Automatic data downloads are controlled by `download-data` in the plugin configuration.
+Run `php tests/conversion-data.php` with the same `AXOLOTL_PM_DIR` to validate the bundled conversion and rotation data.
+
+The boot probe and Golem scenario cover selected behavior. A real Bedrock client connection and all editing commands remain unverified. Block conversion uses the bundled data and its version fallback where an exact mapping is unavailable. Automatic data downloads are controlled by `download-data` in the plugin configuration.
 
 ## Features
 
