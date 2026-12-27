@@ -3,6 +3,19 @@
 namespace platz1de\EasyEdit\selection\identifier;
 
 use InvalidArgumentException;
+use platz1de\EasyEdit\selection\BinaryBlockListStream;
+use platz1de\EasyEdit\selection\Cone;
+use platz1de\EasyEdit\selection\Cube;
+use platz1de\EasyEdit\selection\Cylinder;
+use platz1de\EasyEdit\selection\DynamicBlockListSelection;
+use platz1de\EasyEdit\selection\Ellipsoid;
+use platz1de\EasyEdit\selection\LinearSelection;
+use platz1de\EasyEdit\selection\NonSavingBlockListSelection;
+use platz1de\EasyEdit\selection\Pyramid;
+use platz1de\EasyEdit\selection\Sphere;
+use platz1de\EasyEdit\selection\StaticBlockListSelection;
+use platz1de\EasyEdit\selection\Torus;
+use UnexpectedValueException;
 use platz1de\EasyEdit\utils\ExtendedBinaryStream;
 
 class SelectionSerializer
@@ -23,7 +36,23 @@ class SelectionSerializer
 		 * @var class-string<SelectionIdentifier> $class
 		 */
 		$class = $stream->getString();
-		return $class::fastDeserialize($stream->getString());
+		$payload = $stream->getString();
+		return match ($class) {
+			BinaryBlockListStream::class => BinaryBlockListStream::fastDeserialize($payload),
+			Cone::class => Cone::fastDeserialize($payload),
+			Cube::class => Cube::fastDeserialize($payload),
+			Cylinder::class => Cylinder::fastDeserialize($payload),
+			DynamicBlockListSelection::class => DynamicBlockListSelection::fastDeserialize($payload),
+			Ellipsoid::class => Ellipsoid::fastDeserialize($payload),
+			LinearSelection::class => LinearSelection::fastDeserialize($payload),
+			NonSavingBlockListSelection::class => NonSavingBlockListSelection::fastDeserialize($payload),
+			Pyramid::class => Pyramid::fastDeserialize($payload),
+			Sphere::class => Sphere::fastDeserialize($payload),
+			StaticBlockListSelection::class => StaticBlockListSelection::fastDeserialize($payload),
+			Torus::class => Torus::fastDeserialize($payload),
+			StoredSelectionIdentifier::class => StoredSelectionIdentifier::fastDeserialize($payload),
+			default => throw new UnexpectedValueException("Unknown selection identifier $class")
+		};
 	}
 
 	/**
