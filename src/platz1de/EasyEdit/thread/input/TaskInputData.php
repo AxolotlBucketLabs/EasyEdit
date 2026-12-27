@@ -10,12 +10,12 @@ use platz1de\EasyEdit\utils\ExtendedBinaryStream;
 class TaskInputData extends InputData
 {
 	/**
-	 * @var ExecutableTask<TaskResult>
+	 * @var ExecutableTask<*>
 	 */
 	private ExecutableTask $task;
 
 	/**
-	 * @param ExecutableTask<TaskResult> $task
+	 * @param ExecutableTask<*> $task
 	 */
 	public static function fromTask(ExecutableTask $task): void
 	{

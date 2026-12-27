@@ -62,15 +62,15 @@ class ThreadStats extends ThreadSafe
 			$newStatus = self::STATUS_WAITING;
 		}
 		if ($newStatus !== null) {
-			$this->synchronized(function ($status): void {
-				$this->status = $status;
-			}, $newStatus);
+			$this->synchronized(function () use ($newStatus): void {
+				$this->status = $newStatus;
+			});
 		}
 		$this->updateMemory();
 	}
 
 	/**
-	 * @param ExecutableTask<TaskResult> $task
+	 * @param ExecutableTask<*> $task
 	 */
 	public function startTask(ExecutableTask $task): void
 	{

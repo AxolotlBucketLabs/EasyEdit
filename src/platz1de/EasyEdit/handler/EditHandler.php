@@ -15,7 +15,7 @@ use UnexpectedValueException;
 class EditHandler
 {
 	/**
-	 * @var TaskResultPromise<TaskResult>[]
+	 * @var TaskResultPromise<*>[]
 	 */
 	private static array $promises = [];
 	/**

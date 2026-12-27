@@ -26,7 +26,7 @@ class BlockStateTranslationManager
 	 * @param BlockStateData[] $states
 	 * @param bool             $suppress Suppress invalid block state exceptions
 	 * @param bool             $full Return full block state data
-	 * @return int[]
+	 * @return array<int, int>
 	 * @throws CancelException
 	 */
 	public static function requestRuntimeId(array $states, bool $suppress = false, bool $full = false): array
@@ -36,20 +36,23 @@ class BlockStateTranslationManager
 		while (self::waitingForResponse()) {
 			EditThread::getInstance()->waitForData();
 		}
-		/** @var BlockInputData $request */
-		$request = self::$request;
+		$request = self::takeResponse();
 		if (!$request->isRuntime()) {
 			throw new BlockStateSerializeException("Expected runtime id, got block state");
 		}
-		/** @var int[] $res */
-		$res = $request->getStates();
-		self::$request = null;
+		$res = [];
+		foreach ($request->getStates() as $key => $state) {
+			if (!is_int($key) || !is_int($state)) {
+				throw new BlockStateSerializeException("Invalid runtime ID response");
+			}
+			$res[$key] = $state;
+		}
 		return $res;
 	}
 
 	/**
 	 * @param int[] $ids
-	 * @return BlockStateData[]
+	 * @return array<int, BlockStateData>
 	 * @throws CancelException
 	 */
 	public static function requestBlockState(array $ids): array
@@ -59,15 +62,25 @@ class BlockStateTranslationManager
 		while (self::waitingForResponse()) {
 			EditThread::getInstance()->waitForData();
 		}
-		/** @var BlockInputData $request */
-		$request = self::$request;
+		$request = self::takeResponse();
 		if ($request->isRuntime()) {
 			throw new BlockStateSerializeException("Expected block state, got runtime id");
 		}
-		/** @var BlockStateData[] $res */
-		$res = $request->getStates();
-		self::$request = null;
+		$res = [];
+		foreach ($request->getStates() as $key => $state) {
+			if (!is_int($key) || !$state instanceof BlockStateData) {
+				throw new BlockStateSerializeException("Invalid block state response");
+			}
+			$res[$key] = $state;
+		}
 		return $res;
+	}
+
+	private static function takeResponse(): BlockInputData
+	{
+		$request = self::$request ?? throw new BlockStateSerializeException("Missing block state response");
+		self::$request = null;
+		return $request;
 	}
 
 	public static function handleBlockResponse(BlockInputData $input): void

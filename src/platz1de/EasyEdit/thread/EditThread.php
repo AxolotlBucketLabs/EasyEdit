@@ -143,6 +143,9 @@ class EditThread extends Thread
 				unset($this->inputData);
 				return $input;
 			});
+			if (!is_string($input)) {
+				throw new \UnexpectedValueException("Invalid thread input");
+			}
 			$stream = new ExtendedBinaryStream($input);
 
 			while (!$stream->feof()) {
@@ -161,6 +164,9 @@ class EditThread extends Thread
 				unset($this->outputData);
 				return $output;
 			});
+			if (!is_string($output)) {
+				throw new \UnexpectedValueException("Invalid thread output");
+			}
 			$stream = new ExtendedBinaryStream($output);
 
 			while (!$stream->feof()) {
