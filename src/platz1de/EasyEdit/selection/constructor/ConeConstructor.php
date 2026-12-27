@@ -72,8 +72,8 @@ class ConeConstructor extends ShapeConstructor
 		$max = $min->add(15, World::Y_MAX - World::Y_MIN - 1, 15);
 		
 		// Check if the chunk intersects with the cone's bounding box
-		$coneMin = $this->position->add(-$this->radius, 0, -$this->radius);
-		$coneMax = $this->position->add($this->radius, $this->height - 1, $this->radius);
+		$coneMin = $this->position->add((int) floor(-$this->radius), 0, (int) floor(-$this->radius));
+		$coneMax = $this->position->add((int) ceil($this->radius), $this->height - 1, (int) ceil($this->radius));
 		
 		return $min->x <= $coneMax->x && $max->x >= $coneMin->x &&
 			   $min->y <= $coneMax->y && $max->y >= $coneMin->y &&
