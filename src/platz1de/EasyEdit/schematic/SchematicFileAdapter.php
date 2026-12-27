@@ -37,7 +37,7 @@ class SchematicFileAdapter
 		$file = null;
 		$usedParser = null;
 		if (is_file($path)) {
-			$extension = pathinfo($path, PATHINFO_EXTENSION);
+			$extension = "." . strtolower(pathinfo($path, PATHINFO_EXTENSION));
 			if (isset(self::$knownExtensions[$extension])) {
 				$file = $path;
 				$usedParser = self::$knownExtensions[$extension];
