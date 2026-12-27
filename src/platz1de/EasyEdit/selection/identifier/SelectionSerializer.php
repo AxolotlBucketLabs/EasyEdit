@@ -9,12 +9,14 @@ use platz1de\EasyEdit\selection\Cube;
 use platz1de\EasyEdit\selection\Cylinder;
 use platz1de\EasyEdit\selection\DynamicBlockListSelection;
 use platz1de\EasyEdit\selection\Ellipsoid;
+use platz1de\EasyEdit\selection\ExpandingStaticBlockListSelection;
 use platz1de\EasyEdit\selection\LinearSelection;
 use platz1de\EasyEdit\selection\NonSavingBlockListSelection;
 use platz1de\EasyEdit\selection\Pyramid;
 use platz1de\EasyEdit\selection\Sphere;
 use platz1de\EasyEdit\selection\StaticBlockListSelection;
 use platz1de\EasyEdit\selection\Torus;
+use platz1de\EasyEdit\selection\VerticalStaticBlockListSelection;
 use UnexpectedValueException;
 use platz1de\EasyEdit\utils\ExtendedBinaryStream;
 
@@ -44,12 +46,14 @@ class SelectionSerializer
 			Cylinder::class => Cylinder::fastDeserialize($payload),
 			DynamicBlockListSelection::class => DynamicBlockListSelection::fastDeserialize($payload),
 			Ellipsoid::class => Ellipsoid::fastDeserialize($payload),
+			ExpandingStaticBlockListSelection::class => ExpandingStaticBlockListSelection::fastDeserialize($payload),
 			LinearSelection::class => LinearSelection::fastDeserialize($payload),
 			NonSavingBlockListSelection::class => NonSavingBlockListSelection::fastDeserialize($payload),
 			Pyramid::class => Pyramid::fastDeserialize($payload),
 			Sphere::class => Sphere::fastDeserialize($payload),
 			StaticBlockListSelection::class => StaticBlockListSelection::fastDeserialize($payload),
 			Torus::class => Torus::fastDeserialize($payload),
+			VerticalStaticBlockListSelection::class => VerticalStaticBlockListSelection::fastDeserialize($payload),
 			StoredSelectionIdentifier::class => StoredSelectionIdentifier::fastDeserialize($payload),
 			default => throw new UnexpectedValueException("Unknown selection identifier $class")
 		};
