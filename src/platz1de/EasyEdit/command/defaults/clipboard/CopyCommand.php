@@ -65,4 +65,16 @@ class CopyCommand extends EasyEditCommand
 			"remove" => new SingularCommandFlag("remove", [], "r")
 		];
 	}
+
+	/**
+	 * @return CommandFlag[]
+	 */
+	protected function getCompletionFlags(Session $session): array
+	{
+		return [
+			"center" => VectorCommandFlag::with(OffGridBlockVector::zero(), "relative", [], "c"),
+			"position" => VectorCommandFlag::default(OffGridBlockVector::zero(), "relative", [], "p"),
+			"remove" => new SingularCommandFlag("remove", [], "r")
+		];
+	}
 }

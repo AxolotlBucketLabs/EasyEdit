@@ -60,8 +60,12 @@ final class CommandCompletionListener
 						$command->getDescription() !== $commandData->description) {
 						continue;
 					}
-					$commandData->overloads = $command->getCompletionOverloads(SessionManager::get($player));
-					$updated = true;
+					try {
+						$commandData->overloads = $command->getCompletionOverloads(SessionManager::get($player));
+						$updated = true;
+					} catch (Throwable $error) {
+						EasyEdit::getInstance()->getLogger()->debug("Could not update suggestions for " . $commandData->name . ": " . $error->getMessage());
+					}
 				}
 				if ($updated) {
 					$packets[$index] = AvailableCommandsPacketAssembler::assemble($data->commandData, [], []);

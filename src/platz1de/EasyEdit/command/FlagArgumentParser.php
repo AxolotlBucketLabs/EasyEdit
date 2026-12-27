@@ -26,7 +26,15 @@ trait FlagArgumentParser
 	 */
 	public function getCompletionOverloads(Session $session): array
 	{
-		return CommandCompletion::build(get_class($this), $this->flagOrder, $this->getKnownFlags($session));
+		return CommandCompletion::build(get_class($this), $this->flagOrder, $this->getCompletionFlags($session));
+	}
+
+	/**
+	 * @return CommandFlag[]
+	 */
+	protected function getCompletionFlags(Session $session): array
+	{
+		return $this->getKnownFlags($session);
 	}
 
 	/**

@@ -36,9 +36,19 @@ class OverlayCommand extends AliasedPatternCommand
 	 */
 	public function getKnownFlags(Session $session): array
 	{
+		$flags = $this->getCompletionFlags($session);
+		$flags["block"] = BlockCommandFlag::default(MaskedBlockGroup::inverted(HeightMapCache::getIgnore()), "block", [], "b");
+		return $flags;
+	}
+
+	/**
+	 * @return CommandFlag[]
+	 */
+	protected function getCompletionFlags(Session $session): array
+	{
 		return [
 			"pattern" => new PatternCommandFlag("pattern", [], "p"),
-			"block" => BlockCommandFlag::default(MaskedBlockGroup::inverted(HeightMapCache::getIgnore()), "block", [], "b"),
+			"block" => new BlockCommandFlag("block", [], "b"),
 		];
 	}
 }
