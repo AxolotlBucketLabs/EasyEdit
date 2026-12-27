@@ -28,8 +28,10 @@ class LegacyBlockIdConvertor
 		try {
 			$version = RepoManager::getVersion();
 			$conversionMap = [];
-			/** @var string $bedrockState */
 			foreach (RepoManager::getJson("legacy-conversion-map", 2) as $javaStringId => $bedrockState) {
+				if (!is_string($bedrockState)) {
+					throw new \UnexpectedValueException("Invalid legacy block state");
+				}
 				$javaId = explode(":", $javaStringId);
 				$conversionMap[((int) $javaId[0]) << self::METADATA_BITS | ((int) $javaId[1])] = BlockParser::fromStateString($bedrockState, $version);
 			}

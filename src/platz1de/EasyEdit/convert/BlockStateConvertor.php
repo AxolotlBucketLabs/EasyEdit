@@ -64,11 +64,12 @@ class BlockStateConvertor
 	}
 
 	/**
-	 * @param array<string, mixed> $data
+	 * @param array<array-key, mixed> $data
 	 * @return BlockStateTranslator
 	 */
 	private static function parseConvertor(array $data): BlockStateTranslator
 	{
+		$data = MixedUtils::stringKeyedArray($data);
 		if (isset($data["identifier"])) {
 			return new MultiStateTranslator($data);
 		}

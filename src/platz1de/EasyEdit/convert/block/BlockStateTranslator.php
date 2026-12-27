@@ -30,6 +30,9 @@ abstract class BlockStateTranslator
 				throw new UnexpectedValueException("defaults must be an array");
 			}
 			foreach ($defaults as $state => $value) {
+				if (!is_string($state) || !is_string($value)) {
+					throw new UnexpectedValueException("Invalid default state");
+				}
 				$this->defaults[$state] = BlockParser::tagFromStringValue($value);
 			}
 		}
@@ -40,7 +43,17 @@ abstract class BlockStateTranslator
 				throw new UnexpectedValueException("values must be an array");
 			}
 			foreach ($values as $state => $value) {
-				$this->values[$state] = $value;
+				if (!is_string($state) || !is_array($value)) {
+					throw new UnexpectedValueException("Invalid state values");
+				}
+				$list = [];
+				foreach ($value as $entry) {
+					if (!is_string($entry)) {
+						throw new UnexpectedValueException("Invalid state value");
+					}
+					$list[] = $entry;
+				}
+				$this->values[$state] = $list;
 			}
 		}
 	}

@@ -16,7 +16,7 @@ class MixedUtils
 	 */
 	public static function humanReadable(int $int, bool $data = false): string
 	{
-		$factor = $data ? floor(log($int, 1024)) : floor((strlen((string) $int) - 1) / 3);
+		$factor = min(4, max(0, (int) ($data && $int > 0 ? floor(log($int, 1024)) : floor((strlen((string) abs($int)) - 1) / 3))));
 		$string = $data ? number_format($int / 1024 ** $factor) : number_format($int);
 		$unit = $data ? ["B", "KB", "MB", "GB", "TB"] : ["", "K", "M", "G", "T"];
 		return substr($string, 0, strpos($string, ",") < 3 ? 4 : 3) . $unit[$factor];
@@ -86,7 +86,23 @@ class MixedUtils
 			throw new InternetException("Loaded Data does not represent an array");
 		}
 
-		return $parsed;
+		return self::stringKeyedArray($parsed);
+	}
+
+	/**
+	 * @param array<array-key, mixed> $data
+	 * @return array<string, mixed>
+	 */
+	public static function stringKeyedArray(array $data): array
+	{
+		$result = [];
+		foreach ($data as $key => $value) {
+			if (!is_string($key)) {
+				throw new \UnexpectedValueException("Expected string keys");
+			}
+			$result[$key] = $value;
+		}
+		return $result;
 	}
 
 	/**

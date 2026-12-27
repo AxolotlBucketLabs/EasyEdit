@@ -20,13 +20,13 @@ class SimpleStateTranslator extends BlockStateTranslator
 	/**
 	 * @var string[]
 	 */
-	private array $removedStates;
+	private array $removedStates = [];
 	/**
 	 * @var array<string, Tag>
 	 */
 	private array $addedStates = [];
 	/**
-	 * @var array<string, array<string, Tag>>
+	 * @var array<string, array<array-key, Tag>>
 	 */
 	private array $valueReplacements = [];
 	/**
@@ -61,6 +61,9 @@ class SimpleStateTranslator extends BlockStateTranslator
 			throw new UnexpectedValueException("additions must be an array");
 		}
 		foreach ($added as $state => $value) {
+			if (!is_string($state) || !is_string($value)) {
+				throw new UnexpectedValueException("Invalid addition");
+			}
 			$this->addedStates[$state] = BlockParser::tagFromStringValue($value);
 		}
 
@@ -68,16 +71,27 @@ class SimpleStateTranslator extends BlockStateTranslator
 		if (!is_array($removed)) {
 			throw new UnexpectedValueException("removals must be an array");
 		}
-		$this->removedStates = $removed;
+		foreach ($removed as $state) {
+			if (!is_string($state)) {
+				throw new UnexpectedValueException("Invalid removal");
+			}
+			$this->removedStates[] = $state;
+		}
 
 		$replace = $data["remaps"] ?? [];
 		if (!is_array($replace)) {
 			throw new UnexpectedValueException("remaps must be an array");
 		}
 		foreach ($replace as $stateName => $values) {
+			if (!is_string($stateName) || !is_array($values)) {
+				throw new UnexpectedValueException("Invalid remap");
+			}
 			$this->valueReplacements[$stateName] = [];
 			foreach ($values as $key => $value) {
-				$this->valueReplacements[$stateName][(string) $key] = BlockParser::tagFromStringValue($value);
+				if (!is_string($value) && !is_int($value)) {
+					throw new UnexpectedValueException("Invalid remap value");
+				}
+				$this->valueReplacements[$stateName][$key] = BlockParser::tagFromStringValue((string) $value);
 			}
 		}
 
@@ -96,10 +110,18 @@ class SimpleStateTranslator extends BlockStateTranslator
 			if (!is_array($data["tile_extra"])) {
 				throw new UnexpectedValueException("tile_extra must be an array");
 			}
-			if (array_keys($data["tile_extra"]) === range(0, count($data["tile_extra"]) - 1)) {
-				$this->removedTileData = $data["tile_extra"];
+			if (array_is_list($data["tile_extra"])) {
+				foreach ($data["tile_extra"] as $value) {
+					if (!is_string($value)) {
+						throw new UnexpectedValueException("Invalid tile removal");
+					}
+					$this->removedTileData[] = $value;
+				}
 			} else {
 				foreach ($data["tile_extra"] as $key => $value) {
+					if (!is_string($key) || !is_string($value)) {
+						throw new UnexpectedValueException("Invalid tile addition");
+					}
 					$this->extraTileData[$key] = BlockParser::tagFromStringValue($value);
 				}
 			}

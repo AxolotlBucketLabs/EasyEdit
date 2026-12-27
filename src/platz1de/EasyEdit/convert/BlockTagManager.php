@@ -56,6 +56,9 @@ class BlockTagManager
 					throw new UnexpectedValueException("Invalid data for $tag");
 				}
 				foreach ($data as $block) {
+					if (!is_string($block)) {
+						throw new UnexpectedValueException("Invalid block in tag $tag");
+					}
 					$tagMap[] = BedrockStatePreprocessor::handle(BlockParser::fromStateString($block, $version));
 				}
 				$tagRelations[$tag] = count($tagMap) - 1;
