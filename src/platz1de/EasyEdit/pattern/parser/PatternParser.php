@@ -107,7 +107,7 @@ class PatternParser
 		preg_match("/(?:([^%(]*)%)?(.*)/", $input, $weightData, PREG_UNMATCHED_AS_NULL);
 
 		$weight = $weightData[1] ?? null;
-		$patternString = $weightData[2];
+		$patternString = $weightData[2] ?? "";
 
 		if ($patternString === "" || $patternString === "#") {
 			throw new ParseError("No pattern given");

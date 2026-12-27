@@ -307,8 +307,8 @@ class ConfigManager
 					$oldPosition = array_filter($oldConfig, static function (string $line) use ($key): bool {
 						return str_starts_with($line, $key . ":");
 					});
-					if (count($position) === 1) {
-						$newConfig[key($position)] = $oldConfig[key($oldPosition)];
+					if (count($position) === 1 && count($oldPosition) === 1) {
+						$newConfig[array_key_first($position)] = $oldConfig[array_key_first($oldPosition)];
 					}
 				}
 
