@@ -1,0 +1,14 @@
+{"op":"spawn","args":{"name":"EasyTest"}}
+{"op":"op","player":"EasyTest"}
+{"op":"chat","player":"EasyTest","args":{"message":"//pos1 256 90 256"}}
+{"op":"chat","player":"EasyTest","args":{"message":"//pos2 257 90 257"}}
+{"op":"chat","player":"EasyTest","args":{"message":"//set stone"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-block.php","params":{"stone":true}}}
+{"op":"chat","player":"EasyTest","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-block.php","params":{"stone":false}}}
+{"op":"chat","player":"EasyTest","args":{"message":"//redo"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-block.php","params":{"stone":true}}}
+{"op":"reset"}
