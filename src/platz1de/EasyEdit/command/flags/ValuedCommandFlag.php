@@ -18,6 +18,22 @@ abstract class ValuedCommandFlag extends CommandFlag
 	private bool $isDefault = false;
 
 	/**
+	 * @param string[] $aliases
+	 * @param T|null $initial
+	 */
+	final public function __construct(string $name, array $aliases = [], ?string $id = null, mixed $initial = null, bool $asDefault = false)
+	{
+		parent::__construct($name, $aliases, $id);
+		if ($initial !== null) {
+			if ($asDefault) {
+				$this->default = $initial;
+			} else {
+				$this->argument = $initial;
+			}
+		}
+	}
+
+	/**
 	 * @param T           $default
 	 * @param string      $name
 	 * @param string[]    $aliases
@@ -26,9 +42,7 @@ abstract class ValuedCommandFlag extends CommandFlag
 	 */
 	public static function default(mixed $default, string $name, array $aliases = [], ?string $id = null): static
 	{
-		$instance = new static($name, $aliases, $id);
-		$instance->default = $default;
-		return $instance;
+		return new static($name, $aliases, $id, $default, true);
 	}
 
 	/**
@@ -41,8 +55,7 @@ abstract class ValuedCommandFlag extends CommandFlag
 	 */
 	public static function with(mixed $argument, string $name, array $aliases = [], ?string $id = null, bool $default = false): static
 	{
-		$instance = new static($name, $aliases, $id);
-		$instance->argument = $argument;
+		$instance = new static($name, $aliases, $id, $argument);
 		$instance->isDefault = $default;
 		return $instance;
 	}
