@@ -38,15 +38,8 @@ class ItemConvertor
 	public static function load(): void
 	{
 		try {
-			/**
-			 * @var string                                  $java
-			 * @var array{name: string, damage: string|int} $bedrock
-			 */
-			foreach ($conversionMap = RepoManager::getJson("item-conversion-map", 3) as $java => $bedrock) {
-				self::$itemTranslationBedrock[$java] = [$bedrock["name"], (int) $bedrock["damage"]];
-				self::$itemTranslationJava[$bedrock["name"]][(int) $bedrock["damage"]] = $java;
-			}
-
+			$conversionMap = RepoManager::getJson("item-conversion-map", 3);
+			self::setConversionMap($conversionMap);
 			self::$rawConversionMap = json_encode($conversionMap, JSON_THROW_ON_ERROR);
 
 			/**
@@ -155,15 +148,31 @@ class ItemConvertor
 	public static function loadResourceData(string $rawConversionMap): void
 	{
 		try {
-			$conversionMap = MixedUtils::decodeJson($rawConversionMap, 3);
+			self::setConversionMap(MixedUtils::decodeJson($rawConversionMap, 3));
 		} catch (Throwable $e) {
 			EditThread::getInstance()->getLogger()->error("Failed to parse conversion data, Item conversion is not available");
 			EditThread::getInstance()->getLogger()->debug($e->getMessage());
-			return;
 		}
+	}
+
+	/**
+	 * @param array<string, mixed> $conversionMap
+	 */
+	private static function setConversionMap(array $conversionMap): void
+	{
+		$bedrockMap = [];
+		$javaMap = [];
 		foreach ($conversionMap as $java => $bedrock) {
-			self::$itemTranslationBedrock[$java] = [$bedrock["name"], (int) $bedrock["damage"]];
-			self::$itemTranslationJava[$bedrock["name"]][(int) $bedrock["damage"]] = $java;
+			if (!is_array($bedrock) || !isset($bedrock["name"], $bedrock["damage"])
+				|| !is_string($bedrock["name"])
+				|| !(is_int($bedrock["damage"]) || (is_string($bedrock["damage"]) && ctype_digit($bedrock["damage"])))) {
+				throw new \UnexpectedValueException("Invalid item conversion entry: " . $java);
+			}
+			$damage = (int) $bedrock["damage"];
+			$bedrockMap[$java] = [$bedrock["name"], $damage];
+			$javaMap[$bedrock["name"]][$damage] = $java;
 		}
+		self::$itemTranslationBedrock = $bedrockMap;
+		self::$itemTranslationJava = $javaMap;
 	}
 }

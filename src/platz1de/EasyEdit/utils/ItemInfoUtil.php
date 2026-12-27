@@ -50,6 +50,9 @@ class ItemInfoUtil
 		return $stringified . $closingChar;
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	public static function createItemInfo(Item $item): array
 	{
 		$itemData = GlobalItemDataHandlers::getSerializer()->serializeType($item);
@@ -57,8 +60,8 @@ class ItemInfoUtil
 		return [
 			"{name}" => $item->getName(),
 			"{id}" => $itemData->getName(),
-			"{count}" => $item->getCount(),
-			"{meta}" => $itemData->getMeta(),
+			"{count}" => (string) $item->getCount(),
+			"{meta}" => (string) $itemData->getMeta(),
 			"{nbt}" => self::convertNbtToPrettyString($itemData->toNbt()),
 			"{java_nbt}" => $javaNbt === null ? "-" : self::convertNbtToPrettyString($javaNbt)
 		];
