@@ -21,7 +21,7 @@ use platz1de\EasyEdit\utils\ExtendedBinaryStream;
 class CountTask extends ExecutableTask implements ChunkedTask
 {
 	/**
-	 * @var int[]
+	 * @var array<int, int>
 	 */
 	private array $counted = [];
 	private SelectionContext $context;

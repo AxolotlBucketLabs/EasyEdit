@@ -18,7 +18,7 @@ class BinaryBlockListStream extends BlockListSelection
 {
 	private ExtendedBinaryStream $blocks;
 	/**
-	 * @var int[]
+	 * @var array<int, int>
 	 */
 	private array $chunks = [];
 
