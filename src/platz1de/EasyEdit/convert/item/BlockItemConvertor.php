@@ -32,6 +32,9 @@ class BlockItemConvertor extends ItemConvertorPiece
 					EditThread::getInstance()->debug("Invalid item block state: " . get_class($value) . " is not a string");
 					continue;
 				}
+				if (!is_string($key)) {
+					throw new \UnexpectedValueException("Invalid block state name");
+				}
 				$states[$key] = BlockParser::tagFromStringValue($value->getValue());
 			}
 		}
