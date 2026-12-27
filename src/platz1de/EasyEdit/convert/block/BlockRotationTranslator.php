@@ -10,19 +10,19 @@ use UnexpectedValueException;
 class BlockRotationTranslator
 {
 	/**
-	 * @var array{rename: array<string, string>, remap: array<string, array<string, Tag>>}
+	 * @var array{rename: array<string, string>, remap: array<string, array<array-key, Tag>>}
 	 */
 	private array $rotationStates = ["remap" => [], "rename" => []];
 	/**
-	 * @var array{rename: array<string, string>, remap: array<string, array<string, Tag>>}
+	 * @var array{rename: array<string, string>, remap: array<string, array<array-key, Tag>>}
 	 */
 	private array $flipXStates = ["remap" => [], "rename" => []];
 	/**
-	 * @var array{rename: array<string, string>, remap: array<string, array<string, Tag>>}
+	 * @var array{rename: array<string, string>, remap: array<string, array<array-key, Tag>>}
 	 */
 	private array $flipYStates = ["remap" => [], "rename" => []];
 	/**
-	 * @var array{rename: array<string, string>, remap: array<string, array<string, Tag>>}
+	 * @var array{rename: array<string, string>, remap: array<string, array<array-key, Tag>>}
 	 */
 	private array $flipZStates = ["remap" => [], "rename" => []];
 
@@ -40,7 +40,7 @@ class BlockRotationTranslator
 	/**
 	 * @param array<string, mixed>                                                           $data
 	 * @param string                                                                         $key
-	 * @param array{rename: array<string, string>, remap: array<string, array<string, Tag>>} $target
+	 * @param array{rename: array<string, string>, remap: array<string, array<array-key, Tag>>} $target
 	 * @return void
 	 */
 	private function parseMapping(array $data, string $key, array &$target): void
@@ -51,14 +51,17 @@ class BlockRotationTranslator
 				throw new UnexpectedValueException("$key must be an array");
 			}
 			foreach ($rotate as $state => $map) {
-				if (!is_array($map)) {
-					throw new UnexpectedValueException("$key map must be an array");
+				if (!is_string($state) || !is_array($map)) {
+					throw new UnexpectedValueException("$key map must have string state names and array values");
 				}
 				foreach ($map as $value => $newValue) {
 					if (!is_string($newValue)) {
 						throw new UnexpectedValueException("$key map value must be a string");
 					}
 					if ($state === "__rename") {
+						if (!is_string($value)) {
+							throw new UnexpectedValueException("$key rename key must be a string");
+						}
 						$target["rename"][$value] = $newValue;
 					} else {
 						$target["remap"][$state][$value] = BlockParser::tagFromStringValue($newValue);
@@ -90,7 +93,7 @@ class BlockRotationTranslator
 
 	/**
 	 * @param BlockStateData                                                                 $state
-	 * @param array{rename: array<string, string>, remap: array<string, array<string, Tag>>} $mapping
+	 * @param array{rename: array<string, string>, remap: array<string, array<array-key, Tag>>} $mapping
 	 * @return BlockStateData
 	 */
 	private function translate(BlockStateData $state, array $mapping): BlockStateData
