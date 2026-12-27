@@ -12,6 +12,8 @@ use platz1de\EasyEdit\thread\EditThread;
 use platz1de\EasyEdit\utils\RepoManager;
 use pocketmine\data\bedrock\item\SavedItemData;
 use pocketmine\nbt\tag\CompoundTag;
+use pocketmine\nbt\tag\StringTag;
+use pocketmine\nbt\tag\ShortTag;
 use platz1de\EasyEdit\utils\MixedUtils;
 use Throwable;
 
@@ -56,16 +58,11 @@ class ItemConvertor
 		try {
 			$javaId = $item->getString("id");
 		} catch (Throwable) {
-			$real = self::convertItemJava($item);
-			if ($real === null) {
-				return null; //couldn't convert
-			}
-			return $item; //already in bedrock format
+			return $item->getTag(SavedItemData::TAG_NAME) instanceof StringTag &&
+				$item->getTag(SavedItemData::TAG_DAMAGE) instanceof ShortTag ? $item : null;
 		}
-		try {
-			$i = self::$itemTranslationBedrock["minecraft:" . mb_strtolower(str_replace([" ", "minecraft:"], ["_", ""], trim($javaId)))];
-		} catch (Throwable) {
-			EditThread::getInstance()->debug("Couldn't convert item " . $javaId);
+		$i = self::$itemTranslationBedrock["minecraft:" . mb_strtolower(str_replace([" ", "minecraft:"], ["_", ""], trim($javaId)))] ?? null;
+		if ($i === null) {
 			return null;
 		}
 		$item->removeTag("id");
@@ -95,6 +92,9 @@ class ItemConvertor
 	 */
 	public static function convertItemJava(CompoundTag $item): ?CompoundTag
 	{
+		if ($item->getTag("id") instanceof StringTag && $item->getTag(SavedItemData::TAG_NAME) === null) {
+			return $item;
+		}
 		try {
 			$i = self::$itemTranslationJava[$item->getString(SavedItemData::TAG_NAME)][$item->getShort(SavedItemData::TAG_DAMAGE)] ?? null;
 		} catch (Throwable) {
