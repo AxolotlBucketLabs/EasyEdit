@@ -109,7 +109,7 @@ class PatternParser
 		$weight = $weightData[1] ?? null;
 		$patternString = $weightData[2];
 
-		if ($patternString === null || $patternString === "" || $patternString === "#") {
+		if ($patternString === "" || $patternString === "#") {
 			throw new ParseError("No pattern given");
 		}
 

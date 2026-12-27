@@ -17,7 +17,7 @@ class RemapEventListener implements Listener
 	public function onCommand(CommandEvent $event): void
 	{
 		preg_match("/^\/*(\S*)/", $event->getCommand(), $matches);
-		if (CommandManager::getKnownCommand("/" . $matches[1]) !== null) {
+		if (isset($matches[1]) && CommandManager::getKnownCommand("/" . $matches[1]) !== null) {
 			$event->setCommand(preg_replace("/^\/+/", "/", $event->getCommand()) ?? "");
 		}
 	}
