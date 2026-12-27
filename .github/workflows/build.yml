@@ -1,0 +1,35 @@
+name: Build plugin
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: axolotl-pm/setup-php-action@b8c3f9add4f2ad4a5e2624a1112aba899ee8db0e # 1.0.0
+        with:
+          php-version: '8.4'
+          pm-version-major: '5'
+          install-path: .php-bin
+      - id: build
+        uses: AxolotlBucketLabs/DevTools@950edd29601275212a9cca5b1f57d705c06b3dba # v4.3.0
+        with:
+          project: .
+          output: build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: EasyEdit-${{ github.sha }}
+          path: |
+            ${{ steps.build.outputs.phar }}
+            ${{ steps.build.outputs.metadata }}
+          if-no-files-found: error
