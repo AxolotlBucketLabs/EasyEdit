@@ -1,8 +1,41 @@
 # EasyEdit
 
-[![](https://poggit.pmmp.io/shield.state/EasyEdit)](https://poggit.pmmp.io/p/EasyEdit)
+World editor for Axolotl-PM, based on [EasyEdit](https://github.com/platz1de/EasyEdit) by platz1de.
 
-Feature-rich WorldEditor for PocketMine-MP
+## Axolotl-PM compatibility
+
+The plugin declares API 5.53.0. Development and runtime checks use PHP 8.4 and [Axolotl-PM 5.53.0](https://github.com/axolotl-pm/PocketMine-MP/tree/6f76778a7bed75ca75046d2f0c185bef1ed59ae9). The pinned build tool is [DevTools 4.3.0](https://github.com/AxolotlBucketLabs/DevTools/tree/950edd29601275212a9cca5b1f57d705c06b3dba).
+
+### Install and build
+
+Initialize the bundled conversion data after cloning.
+
+```sh
+git submodule update --init --recursive
+```
+
+Install [DevTools](https://github.com/AxolotlBucketLabs/DevTools/releases/tag/v4.3.0) as `plugins/DevTools.phar` and place this repository in `plugins/EasyEdit`. Restart the server, then run these commands as an operator.
+
+```text
+/devtools doctor EasyEdit
+/devtools build EasyEdit
+```
+
+The standalone artifact is written to `build/EasyEdit.phar`. Copy it to the destination server's `plugins/` directory and remove the development folder from that server's plugin directory to avoid loading both copies. The GitHub build workflow initializes the submodule and produces the same type of artifact.
+
+### Validation
+
+The source folder and built PHAR were boot-tested on the server revision above. The [compatibility probe](tests/fixtures/CompatibilityProbe) compares block-update packets with the server encoder and checks selection and worker-message serialization. To run it, install the probe folder alongside EasyEdit on a disposable server and look for `EasyEdit compatibility probe passed` in the log.
+
+The [Golem scenario](tests/golem/edit-history.jsonl) also checks set, undo and redo on a disposable world. Install the pinned Golem and GolemAgent from [BedrockEngineeringSuite](https://github.com/NhanAZ/BedrockEngineeringSuite/blob/ef2b772f5127dc61883f20b60ae4d615e2c92394/docs/golem.md), then copy `tests/golem/easyedit-block.php` to the GolemAgent data directory's `scripts/` folder. Run the scenario with the suite's `golem --data <GolemAgent-data> --input tests/golem/edit-history.jsonl` command. The scenario expects the default test world around coordinates 256, 90, 256 to be unmodified.
+
+PHPStan is configured at `max`. Set `AXOLOTL_PM_DIR` to a checkout of the target server with its Composer dependencies installed, then run PHPStan against this repository.
+
+```sh
+AXOLOTL_PM_DIR=/path/to/Axolotl-PM /path/to/phpstan analyse -c phpstan.neon
+```
+
+The target-server analysis reported 84 inherited findings, down from 108 on the original source. The boot probe and Golem scenario cover selected behavior. A real Bedrock client connection and all editing commands remain unverified. Block conversion uses the bundled data and its version fallback where an exact mapping is unavailable. Automatic data downloads are controlled by `download-data` in the plugin configuration.
 
 ## Features
 
