@@ -71,13 +71,13 @@ class StorageModule
 			if ($id instanceof StaticBlockListSelection || $id instanceof BinaryBlockListStream) {
 				return $id;
 			}
-			throw new UnexpectedValueException("Invalid selection of type " . $id::class . ", expected " . StaticBlockListSelection::class . " or " . BinaryBlockListStream::class);
+			throw new UnexpectedValueException("Invalid selection of type " . get_class($id) . ", expected " . StaticBlockListSelection::class . " or " . BinaryBlockListStream::class);
 		}
 		$selection = self::getStored($id);
 		if ($selection instanceof StaticBlockListSelection || $selection instanceof BinaryBlockListStream) {
 			return $selection;
 		}
-		throw new UnexpectedValueException("Invalid selection of type " . $selection::class . " saved at id " . $id->getMagicId() . ", expected " . StaticBlockListSelection::class . " or " . BinaryBlockListStream::class);
+		throw new UnexpectedValueException("Invalid selection of type " . get_class($selection) . " saved at id " . $id->getMagicId() . ", expected " . StaticBlockListSelection::class . " or " . BinaryBlockListStream::class);
 	}
 
 	/**
@@ -90,13 +90,13 @@ class StorageModule
 			if ($id instanceof DynamicBlockListSelection) {
 				return $id;
 			}
-			throw new UnexpectedValueException("Invalid selection of type " . $id::class . ", expected " . DynamicBlockListSelection::class);
+			throw new UnexpectedValueException("Invalid selection of type " . get_class($id) . ", expected " . DynamicBlockListSelection::class);
 		}
 		$selection = self::getStored($id);
 		if ($selection instanceof DynamicBlockListSelection) {
 			return $selection;
 		}
-		throw new UnexpectedValueException("Invalid selection of type " . $selection::class . " saved at id " . $id->getMagicId() . ", expected " . DynamicBlockListSelection::class);
+		throw new UnexpectedValueException("Invalid selection of type " . get_class($selection) . " saved at id " . $id->getMagicId() . ", expected " . DynamicBlockListSelection::class);
 	}
 
 	/**

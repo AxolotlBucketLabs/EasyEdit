@@ -45,7 +45,7 @@ class SidesPattern extends Pattern
 		if ($selection instanceof Sphere) {
 			return (($x - $selection->getPoint()->x) ** 2) + (($y - $selection->getPoint()->y) ** 2) + (($z - $selection->getPoint()->z) ** 2) > (($selection->getRadius() - $this->thickness) ** 2) || ($y - $selection->getPos1()->y + 1) <= $this->thickness || ($selection->getPos2()->y - $y + 1) <= $this->thickness;
 		}
-		throw new ParseError("Sides pattern does not support selection of type " . $selection::class);
+		throw new ParseError("Sides pattern does not support selection of type " . get_class($selection));
 	}
 
 	/**

@@ -10,7 +10,7 @@ class SelectionSerializer
 	public static function fastSerialize(SelectionIdentifier $identifier): string
 	{
 		$stream = new ExtendedBinaryStream();
-		$stream->putString($identifier::class);
+		$stream->putString(get_class($identifier));
 		$stream->putString($identifier->fastSerialize());
 		return $stream->getBuffer();
 	}

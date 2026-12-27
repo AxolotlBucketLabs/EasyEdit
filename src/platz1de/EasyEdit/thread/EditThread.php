@@ -147,7 +147,7 @@ class EditThread extends Thread
 
 			while (!$stream->feof()) {
 				$data = InputData::fastDeserialize($stream->getString());
-				$this->debug("Received IN: " . $data::class);
+				$this->debug("Received IN: " . get_class($data));
 				$data->handle();
 			}
 		}
@@ -167,7 +167,7 @@ class EditThread extends Thread
 				$data = OutputData::fastDeserialize($stream->getString());
 				$start = microtime(true);
 				$data->handle();
-				$this->debug("Handled OUT: " . $data::class . " in " . (microtime(true) - $start) . "s");
+				$this->debug("Handled OUT: " . get_class($data) . " in " . (microtime(true) - $start) . "s");
 			}
 		}
 	}

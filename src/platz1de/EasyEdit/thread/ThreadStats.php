@@ -38,7 +38,7 @@ class ThreadStats extends ThreadSafe
 
 	public function preProcessInput(InputData $data): void
 	{
-		switch ($data::class) {
+		switch (get_class($data)) {
 			case TaskInputData::class:
 				$this->synchronized(function (): void {
 					$this->queueLength++;

@@ -237,7 +237,7 @@ class Session
 	{
 		$selection = $this->getSelection();
 		if (!$selection instanceof Cube) {
-			throw new WrongSelectionTypeException($selection::class, Cube::class);
+			throw new WrongSelectionTypeException(get_class($selection), Cube::class);
 		}
 		return $selection;
 	}

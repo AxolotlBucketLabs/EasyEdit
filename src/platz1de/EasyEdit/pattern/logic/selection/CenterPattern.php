@@ -39,7 +39,7 @@ class CenterPattern extends Pattern
 		if ($selection instanceof Cylinder || $selection instanceof Sphere) {
 			return $x === $selection->getPoint()->x && $y === $selection->getPoint()->y && $z === $selection->getPoint()->z;
 		}
-		throw new ParseError("Center pattern does not support selection of type " . $selection::class);
+		throw new ParseError("Center pattern does not support selection of type " . get_class($selection));
 	}
 
 	/**

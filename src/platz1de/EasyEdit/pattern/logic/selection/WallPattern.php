@@ -42,7 +42,7 @@ class WallPattern extends Pattern
 		if ($selection instanceof Cylinder || $selection instanceof Sphere) {
 			return (($x - $selection->getPoint()->x) ** 2) + (($z - $selection->getPoint()->z) ** 2) > (($selection->getRadius() - $this->thickness) ** 2);
 		}
-		throw new ParseError("Walls pattern does not support selection of type " . $selection::class);
+		throw new ParseError("Walls pattern does not support selection of type " . get_class($selection));
 	}
 
 	/**
