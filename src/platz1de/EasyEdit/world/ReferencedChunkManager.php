@@ -48,6 +48,7 @@ class ReferencedChunkManager
 		return $this->chunks;
 	}
 
+	/** @return array<int, ChunkInformation> */
 	public function getModifiedChunks(): array
 	{
 		$chunks = [];
@@ -60,7 +61,7 @@ class ReferencedChunkManager
 	}
 
 	/**
-	 * @param Closure $closure
+	 * @param Closure(array<int, ChunkInformation>): array<int, ChunkInformation> $closure
 	 */
 	public function filterChunks(Closure $closure): void
 	{
