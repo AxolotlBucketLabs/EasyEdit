@@ -56,20 +56,14 @@ class SchematicFileAdapter
 			throw new UnexpectedValueException("Unknown schematic " . $path);
 		}
 
-		$nbtParser = match ($usedParser) {
-			McEditSchematic::class => McEditSchematic::getNbtSerializer(),
-			SpongeSchematic::class => SpongeSchematic::getNbtSerializer(),
-			McStructureSchematic::class => McStructureSchematic::getNbtSerializer(),
+		[$nbtParser, $read] = match ($usedParser) {
+			McEditSchematic::class => [McEditSchematic::getNbtSerializer(), McEditSchematic::readIntoSelection(...)],
+			SpongeSchematic::class => [SpongeSchematic::getNbtSerializer(), SpongeSchematic::readIntoSelection(...)],
+			McStructureSchematic::class => [McStructureSchematic::getNbtSerializer(), McStructureSchematic::readIntoSelection(...)],
 			default => throw new UnexpectedValueException("Unknown schematic parser")
 		};
 		$nbt = $nbtParser->readFile($file)->mustGetCompoundTag();
-
-		match ($usedParser) {
-			McEditSchematic::class => McEditSchematic::readIntoSelection($nbt, $target),
-			SpongeSchematic::class => SpongeSchematic::readIntoSelection($nbt, $target),
-			McStructureSchematic::class => McStructureSchematic::readIntoSelection($nbt, $target),
-			default => throw new UnexpectedValueException("Unknown schematic parser")
-		};
+		$read($nbt, $target);
 
 		$nbtParser->close();
 	}
