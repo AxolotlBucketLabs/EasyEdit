@@ -2,6 +2,11 @@
 
 namespace platz1de\EasyEdit\command;
 
+use platz1de\EasyEdit\session\Session;
+use pocketmine\network\mcpe\protocol\types\command\CommandHardEnum;
+use pocketmine\network\mcpe\protocol\types\command\CommandOverload;
+use pocketmine\network\mcpe\protocol\types\command\CommandParameter;
+
 abstract class OverloadedCommand extends EasyEditCommand
 {
 	/**
@@ -33,5 +38,29 @@ abstract class OverloadedCommand extends EasyEditCommand
 			return $this->children[$name];
 		}
 		return $this->defaultToFirst ? $this->children[array_key_first($this->children)] : $this;
+	}
+
+	/**
+	 * @return CommandOverload[]
+	 */
+	public function getCompletionOverloads(Session $session): array
+	{
+		$result = [];
+		$seen = [];
+		foreach ($this->children as $child) {
+			$id = spl_object_id($child);
+			if (isset($seen[$id])) {
+				continue;
+			}
+			$seen[$id] = true;
+			$selector = CommandParameter::enum("type", new CommandHardEnum(
+				"EasyEditType" . substr(hash("sha256", $child::class), 0, 16),
+				array_values($child->getNames())
+			), 0);
+			foreach ($child->getCompletionOverloads($session) as $overload) {
+				$result[] = new CommandOverload(false, [$selector, ...$overload->getParameters()]);
+			}
+		}
+		return $result;
 	}
 }

@@ -8,6 +8,7 @@ use platz1de\EasyEdit\command\flags\CommandFlag;
 use platz1de\EasyEdit\command\flags\CommandFlagCollection;
 use platz1de\EasyEdit\command\flags\ValuedCommandFlag;
 use platz1de\EasyEdit\session\Session;
+use pocketmine\network\mcpe\protocol\types\command\CommandOverload;
 
 trait FlagArgumentParser
 {
@@ -19,6 +20,14 @@ trait FlagArgumentParser
 	 * @return CommandFlag[]
 	 */
 	abstract public function getKnownFlags(Session $session): array;
+
+	/**
+	 * @return CommandOverload[]
+	 */
+	public function getCompletionOverloads(Session $session): array
+	{
+		return CommandCompletion::build(static::class, $this->flagOrder, $this->getKnownFlags($session));
+	}
 
 	/**
 	 * @param CommandFlagCollection $flags

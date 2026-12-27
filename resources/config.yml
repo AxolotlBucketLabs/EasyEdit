@@ -1,4 +1,7 @@
-config-version: "3.0.2" #Please don't change this manually
+config-version: "3.0.3" #Please don't change this manually
+
+#Show command arguments and flags in the Bedrock client
+enable-command-completion: true
 
 #Used language
 #Available:

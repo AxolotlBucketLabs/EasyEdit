@@ -11,6 +11,7 @@ use platz1de\EasyEdit\convert\LegacyBlockIdConvertor;
 use platz1de\EasyEdit\convert\TileConvertor;
 use platz1de\EasyEdit\EasyEdit;
 use platz1de\EasyEdit\listener\RemapEventListener;
+use platz1de\EasyEdit\listener\CommandCompletionListener;
 use platz1de\EasyEdit\thread\input\ConfigInputData;
 use platz1de\EasyEdit\world\HeightMapCache;
 use pocketmine\utils\AssumptionFailedError;
@@ -19,7 +20,7 @@ use UnexpectedValueException;
 
 class ConfigManager
 {
-	private const CONFIG_VERSION = "3.0.2";
+	private const CONFIG_VERSION = "3.0.3";
 
 	/**
 	 * @var string[]
@@ -56,6 +57,9 @@ class ConfigManager
 
 		if (self::mustGetBool($config, "remap-commands", false)) {
 			RemapEventListener::init();
+		}
+		if (self::mustGetBool($config, "enable-command-completion", true)) {
+			CommandCompletionListener::init();
 		}
 
 		self::$sendDebug = self::mustGetBool($config, "send-debug", true);
