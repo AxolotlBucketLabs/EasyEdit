@@ -54,7 +54,7 @@ abstract class OverloadedCommand extends EasyEditCommand
 			}
 			$seen[$id] = true;
 			$selector = CommandParameter::enum("type", new CommandHardEnum(
-				"EasyEditType" . substr(hash("sha256", $child::class), 0, 16),
+				"EasyEditType" . substr(hash("sha256", get_class($child)), 0, 16),
 				array_values($child->getNames())
 			), 0);
 			foreach ($child->getCompletionOverloads($session) as $overload) {
