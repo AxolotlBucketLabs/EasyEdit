@@ -6,6 +6,8 @@ namespace EasyEditProbe;
 
 use platz1de\EasyEdit\math\BlockVector;
 use platz1de\EasyEdit\selection\Cube;
+use platz1de\EasyEdit\selection\ExpandingStaticBlockListSelection;
+use platz1de\EasyEdit\selection\VerticalStaticBlockListSelection;
 use platz1de\EasyEdit\selection\identifier\SelectionSerializer;
 use platz1de\EasyEdit\selection\identifier\StoredSelectionIdentifier;
 use platz1de\EasyEdit\thread\input\InputData;
@@ -69,6 +71,13 @@ final class Probe extends PluginBase
 		$restored = SelectionSerializer::fastDeserialize(SelectionSerializer::fastSerialize($cube));
 		if (!$restored instanceof Cube || $restored->getPos1() != $cube->getPos1() || $restored->getPos2() != $cube->getPos2()) {
 			throw new RuntimeException("Cube selection failed to round-trip");
+		}
+		$pos = new BlockVector(1, 2, 3);
+		foreach ([new ExpandingStaticBlockListSelection("test", $pos), new VerticalStaticBlockListSelection("test", $pos, $pos)] as $selection) {
+			$restored = SelectionSerializer::fastDeserialize(SelectionSerializer::fastSerialize($selection));
+			if (get_class($restored) !== get_class($selection) || $restored->getPos1() != $selection->getPos1()) {
+				throw new RuntimeException("Specialized selection failed to round-trip");
+			}
 		}
 		$stream = new ExtendedBinaryStream();
 		$stream->putString(CleanStorageTask::class);
