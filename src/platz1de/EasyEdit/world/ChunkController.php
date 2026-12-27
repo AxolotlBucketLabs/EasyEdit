@@ -13,12 +13,12 @@ class ChunkController
 	private int $writeCount = 0;
 	private int $readCount = 0;
 
-	public ChunkInformation $currentChunk;
-	public SubChunk $currentSubChunk;
+	final public ChunkInformation $currentChunk;
+	final public SubChunk $currentSubChunk;
 
 	protected int $currentX = (Limits::INT32_MAX + 1) >> 4; //invalid chunk coordinate
-	protected int $currentY;
-	protected int $currentZ;
+	final protected int $currentY;
+	final protected int $currentZ;
 
 	final public function __construct(private ReferencedChunkManager $world) {}
 
@@ -119,7 +119,7 @@ class ChunkController
 	}
 
 	/**
-	 * @return int[]
+	 * @return array<int, int>
 	 */
 	public function collectPalette(BlockVector $pos1, BlockVector $pos2): array
 	{
@@ -134,6 +134,9 @@ class ChunkController
 					$p = $subChunk->getBlockLayers();
 					if ($p !== []) {
 						foreach ($p[0]->getPalette() as $block) {
+							if (!is_int($block)) {
+								throw new \UnexpectedValueException("Invalid block palette entry");
+							}
 							$palette[$block] = $block;
 						}
 					}

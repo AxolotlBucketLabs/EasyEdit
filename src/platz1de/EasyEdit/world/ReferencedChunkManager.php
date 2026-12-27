@@ -12,7 +12,7 @@ class ReferencedChunkManager
 	use ReferencedWorldHolder;
 
 	/**
-	 * @var ChunkInformation[]
+	 * @var array<int, ChunkInformation>
 	 */
 	private array $chunks = [];
 
