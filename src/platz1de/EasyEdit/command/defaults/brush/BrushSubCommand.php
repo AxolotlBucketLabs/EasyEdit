@@ -13,7 +13,7 @@ use pocketmine\utils\TextFormat;
 
 abstract class BrushSubCommand extends SubCommand
 {
-	protected const BRUSH_TYPE = BrushHandler::BRUSH_SPHERE;
+	protected const int BRUSH_TYPE = BrushHandler::BRUSH_SPHERE;
 
 	/**
 	 * @param string[]            $names

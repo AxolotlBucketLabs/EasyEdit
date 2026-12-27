@@ -19,7 +19,7 @@ class BenchmarkManager
 
 	/**
 	 * @param Session $session
-	 * @param Closure $closure
+	 * @param Closure(float, float, float, float, int, float, array<array{string, int, float}>): void $closure
 	 * @param bool    $deleteWorldAfter Useful when testing core functions
 	 */
 	public static function start(Session $session, Closure $closure, bool $deleteWorldAfter = true): void

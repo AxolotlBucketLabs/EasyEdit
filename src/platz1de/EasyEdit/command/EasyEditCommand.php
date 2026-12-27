@@ -24,7 +24,7 @@ abstract class EasyEditCommand extends Command implements PluginOwned, CommandEx
 	public function __construct(string $name, array $permissions, array $aliases = [])
 	{
 		$realName = str_starts_with($name, "/") ? substr($name, 1) : $name;
-		parent::__construct($name, Messages::translate("command-$realName-description"), $this->prepareUsage($realName), $aliases);
+		parent::__construct($name, Messages::translate("command-$realName-description"), $this->prepareUsage($realName), array_values($aliases));
 		$this->setPermissions($permissions);
 	}
 

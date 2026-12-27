@@ -27,8 +27,10 @@ abstract class OverloadedCommand extends EasyEditCommand
 
 	public function getExecutor(array &$args): CommandExecutor
 	{
-		if (isset($this->children[strtolower($args[0] ?? "")])) {
-			return $this->children[strtolower(array_shift($args))];
+		if (isset($args[0]) && isset($this->children[strtolower($args[0])])) {
+			$name = strtolower($args[0]);
+			array_shift($args);
+			return $this->children[$name];
 		}
 		return $this->defaultToFirst ? $this->children[array_key_first($this->children)] : $this;
 	}
