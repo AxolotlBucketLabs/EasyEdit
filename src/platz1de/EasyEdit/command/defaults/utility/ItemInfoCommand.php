@@ -9,6 +9,7 @@ use platz1de\EasyEdit\command\flags\CommandFlagCollection;
 use platz1de\EasyEdit\command\KnownPermissions;
 use platz1de\EasyEdit\session\Session;
 use platz1de\EasyEdit\utils\ItemInfoUtil;
+use pocketmine\data\bedrock\item\ItemTypeSerializeException;
 
 class ItemInfoCommand extends EasyEditCommand
 {
@@ -25,7 +26,15 @@ class ItemInfoCommand extends EasyEditCommand
 	public function process(Session $session, CommandFlagCollection $flags): void
 	{
 		$itemInHand = $session->asPlayer()->getInventory()->getItemInHand();
-		$session->sendMessage("item-info", ItemInfoUtil::createItemInfo($itemInHand));
+		if ($itemInHand->isNull()) {
+			$session->sendMessage("item-info-empty");
+			return;
+		}
+		try {
+			$session->sendMessage("item-info", ItemInfoUtil::createItemInfo($itemInHand));
+		} catch (ItemTypeSerializeException) {
+			$session->sendMessage("item-info-unavailable");
+		}
 	}
 
 	/**

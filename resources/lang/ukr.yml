@@ -71,6 +71,8 @@ benchmark-result: "#{task}: {name} - {blocks} за {time} секунд"
 block-info: "{name} ({id}:{meta}) на координатах {x} {y} {z}\nСтан блоку: {state}\nСтан Java-блоку: {java_state}"
 
 #Args: {count} {name} {id} {meta} {nbt} {java_nbt}
+item-info-empty: "Ваша рука порожня."
+item-info-unavailable: "Цей предмет неможливо серіалізувати."
 item-info: "{count}x {name}§r ({id}:{meta})\nДані предмета: {nbt}\nДані Java: {java_nbt}"
 
 #Args: {schematic} {known}

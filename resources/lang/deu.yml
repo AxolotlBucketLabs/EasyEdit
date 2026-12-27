@@ -71,6 +71,8 @@ benchmark-result: "#{task}: {name} - {blocks} in {time}s"
 block-info: "{name} ({id}:{meta}) at {x} {y} {z}\nBlockzustand: {state}\nJava Blockzustand: {java_state}"
 
 #Args: {count} {name} {id} {meta} {nbt} {java_nbt}
+item-info-empty: "Deine Hand ist leer."
+item-info-unavailable: "Dieser Gegenstand kann nicht serialisiert werden."
 item-info: "{count}x {name}§r ({id}:{meta})\nItem data: {nbt}\nJava data: {java_nbt}"
 
 #Args: {schematic} {known}

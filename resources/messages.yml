@@ -75,6 +75,8 @@ block-info: "{name} ({id}:{meta}) at {x} {y} {z}\nBlock state: {state}\nJava sta
 unknown-schematic: "Unknown schematic \"{schematic}\"\nKnown schematics: {known}"
 
 #Args: {count} {name} {id} {meta} {nbt} {java_nbt}
+item-info-empty: "Your hand is empty."
+item-info-unavailable: "This item cannot be serialized."
 item-info: "{count}x {name}§r ({id}:{meta})\nItem data: {nbt}\nJava data: {java_nbt}"
 
 #Commands

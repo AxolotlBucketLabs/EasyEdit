@@ -42,28 +42,6 @@ class ItemConvertor
 			self::setConversionMap($conversionMap);
 			self::$rawConversionMap = json_encode($conversionMap, JSON_THROW_ON_ERROR);
 
-			/**
-			 * TODO: Add more convertors
-			 * Bucket of Aquatic Mob
-			 * Lodestone Compass
-			 * Filled Map
-			 * Glow Stick
-			 * Banner
-			 * Firework
-			 * Firework Star
-			 * Written Book
-			 * Book and Quill
-			 * Shulker Box
-			 * Crossbow
-			 * Potion
-			 */
-			self::$convertors = [
-				new BlockItemConvertor(),
-				new DisplayItemConvertor(),
-				new EnchantmentItemConvertor(),
-				new AdventurePropertyItemConvertor(),
-				new BedrockExclusiveItemConvertor()
-			];
 		} catch (Throwable $e) {
 			EditThread::getInstance()->getLogger()->error("Failed to parse conversion data, Item conversion is not available");
 			EditThread::getInstance()->getLogger()->debug($e->getMessage());
@@ -118,9 +96,11 @@ class ItemConvertor
 	public static function convertItemJava(CompoundTag $item): ?CompoundTag
 	{
 		try {
-			$i = self::$itemTranslationJava[$item->getString(SavedItemData::TAG_NAME)][$item->getShort(SavedItemData::TAG_DAMAGE)];
+			$i = self::$itemTranslationJava[$item->getString(SavedItemData::TAG_NAME)][$item->getShort(SavedItemData::TAG_DAMAGE)] ?? null;
 		} catch (Throwable) {
-			EditThread::getInstance()->debug("Couldn't convert item " . $item->getString(SavedItemData::TAG_NAME) . ":" . $item->getShort(SavedItemData::TAG_DAMAGE));
+			return null;
+		}
+		if ($i === null) {
 			return null;
 		}
 		$item->removeTag(SavedItemData::TAG_NAME);
@@ -174,5 +154,12 @@ class ItemConvertor
 		}
 		self::$itemTranslationBedrock = $bedrockMap;
 		self::$itemTranslationJava = $javaMap;
+		self::$convertors = [
+			new BlockItemConvertor(),
+			new DisplayItemConvertor(),
+			new EnchantmentItemConvertor(),
+			new AdventurePropertyItemConvertor(),
+			new BedrockExclusiveItemConvertor()
+		];
 	}
 }

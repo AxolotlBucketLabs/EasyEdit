@@ -71,6 +71,8 @@ benchmark-result: "#{task}: {name} - {blocks} を {time} 秒で処理"
 block-info: "{name} ({id}:{meta}) {x} {y} {z}\nブロックステート: {state}\nJava ステート: {java_state}"
 
 #Args: {count} {name} {id} {meta} {nbt} {java_nbt}
+item-info-empty: "手にアイテムを持っていません。"
+item-info-unavailable: "このアイテムはシリアライズできません。"
 item-info: "{count}x {name}§r ({id}:{meta})\nアイテムデータ: {nbt}\nJava データ: {java_nbt}"
 
 #Args: {schematic} {known}

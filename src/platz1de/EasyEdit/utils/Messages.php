@@ -36,7 +36,17 @@ class Messages
 				EasyEdit::getInstance()->getLogger()->warning("Your messages were replaced with a newer Version");
 				$custom->reload();
 			}
-			$messages = $custom->getAll();
+			$defaults = [];
+			$resource = EasyEdit::getInstance()->getResource("messages.yml");
+			if ($resource !== null) {
+				$data = stream_get_contents($resource);
+				fclose($resource);
+				$parsed = $data === false ? null : yaml_parse($data);
+				if (is_array($parsed)) {
+					$defaults = $parsed;
+				}
+			}
+			$messages = array_replace($defaults, $custom->getAll());
 		} else {
 			if ($lang === "auto") {
 				$lang = Server::getInstance()->getLanguage()->getLang();
