@@ -79,7 +79,7 @@ class TileConvertor
 			EditThread::getInstance()->debug("Found unknown tile " . $tile->getString(Tile::TAG_ID));
 			return null;
 		}
-		if ($extraData !== null && $extraData->getString(self::PREPROCESSED_TYPE) !== self::$convertors[$tile->getString(Tile::TAG_ID)]::class) {
+		if ($extraData !== null && $extraData->getString(self::PREPROCESSED_TYPE) !== get_class(self::$convertors[$tile->getString(Tile::TAG_ID)])) {
 			throw new InvalidArgumentException("Preprocessed tile type doesn't match");
 		}
 		try {
@@ -121,7 +121,7 @@ class TileConvertor
 	public static function preprocessTileState(BlockStateData $state): ?CompoundTag
 	{
 		if (isset(self::$convertors[$state->getName()])) {
-			return self::$convertors[$state->getName()]->preprocessTileState($state)?->setString(self::PREPROCESSED_TYPE, self::$convertors[$state->getName()]::class);
+			return self::$convertors[$state->getName()]->preprocessTileState($state)?->setString(self::PREPROCESSED_TYPE, get_class(self::$convertors[$state->getName()]));
 		}
 		return null;
 	}
