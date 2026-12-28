@@ -31,6 +31,8 @@ jobs:
         run: composer install --working-dir=.axolotl-pm --no-interaction --prefer-dist --no-scripts
       - name: Check PHP syntax
         run: git ls-files -z '*.php' | xargs -0 -r -P 4 -n 1 php -l > /dev/null
+      - name: Verify release metadata
+        run: php tools/verify-release.php
       - name: Run PHPStan and regression tests
         env:
           AXOLOTL_PM_DIR: ${{ github.workspace }}/.axolotl-pm

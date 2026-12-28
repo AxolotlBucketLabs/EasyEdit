@@ -26,6 +26,10 @@ jobs:
         with:
           project: .
           output: build
+      - name: Verify release artifact
+        env:
+          PHAR_PATH: ${{ steps.build.outputs.phar }}
+        run: php tools/verify-release.php "$PHAR_PATH"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: EasyEdit-${{ github.sha }}

@@ -15,7 +15,20 @@ php tests/language-keys.php
 
 PHPStan uses level `max`. The [quality workflow](../.github/workflows/quality.yml) lists all PHP syntax and CLI regression checks. The [build workflow](../.github/workflows/build.yml) builds the PHAR with the pinned DevTools revision.
 
-### Server scenarios
+## Release preparation
+
+The version in `plugin.yml` is authoritative. Update the matching section in [CHANGELOG.md](../CHANGELOG.md) when preparing a release. Keep the upstream baseline and attribution intact.
+
+1. Check out the intended commit with `git submodule update --init --recursive`. Confirm `resources/repo` matches the commit recorded by the parent repository.
+2. Run the quality checks above and `php tools/verify-release.php` from the project root.
+3. Build with DevTools and run `php tools/verify-release.php build/EasyEdit.phar` to check the packaged manifest, source, translations and conversion data.
+4. Review the data notices and provenance in `resources/repo/NOTICE.md` and `resources/repo/provenance.json`. The [data source review](https://github.com/AxolotlBucketLabs/BedrockData/blob/main/docs/easyedit-sources.md) records an outstanding review of underlying game data licensing before public distribution.
+5. After approving the candidate, tag the verified commit with `v` followed by the manifest version. The build workflow checks the tag against the manifest and uploads the PHAR and build metadata.
+6. Verify the tag workflow and attach its exact PHAR to the GitHub Release with the matching changelog section. Record the SHA-256 from the build metadata.
+
+The build workflow does not publish a GitHub Release automatically.
+
+## Server scenarios
 
 Use a disposable Axolotl-PM world. The scenarios edit blocks, change permissions, generate chunks and manipulate history. Do not run them on a production server.
 
