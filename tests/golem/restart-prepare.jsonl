@@ -1,0 +1,11 @@
+{"op":"spawn","args":{"name":"EasyRestart"}}
+{"op":"op","player":"EasyRestart"}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-restart.php","params":{"action":"prepare"}}}
+{"op":"wait","args":{"ticks":200}}
+{"op":"script","args":{"file":"easyedit-restart.php","params":{"action":"setup"}}}
+{"op":"chat","player":"EasyRestart","args":{"message":"//pos1 40 200 40"}}
+{"op":"chat","player":"EasyRestart","args":{"message":"//pos2 41 200 40"}}
+{"op":"chat","player":"EasyRestart","args":{"message":"//set stone"}}
+{"op":"wait","args":{"ticks":80}}
+{"op":"script","args":{"file":"easyedit-restart.php","params":{"action":"before-stop"}}}
