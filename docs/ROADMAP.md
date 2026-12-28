@@ -13,7 +13,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 - [x] `e47cf7f3` handles cancellation while waiting for block states during shutdown. The baseline hung in three runs, and the patch passed three runs on a disposable server.
 - [x] `f2a022fe` sends success messages only for successful tasks while retaining undo data for partial edits. Tests cover direct and serialized success, failure and cancellation callbacks.
 - [x] `4087274b` separates serializer registration from runtime ID registration in workers. A test simulates an occupied ID. Test with a custom-block plugin on a server as well.
-- [x] A disposable-server probe stops with a large edit pending and exits normally. A Golem test disconnects a player during a worker edit, checks the completed blocks and undoes them through the retained session. Partial cancellation callbacks are covered by the promise test; a live partial-cancellation scenario remains to be verified.
+- [x] A disposable-server probe stops with a large edit pending and exits normally. Golem disconnects a player during a worker edit and undoes the completed blocks through the retained session. A separate live test cancels after partial progress and verifies that undo restores sampled blocks and creates redo history.
 
 ## M2 — World data and history
 

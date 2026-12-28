@@ -1,0 +1,8 @@
+{"op":"spawn","args":{"name":"EasyCancel"}}
+{"op":"wait","args":{"ticks":100}}
+{"op":"script","args":{"file":"easyedit-cancel.php","params":{"action":"start"}}}
+{"op":"wait","args":{"ticks":160}}
+{"op":"wait","args":{"ticks":160}}
+{"op":"script","args":{"file":"easyedit-cancel.php","params":{"action":"undo"}}}
+{"op":"wait","args":{"ticks":160}}
+{"op":"script","args":{"file":"easyedit-cancel.php","params":{"action":"check"}}}
