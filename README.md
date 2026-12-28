@@ -41,6 +41,8 @@ The boot probe and Golem scenario cover selected behavior. A real Bedrock client
 
 See the [plugin API](docs/PLUGIN-API.md), [Axolotl-PM roadmap](docs/ROADMAP.md) and [upstream issue and PR triage](docs/UPSTREAM-TRIAGE.md) for compatibility work and remaining validation.
 
+Use `//brush expand 2` or `//brush expand-down 2` to bind a brush that extends a connected top or bottom face into air. The size is the maximum number of horizontal block steps, from 1 to 64, subject to `fill-distance`.
+
 ## Features
 
 - large variety of commands

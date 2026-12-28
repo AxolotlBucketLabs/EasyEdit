@@ -34,7 +34,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 - [x] `b018f0ea` removes the extra zero endpoint from weighted random selection so a 0% pattern cannot be selected. A regression test covers this case.
 - [x] `//iteminfo`, geometric brushes, axis aliases and command completion are present on `main`. These were compared with #30, #115, #128 and related protocol changes.
-- [ ] #71 and #123 already have a filtering option through checkblock. The [face brush design](REPAIR-AND-BRUSH-DESIGN.md) defines boundaries and tests for expand and smooth. Implementation remains open.
+- [ ] #71 and #123 have a filtering option through checkblock. `//brush expand` and `//brush expand-down` implement bounded face expansion with undo tests. Face smoothing remains a [design proposal](REPAIR-AND-BRUSH-DESIGN.md).
 - [x] `//copy --exclude <block>` omits matching blocks and their tiles. A Golem scenario verifies paste, undo and redo. The flag cannot be combined with `--remove`.
 - [x] `//size` shows the world and selection bounds for #20 and #55. `//size --count` scans the selection on demand; `//count` also provides a block breakdown.
 

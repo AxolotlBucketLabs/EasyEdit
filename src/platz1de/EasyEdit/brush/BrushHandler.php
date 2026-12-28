@@ -4,6 +4,7 @@ namespace platz1de\EasyEdit\brush;
 
 use platz1de\EasyEdit\EasyEdit;
 use platz1de\EasyEdit\math\OffGridBlockVector;
+use platz1de\EasyEdit\math\BlockVector;
 use platz1de\EasyEdit\pattern\functional\NaturalizePattern;
 use platz1de\EasyEdit\pattern\parser\ParseError;
 use platz1de\EasyEdit\pattern\parser\PatternParser;
@@ -20,8 +21,10 @@ use platz1de\EasyEdit\session\SessionManager;
 use platz1de\EasyEdit\task\editing\DynamicPasteTask;
 use platz1de\EasyEdit\task\editing\SetTask;
 use platz1de\EasyEdit\task\editing\SmoothTask;
+use platz1de\EasyEdit\task\expanding\ExtendBlockFaceTask;
 use pocketmine\block\BlockTypeIds;
 use pocketmine\nbt\tag\CompoundTag;
+use pocketmine\math\Facing;
 use pocketmine\player\Player;
 use Throwable;
 
@@ -37,6 +40,8 @@ class BrushHandler
 	public const BRUSH_CONE = 7;
 	public const BRUSH_TORUS = 8;
 	public const BRUSH_ELLIPSOID = 9;
+	public const BRUSH_EXPAND_UP = 10;
+	public const BRUSH_EXPAND_DOWN = 11;
 
 	/**
 	 * @param CompoundTag $brush
@@ -57,6 +62,16 @@ class BrushHandler
 			$world = $player->getWorld()->getFolderName();
 			try {
 				switch (self::nameToIdentifier($brush->getString("brushType", ""))) {
+					case self::BRUSH_EXPAND_UP:
+					case self::BRUSH_EXPAND_DOWN:
+						$size = $brush->getInt("brushSize", 5);
+						$face = self::nameToIdentifier($brush->getString("brushType", "")) === self::BRUSH_EXPAND_UP ? Facing::UP : Facing::DOWN;
+						$side = $target->getPosition()->getSide($face);
+						if ($size < 1 || $size > 64 || !$player->getWorld()->isInWorld($side->getFloorX(), $side->getFloorY(), $side->getFloorZ())) {
+							return;
+						}
+						$session->runSettingTask(new ExtendBlockFaceTask($world, BlockVector::fromVector($target->getPosition()), $face, $size));
+						break;
 					case self::BRUSH_SPHERE:
 						$session->runSettingTask(new SetTask(new Sphere($world, $point, $brush->getFloat("brushSize", 0)), PatternParser::parseInternal($brush->getString("brushPattern", "stone"))));
 						break;
@@ -107,6 +122,8 @@ class BrushHandler
 	{
 		return match (strtolower($brush)) {
 			default => self::BRUSH_SPHERE,
+			"expand" => self::BRUSH_EXPAND_UP,
+			"expand-down" => self::BRUSH_EXPAND_DOWN,
 			"smooth", "smoothing" => self::BRUSH_SMOOTH,
 			"naturalize", "nat", "naturalized" => self::BRUSH_NATURALIZE,
 			"cylinder", "cyl", "cy" => self::BRUSH_CYLINDER,
@@ -127,6 +144,8 @@ class BrushHandler
 	{
 		return match ($brush) {
 			default => "sphere",
+			self::BRUSH_EXPAND_UP => "expand",
+			self::BRUSH_EXPAND_DOWN => "expand-down",
 			self::BRUSH_SMOOTH => "smooth",
 			self::BRUSH_NATURALIZE => "naturalize",
 			self::BRUSH_CYLINDER => "cylinder",

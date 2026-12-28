@@ -1,0 +1,18 @@
+{"op":"spawn","args":{"name":"EasyExpand"}}
+{"op":"op","player":"EasyExpand"}
+{"op":"wait","args":{"ticks":100}}
+{"op":"script","args":{"file":"easyedit-expand-brush.php","params":{"action":"setup"}}}
+{"op":"chat","player":"EasyExpand","args":{"message":"//brush expand 2"}}
+{"op":"script","args":{"file":"easyedit-expand-brush.php","params":{"action":"use","type":"expand"}}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-expand-brush.php","params":{"action":"changed","type":"expand"}}}
+{"op":"chat","player":"EasyExpand","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-expand-brush.php","params":{"action":"undone","type":"expand"}}}
+{"op":"chat","player":"EasyExpand","args":{"message":"//brush expand-down 2"}}
+{"op":"script","args":{"file":"easyedit-expand-brush.php","params":{"action":"use","type":"expand-down"}}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-expand-brush.php","params":{"action":"changed","type":"expand-down"}}}
+{"op":"chat","player":"EasyExpand","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-expand-brush.php","params":{"action":"undone","type":"expand-down"}}}

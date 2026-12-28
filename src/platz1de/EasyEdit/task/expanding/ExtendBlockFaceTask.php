@@ -9,6 +9,7 @@ use platz1de\EasyEdit\utils\ConfigManager;
 use platz1de\EasyEdit\utils\ExtendedBinaryStream;
 use platz1de\EasyEdit\world\HeightMapCache;
 use pocketmine\block\Block;
+use pocketmine\block\BlockTypeIds;
 use pocketmine\math\Facing;
 use pocketmine\world\World;
 use SplPriorityQueue;
@@ -20,7 +21,7 @@ class ExtendBlockFaceTask extends ExpandingTask
 	 * @param BlockVector $block
 	 * @param int         $face
 	 */
-	public function __construct(string $world, BlockVector $block, private int $face)
+	public function __construct(string $world, BlockVector $block, private int $face, private ?int $radius = null)
 	{
 		parent::__construct($world, $block);
 	}
@@ -34,7 +35,8 @@ class ExtendBlockFaceTask extends ExpandingTask
 	{
 		$target = $handler->getBlock($this->start->x, $this->start->y, $this->start->z);
 		$offset = $this->start->diff($start = $this->start->getSide($this->face));
-		$ignore = HeightMapCache::getIgnore();
+		// Face brushes only replace air. The builder rod retains the configured terrain rules.
+		$ignore = $this->radius === null ? HeightMapCache::getIgnore() : [BlockTypeIds::AIR];
 		if (($k = array_search($target, $ignore, true)) !== false) {
 			unset($ignore[$k]);
 		}
@@ -44,7 +46,7 @@ class ExtendBlockFaceTask extends ExpandingTask
 		$offsetX = $offset->x;
 		$offsetY = $offset->y;
 		$offsetZ = $offset->z;
-		$limit = ConfigManager::getFillDistance();
+		$limit = $this->radius === null ? ConfigManager::getFillDistance() : min(ConfigManager::getFillDistance(), $this->radius);
 		$loader->registerRequestedChunks(World::chunkHash($start->x >> 4, $start->z >> 4));
 		$loader->registerRequestedChunks(World::chunkHash(($start->x + $offsetX) >> 4, ($start->z + $offsetZ) >> 4));
 
@@ -62,7 +64,8 @@ class ExtendBlockFaceTask extends ExpandingTask
 			$this->updateProgress(-$current["priority"], $limit);
 			$loader->checkRuntimeChunk($chunk);
 			$loader->checkRuntimeChunk($c);
-			if ($handler->getBlock($x + $offsetX, $y + $offsetY, $z + $offsetZ) !== $target || !in_array($handler->getResultingBlock($x, $y, $z) >> Block::INTERNAL_STATE_DATA_BITS, $ignore, true)) {
+			if ($handler->getBlock($x + $offsetX, $y + $offsetY, $z + $offsetZ) !== $target || !in_array($handler->getResultingBlock($x, $y, $z) >> Block::INTERNAL_STATE_DATA_BITS, $ignore, true)
+				|| ($this->radius !== null && $handler->getTile($x + $offsetX, $y + $offsetY, $z + $offsetZ) !== null)) {
 				$loader->checkUnload($handler, $chunk);
 				$loader->checkUnload($handler, $c);
 				continue;
@@ -94,11 +97,16 @@ class ExtendBlockFaceTask extends ExpandingTask
 	{
 		parent::putData($stream);
 		$stream->putByte($this->face);
+		$stream->putBool($this->radius !== null);
+		if ($this->radius !== null) {
+			$stream->putInt($this->radius);
+		}
 	}
 
 	public function parseData(ExtendedBinaryStream $stream): void
 	{
 		parent::parseData($stream);
 		$this->face = $stream->getByte();
+		$this->radius = $stream->getBool() ? $stream->getInt() : null;
 	}
 }
