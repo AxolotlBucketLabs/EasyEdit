@@ -88,4 +88,4 @@ Use `//commands` in game to browse available commands.
 
 ## License
 
-EasyEdit is distributed under the [GNU General Public License version 3](LICENSE). The conversion data is maintained in its [own repository](https://github.com/platz1de/EasyEdit-Data).
+EasyEdit is distributed under the [GNU General Public License version 3](LICENSE). The conversion data is maintained in its [own repository](https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit-v3.1).
