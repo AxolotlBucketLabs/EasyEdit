@@ -4,6 +4,8 @@ The December 27, 2026 audit snapshot contains one row per item. Milestone codes 
 
 GitHub states reflect the audit snapshot. Decisions describe the proposed handling on local `main`. Historical reports without dedicated tests still need runtime verification.
 
+The [December 28 protocol validation](NETWORK-VALIDATION.md) records follow-up tests for #126, #130 and #133. The original reports remain open in the snapshot. The tests establish WaterdogPE behavior on the tested version, outgoing handler behavior and Axolotl-PM command delivery within the stated limits.
+
 | Item | State | Summary | Milestone and action |
 |---|---|---|---|
 | [#1](https://github.com/platz1de/EasyEdit/issues/1) | Closed | Paste failed with a getChunk argument type error on an older API. | M2 · Test editing, history and recovery in a disposable world. |

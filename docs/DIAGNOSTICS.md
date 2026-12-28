@@ -15,6 +15,8 @@ Axolotl-PM 5.53.0 has its own crash reporting in `pocketmine.yml`. Its default `
 | [#116](https://github.com/platz1de/EasyEdit/issues/116) | Original schematic, source and destination bounds, axis, and mapping versions | Compare each rotation and flip with the original, including directional blocks and tiles. |
 | [#132](https://github.com/platz1de/EasyEdit/issues/132) | Installed data revision and the missing mapping error | Check the bundled data and the requested server version with downloads disabled. |
 
+The [protocol validation](NETWORK-VALIDATION.md) records a reproduced and fixed WaterdogPE encoding failure, an outgoing handler probe for #130, and Axolotl-PM command-list checks for #133. These checks do not recover the original reports' versions or logs.
+
 For image-only reports, request the server and plugin versions, exact command and arguments, expected and actual results, minimal world or schematic, and the relevant log excerpt. Record the platform and whether other plugins are required. Remove player names, addresses, tokens, filesystem paths and world names before sharing logs. Keep reports unverified until the required environment or reproduction is available.
 
 ## Optional local export design

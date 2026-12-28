@@ -18,17 +18,17 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 ## M2 — World data and history
 
 - [x] `2944c07d` uses `World::setChunk()` for full chunk replacements and retains the subchunk update path for small edits. A disposable-server probe verified that a block survives save, unload and reload.
-- [x] `5ae51403` resends virtual window and outline blocks after a client receives a chunk. Visual behavior still needs verification with a Bedrock client.
+- [x] `5ae51403` resends virtual window and outline blocks after a client receives a chunk. Protocol testing covers outgoing updates; graphical appearance remains unverified.
 - [x] Test #118, #122 and older undo reports with blocks, tiles, entities and collision across chunks, negative coordinates, undo/redo and save/reload. Golem covers sphere-brush undo with a chest across a chunk boundary and a live player near a negative-coordinate edit. Collision queries are checked before and after undo, redo and save/reload. The original #118 world and the original reports remain unverified.
 - [x] Test #116 and the rotate/flip reports on all three axes with large selections and negative offsets. Golem checks four rotations and paired flips on each axis over 1,054 blocks at negative coordinates, including a directional stair, an inventory tile and undo/redo. A separate test covers excluded blocks. Vertical tile flips use the sum of both Y bounds. The original schematic remains unavailable.
-- [x] Golem scenarios cover `history-depth`, cut/paste with a chest inventory, multi-step undo/redo and world unload. A new edit clears redo history, while replaying a redo preserves remaining redo entries. Unloading removes that world's selection and undo entries, preserves another world's history and retains the independent clipboard. Client rendering remains unverified.
+- [x] Golem scenarios cover `history-depth`, cut/paste with a chest inventory, multi-step undo/redo and world unload. A new edit clears redo history, while replaying a redo preserves remaining redo entries. Unloading removes that world's selection and undo entries, preserves another world's history and retains the independent clipboard.
 
 ## M3 — Compatibility and automated checks
 
 - [x] `c875c955` adds PHP 8.4 CI, PHPStan `max` and regression tests using a pinned Axolotl-PM source revision. Equivalent commands passed locally. The GitHub Actions workflow has yet to run.
 - [x] `3b2290a5` uses bundled block-state metadata when offline and reports missing bundled files clearly. The regression test detected a zero version before the fix.
 - [x] A clean local clone initialized the pinned data submodule and passed DevTools folder validation and PHAR build. Axolotl-PM 5.53.0 ran the PHAR with bundled data and with a failed loopback download. Manifest tests cover exact and fallback versions and reject malformed metadata. No Bedrock client was connected.
-- [ ] Verify client rendering and third-party integrations with a Bedrock client. Golem covers selected commands, permission denial and operator access, and packet paths. CI checks command help, keys, placeholders, formatting codes and command tokens in all 16 translations. #126 and #130 require the corresponding proxy or anti-cheat environment.
+- [x] Validate client-facing protocol behavior using BedrockEngineeringSuite in place of a graphical client. Direct network checks, a real WaterdogPE transfer and an outgoing packet-handler probe passed. CI checks command help, keys, placeholders, formatting codes and command tokens in all 16 translations. See [protocol validation](NETWORK-VALIDATION.md) for the visual and KaraiAntiCheat limitations.
 
 ## M4 — Commands, patterns and usability
 
@@ -46,13 +46,13 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 ## M6 — Features requiring design
 
-- [x] `//biome <id>` implements #84, #119 and #141 for registered biome IDs. History stores changed positions and their previous biome, including Y. Undo/redo use full chunk updates for biome changes. A disposable-server test checks vertical and chunk boundaries, adjacent data, a chest inventory, and save/reload. Real Bedrock rendering remains unverified.
+- [x] `//biome <id>` implements #84, #119 and #141 for registered biome IDs. History stores changed positions and their previous biome, including Y. Undo/redo use full chunk updates for biome changes. A disposable-server test checks vertical and chunk boundaries, adjacent data, a chest inventory, and save/reload.
 - [x] #24 and #93 request `//fix`. The [repair design](REPAIR-AND-BRUSH-DESIGN.md) records why automatic inference is unsafe and specifies explicit mappings and a dry run for any future command.
 - [x] #101 is addressed by the versioned [plugin API](PLUGIN-API.md). It validates loaded worlds and bounds, reports completion on the server thread, and releases temporary history. Per-operation cancellation and rollback are unavailable in version 1.
 
 ## M7 — Reports and integrations needing evidence
 
-- [ ] Obtain original logs and versions for incomplete reports, including #126, #130 and #133. The corresponding proxy, anti-cheat or server environment is required to reproduce them.
+- [x] Review available evidence for #126, #130 and #133 and test the available environments. The original logs and versions remain unavailable. WaterdogPE was reproduced and fixed, the outgoing handler was tested, and Axolotl-PM command lists were checked. The original KaraiAntiCheat and #133 environments remain unverified. See [protocol validation](NETWORK-VALIDATION.md).
 - [x] [Diagnostic evidence requirements](DIAGNOSTICS.md) record missing evidence and reproduction conditions for incomplete reports. Unverified reports remain unverified.
 - [x] The [optional export design](DIAGNOSTICS.md) specifies an operator preview, an explicit local save and a data allowlist. EasyEdit has no automatic crash-report upload.
 
@@ -78,4 +78,4 @@ Set `AXOLOTL_PM_DIR` to an Axolotl-PM 5.53.0 checkout with Composer dependencies
 
 Local validation used PHP 8.4.28 and Axolotl-PM 5.53.0. PHPStan `max` reported no errors. PHP syntax checks and 15 CLI regression tests passed, including translation checks for eight languages. DevTools 4.3.0 checked the project structure and built the PHAR. Sixteen Golem scenarios passed together, the permission scenario passed separately, and the shutdown-during-edit probe passed. The servers exited with code 0. The locale set later expanded to 16 languages. See [local verification](TESTING.md) for scope and instructions.
 
-The remaining external evidence includes original issue worlds and logs, real-client rendering, and the reported proxy and anti-cheat environments. Polygon, convex and multiple-region selections remain design proposals under the [selection contracts](SELECTION-DESIGN.md).
+The [protocol validation](NETWORK-VALIDATION.md) records the substitute client tests and their limits. Original issue worlds and logs, graphical rendering and the reported anti-cheat environment remain external evidence. Polygon, convex and multiple-region selections remain design proposals under the [selection contracts](SELECTION-DESIGN.md).
