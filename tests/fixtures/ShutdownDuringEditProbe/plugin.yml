@@ -1,0 +1,5 @@
+name: ShutdownDuringEditProbe
+main: EasyEditTests\ShutdownDuringEditProbe\Main
+version: 1.0.0
+api: 5.53.0
+depend: [EasyEdit]

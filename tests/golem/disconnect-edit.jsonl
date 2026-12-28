@@ -1,0 +1,9 @@
+{"op":"spawn","args":{"name":"EasyQuit"}}
+{"op":"op","player":"EasyQuit"}
+{"op":"wait","args":{"ticks":100}}
+{"op":"script","args":{"file":"easyedit-disconnect.php","params":{"action":"start"}}}
+{"op":"wait","args":{"ticks":120}}
+{"op":"wait","args":{"ticks":120}}
+{"op":"script","args":{"file":"easyedit-disconnect.php","params":{"action":"undo"}}}
+{"op":"wait","args":{"ticks":100}}
+{"op":"script","args":{"file":"easyedit-disconnect.php","params":{"action":"check"}}}
