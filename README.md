@@ -2,6 +2,11 @@
 
 EasyEdit is a world-editing plugin for Axolotl-PM, based on [EasyEdit](https://github.com/platz1de/EasyEdit) by platz1de. It provides selections, block and biome editing, brushes, history, and schematic tools.
 
+[![CI](https://github.com/AxolotlBucketLabs/EasyEdit/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/AxolotlBucketLabs/EasyEdit/actions/workflows/build.yml)
+[![Axolotl PM](https://img.shields.io/badge/Axolotl%20PM-5.53.0-blue)](https://github.com/axolotl-pm/PocketMine-MP/tree/6f76778a7bed75ca75046d2f0c185bef1ed59ae9)
+[![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE)
+[![Discord](https://img.shields.io/discord/1568295845374206052?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/Pk4FrNvHnM)
+
 ## Requirements
 
 | Component | Version |
@@ -20,7 +25,7 @@ Initialize the bundled conversion data in the source checkout.
 git submodule update --init --recursive
 ```
 
-Place the checkout in `plugins/EasyEdit` and install [DevTools](https://github.com/AxolotlBucketLabs/DevTools/releases/tag/v4.3.0) as `plugins/DevTools.phar`. Restart the server and run these commands as an operator.
+Place the checkout in `plugins/EasyEdit` and install [DevTools](https://github.com/AxolotlBucketLabs/DevTools/releases/tag/v4.3.0) as `plugins/DevTools.phar`. Restart the server and run `/devtools doctor EasyEdit` and `/devtools build EasyEdit` as an operator.
 
 ```text
 /devtools doctor EasyEdit
@@ -58,7 +63,7 @@ Edit `plugins/EasyEdit/config.yml` after the first start.
 
 ## Commands and permissions
 
-Select two corners and set blocks with an account that has `easyedit.select` and `easyedit.edit`.
+Select two corners with `//pos1` and `//pos2`, then run `//set stone` with an account that has `easyedit.select` and `easyedit.edit`.
 
 ```text
 //pos1
@@ -66,7 +71,7 @@ Select two corners and set blocks with an account that has `easyedit.select` and
 //set stone
 ```
 
-See the [command and permission reference](docs/COMMANDS.md) for the full command list, patterns, and schematic formats. Use `//commands` in game to browse available commands.
+See the [command and permission reference](docs/COMMANDS.md) for the full command list, patterns, and schematic formats. Use `//commands` in game to browse available commands. For existing BuilderTools servers, see the [migration guide](docs/BUILDERTOOLS-MIGRATION.md).
 
 ## Integration and validation
 
