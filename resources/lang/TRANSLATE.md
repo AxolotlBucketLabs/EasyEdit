@@ -1,22 +1,23 @@
 # Translate EasyEdit
 
-If you want to translate EasyEdit to your language, please follow the instructions below
+## Update a translation
 
-### Updating an existing language
+Edit the locale file in `resources/lang/` using `eng.yml` as the source. Read the related command or task before translating a message so the wording matches what players see.
 
-1. Fork the repository and use the current development branch.
-2. Edit the translation in your preferred text editor (NOTE: Do not translate variables (e.g. `{expected}`))
-3. Add yourself to the Author list & update the change date
-4. Update the file if your repository & create a pull request
+Keep keys, placeholders such as `{world}`, formatting codes such as `§c`, command names, and flags unchanged. Save the file as UTF-8 without a byte order mark. Use the project's existing terminology and update the author and date comments when appropriate.
 
-You can test your translation by using the "custom" language and editing "messages.yml"
+Run the structural checks from the plugin root.
 
-### Creating a new language
+```sh
+php tests/language-keys.php
+```
 
-Start with the [english translation](https://github.com/platz1de/EasyEdit/tree/dev/resources/lang/eng.yml) and update it accordingly<br>
-Name the file with the language code used by the server. Most codes follow ISO 639-3. Axolotl-PM uses `chs` for Simplified Chinese.
+Ask another reader familiar with the language to review meaning, spelling, and natural wording. The structural check cannot verify translation quality.
 
-Keep the new file's keys, placeholders, formatting codes, command names and flags aligned with `eng.yml`. Run `php tests/language-keys.php` from the plugin root and add the code to the language list in `config.yml` and the README.
+To try a translation on a disposable server, set `language` to `custom` in the plugin's `config.yml`. Copy the translated message entries into the generated `messages.yml`, keeping its `message-version` value. Restart the server to load the messages.
 
-If you don't want to create a pull request, you can paste your translation at websites like https://pastebin.com/ and create a new issue<br>
-Thank you for your contribution!
+## Add a language
+
+Copy `eng.yml` to a file named for the language code used by Axolotl-PM. Most codes follow ISO 639-3. Axolotl-PM uses `chs` for Simplified Chinese.
+
+Add the code to the language list in `resources/config.yml` and update the language table in the README. Run the same structural checks and request a language review.

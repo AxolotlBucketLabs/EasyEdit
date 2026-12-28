@@ -28,7 +28,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 - [x] `c875c955` adds PHP 8.4 CI, PHPStan `max` and regression tests using a pinned Axolotl-PM source revision. Equivalent commands passed locally. The GitHub Actions workflow has yet to run.
 - [x] `3b2290a5` uses bundled block-state metadata when offline and reports missing bundled files clearly. The regression test detected a zero version before the fix.
 - [x] A clean local clone initialized the pinned data submodule and passed DevTools folder validation and PHAR build. Axolotl-PM 5.53.0 ran the PHAR with bundled data and with a failed loopback download. Manifest tests cover exact and fallback versions and reject malformed metadata. No Bedrock client was connected.
-- [ ] Verify client rendering and third-party integrations with a Bedrock client. Golem covers selected commands, permission denial and operator access, and packet paths. CI checks keys and placeholders in all eight translations. #126 and #130 require the corresponding proxy or anti-cheat environment.
+- [ ] Verify client rendering and third-party integrations with a Bedrock client. Golem covers selected commands, permission denial and operator access, and packet paths. CI checks command help, keys, placeholders, formatting codes and command tokens in all 16 translations. #126 and #130 require the corresponding proxy or anti-cheat environment.
 
 ## M4 — Commands, patterns and usability
 
@@ -76,6 +76,6 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 Set `AXOLOTL_PM_DIR` to an Axolotl-PM 5.53.0 checkout with Composer dependencies installed. Run PHPStan with `php "$AXOLOTL_PM_DIR/vendor/bin/phpstan.phar" analyse -c phpstan.neon` and run the CLI tests in `tests/`. The `quality.yml` workflow runs these tests on PHP 8.4. Run `tests/fixtures/ChunkPersistenceProbe` only on a disposable server and world because it edits a block and shuts down the server.
 
-Local validation used PHP 8.4.28 and Axolotl-PM 5.53.0. PHPStan `max` reported no errors. PHP syntax checks and 15 CLI regression tests passed, including translation checks for eight languages. DevTools 4.3.0 checked the project structure and built the PHAR. Sixteen Golem scenarios passed together, the permission scenario passed separately, and the shutdown-during-edit probe passed. The servers exited with code 0. See [local verification](TESTING.md) for scope and instructions.
+Local validation used PHP 8.4.28 and Axolotl-PM 5.53.0. PHPStan `max` reported no errors. PHP syntax checks and 15 CLI regression tests passed, including translation checks for eight languages. DevTools 4.3.0 checked the project structure and built the PHAR. Sixteen Golem scenarios passed together, the permission scenario passed separately, and the shutdown-during-edit probe passed. The servers exited with code 0. The locale set later expanded to 16 languages. See [local verification](TESTING.md) for scope and instructions.
 
 The remaining external evidence includes original issue worlds and logs, real-client rendering, and the reported proxy and anti-cheat environments. Polygon, convex and multiple-region selections remain design proposals under the [selection contracts](SELECTION-DESIGN.md).
