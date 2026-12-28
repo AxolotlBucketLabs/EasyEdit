@@ -37,7 +37,7 @@ class ChunkInformation
 	public static function empty(): ChunkInformation
 	{
 		$subChunks = [];
-		for ($y = 0; $y < Chunk::MAX_SUBCHUNKS; $y++) {
+		for ($y = Chunk::MIN_SUBCHUNK_INDEX; $y <= Chunk::MAX_SUBCHUNK_INDEX; $y++) {
 			$subChunks[$y] = new SubChunk(0, [], new PalettedBlockArray(BiomeIds::OCEAN));
 		}
 		return new self(new Chunk($subChunks, true), []);
