@@ -15,18 +15,20 @@ use pocketmine\network\mcpe\protocol\types\command\CommandParameter;
 final class CommandCompletion
 {
 	private static ?CommandHardEnum $directions = null;
+	/** @var array<string, CommandHardEnum> */
+	private static array $flagEnums = [];
 
 	/**
 	 * @param array<string, bool> $order
 	 * @param CommandFlag[] $flags
 	 * @return CommandOverload[]
 	 */
-	public static function build(string $scope, array $order, array $flags): array
+	public static function build(array $order, array $flags): array
 	{
 		$parameters = [];
 		foreach ($order as $name => $required) {
 			if (isset($flags[$name])) {
-				$parameters[] = self::parameter($name, $flags[$name], !$required, $scope);
+				$parameters[] = self::parameter($name, $flags[$name], !$required);
 			}
 		}
 		$result = [new CommandOverload(false, $parameters)];
@@ -35,13 +37,17 @@ final class CommandCompletion
 			foreach ($flag->getAliases() as $alias) {
 				$aliases[] = "--" . $alias;
 			}
-			$selector = CommandParameter::enum("flag", new CommandHardEnum(
-				"EasyEditFlag" . substr(hash("sha256", $scope . ":" . $name), 0, 16),
-				array_values(array_unique($aliases))
-			), 0);
+			$aliases = array_values(array_unique($aliases));
+			$key = implode("\0", $aliases);
+			// Reuse the same enum object across commands so the packet contains one entry per alias set.
+			$enum = self::$flagEnums[$key] ??= new CommandHardEnum(
+				"EasyEditFlag" . substr(hash("sha256", $key), 0, 16),
+				$aliases
+			);
+			$selector = CommandParameter::enum("flag", $enum, 0);
 			$flagParameters = [$selector];
 			if ($flag->needsArgument()) {
-				$flagParameters[] = self::parameter($name, $flag, false, $scope);
+				$flagParameters[] = self::parameter($name, $flag, false);
 			}
 			$result[] = new CommandOverload(false, $flagParameters);
 		}
@@ -50,7 +56,7 @@ final class CommandCompletion
 		return $result;
 	}
 
-	private static function parameter(string $name, CommandFlag $flag, bool $optional, string $scope): CommandParameter
+	private static function parameter(string $name, CommandFlag $flag, bool $optional): CommandParameter
 	{
 		if ($flag instanceof FacingCommandFlag) {
 			return CommandParameter::enum($name, self::$directions ??= new CommandHardEnum(

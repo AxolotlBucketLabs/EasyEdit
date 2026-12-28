@@ -23,11 +23,19 @@ spl_autoload_register(static function (string $class): void {
 	}
 });
 
-$overloads = CommandCompletion::build("test", ["radius" => true, "direction" => false], [
+$overloads = CommandCompletion::build(["radius" => true, "direction" => false], [
 	"radius" => new FloatCommandFlag("radius", ["rad"], "r"),
 	"direction" => new FacingCommandFlag("direction", ["dir"], "d"),
 	"hollow" => new SingularCommandFlag("hollow", [], "h")
 ]);
+$other = CommandCompletion::build([], [
+	"radius" => new FloatCommandFlag("radius", ["rad"], "r"),
+	"radius-alt" => new FloatCommandFlag("radius-alt", [], "r")
+]);
+if ($overloads[1]->getParameters()[0]->enum !== $other[1]->getParameters()[0]->enum ||
+	$other[1]->getParameters()[0]->enum === $other[2]->getParameters()[0]->enum) {
+	throw new RuntimeException("Flag enums were not shared by alias set");
+}
 $command = new CommandData("/test", "Test", 0, CommandPermissions::NORMAL, null, $overloads, []);
 $packet = AvailableCommandsPacketAssembler::assemble([$command], [], []);
 $decoded = AvailableCommandsPacketDisassembler::disassemble($packet)->commandData[0]->getOverloads();
