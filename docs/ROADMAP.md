@@ -34,20 +34,20 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 - [x] `b018f0ea` removes the extra zero endpoint from weighted random selection so a 0% pattern cannot be selected. A regression test covers this case.
 - [x] `//iteminfo`, geometric brushes, axis aliases and command completion are present on `main`. These were compared with #30, #115, #128 and related protocol changes.
-- [ ] #71 and #123 already have a filtering option through checkblock. Define syntax for face-based brush expand and smooth before implementing them.
+- [ ] #71 and #123 already have a filtering option through checkblock. The [face brush design](REPAIR-AND-BRUSH-DESIGN.md) defines boundaries and tests for expand and smooth. Implementation remains open.
 - [x] `//copy --exclude <block>` omits matching blocks and their tiles. A Golem scenario verifies paste, undo and redo. The flag cannot be combined with `--remove`.
 - [x] `//size` shows the world and selection bounds for #20 and #55. `//size --count` scans the selection on demand; `//count` also provides a block breakdown.
 
 ## M5 — Selections and performance
 
 - [x] `//chunk` selects the current chunk through the full world height. `//chunk --selection` expands the selection bounds to whole chunks. Tests cover negative coordinates and the selection command.
-- [ ] Evaluate multi-region, polygon/convex selections and chunk-selection commands from Iridia. Design selection, serialization, clipboard, undo and outline contracts before porting each type.
+- [x] Evaluated Iridia's chunk commands and documented the [selection contracts](SELECTION-DESIGN.md) for polygon, convex and multiple-region modes. These modes remain unimplemented pending their respective tests.
 - [ ] Benchmark Iridia's loop and lookup changes on the same world and operations. The [traversal benchmark](SELECTION-PERFORMANCE.md) confirms the current integer loop and records time, memory and simulated tile positions. Real world and tile workloads remain to be measured.
 
 ## M6 — Features requiring design
 
 - [x] `//biome <id>` implements #84, #119 and #141 for registered biome IDs. History stores changed positions and their previous biome, including Y. Undo/redo use full chunk updates for biome changes. A disposable-server test checks vertical and chunk boundaries, adjacent data, a chest inventory, and save/reload. Real Bedrock rendering remains unverified.
-- [ ] #24 and #93 request `//fix`. Define the blocks to repair, mapping rules and a preview before changing the world.
+- [x] #24 and #93 request `//fix`. The [repair design](REPAIR-AND-BRUSH-DESIGN.md) records why automatic inference is unsafe and specifies explicit mappings and a dry run for any future command.
 - [x] #101 is addressed by the versioned [plugin API](PLUGIN-API.md). It validates loaded worlds and bounds, reports completion on the server thread, and releases temporary history. Per-operation cancellation and rollback are unavailable in version 1.
 
 ## M7 — Reports and integrations needing evidence
