@@ -1,0 +1,26 @@
+--- a/src/platz1de/EasyEdit/selection/constructor/CubicConstructor.php
++++ b/src/platz1de/EasyEdit/selection/constructor/CubicConstructor.php
+@@ -30,16 +30,13 @@
+ 		$min = $this->min->forceIntoChunkStart($chunk);
+ 		$max = $this->max->forceIntoChunkEnd($chunk);
+ 		$closure = $this->closure;
+-		$minX = $min->x;
+-		$minY = $min->y;
+-		$minZ = $min->z;
+-		$maxX = $max->x;
+-		$maxY = $max->y;
+-		$maxZ = $max->z;
+-		for ($x = $minX; $x <= $maxX; $x++) {
+-			for ($z = $minZ; $z <= $maxZ; $z++) {
+-				for ($y = $minY; $y <= $maxY; $y++) {
+-					$closure($x, $y, $z);
++		// Historical vector traversal, adapted to the current chunk constructor.
++		$a = $min->toVector();
++		$b = $max->toVector();
++		for ($x = $a->getX(); $x <= $b->getX(); ++$x) {
++			for ($z = $a->getZ(); $z <= $b->getZ(); ++$z) {
++				for ($y = $a->getY(); $y <= $b->getY(); ++$y) {
++					$closure((int) $x, (int) $y, (int) $z);
+ 				}
+ 			}
+ 		}

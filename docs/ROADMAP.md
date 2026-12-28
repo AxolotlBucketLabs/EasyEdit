@@ -42,7 +42,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 - [x] `//chunk` selects the current chunk through the full world height. `//chunk --selection` expands the selection bounds to whole chunks. Tests cover negative coordinates and the selection command.
 - [x] Evaluated Iridia's chunk commands and documented the [selection contracts](SELECTION-DESIGN.md) for polygon, convex and multiple-region modes. These modes remain unimplemented pending their respective tests.
-- [ ] Benchmark Iridia's loop and lookup changes on the same world and operations. The [traversal benchmark](SELECTION-PERFORMANCE.md) confirms the current integer loop and records time, memory and simulated tile positions. Real world and tile workloads remain to be measured.
+- [x] The [traversal benchmark](SELECTION-PERFORMANCE.md) checks counts and simulated tile positions. A disposable-world comparison measures set, copy, paste and undo with a real chest for the current loop and an adapted historical vector loop. The single-run samples show no consistent end-to-end gain. The original fork's separate lookup changes were not isolated.
 
 ## M6 — Features requiring design
 

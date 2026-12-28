@@ -1,0 +1,6 @@
+{"op":"spawn","args":{"name":"EasyBench"}}
+{"op":"wait","args":{"ticks":100}}
+{"op":"script","args":{"file":"easyedit-world-benchmark.php","params":{"action":"start"}}}
+{"op":"wait","args":{"ticks":160}}
+{"op":"wait","args":{"ticks":160}}
+{"op":"script","args":{"file":"easyedit-world-benchmark.php","params":{"action":"check"}}}
