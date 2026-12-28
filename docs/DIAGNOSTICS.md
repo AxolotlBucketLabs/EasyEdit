@@ -2,6 +2,8 @@
 
 EasyEdit does not automatically upload crash reports. Task failures are reported through the server logger and the initiating session. The optional data download configured by `download-data` and `data-source` fetches block conversion data.
 
+Axolotl-PM 5.53.0 has its own crash reporting in `pocketmine.yml`. Its default `auto-report.enabled` is true and its default host is `crash.axolotl-pm.org`. When the server's submission conditions permit, it posts to `https://crash.axolotl-pm.org/submit/api`. Set `auto-report.enabled: false` to disable that server submission. The server's `send-code` and `send-settings` options also affect report contents. Review the server configuration before sharing a crash dump.
+
 ## Reproduction records
 
 | Report | Evidence still needed | Reproduction |
