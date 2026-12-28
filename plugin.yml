@@ -3,6 +3,7 @@ main: platz1de\EasyEdit\EasyEdit
 api: 5.53.0
 version: 3.1.0
 author: platz1de
+authors: [AxolotlBucketLabs]
 permissions:
   easyedit.info:
     default: true
