@@ -49,6 +49,8 @@ Edit `plugins/EasyEdit/config.yml` after the first start.
 | `fill-distance` | Set the distance limit used by fill and face brushes. |
 
 See [the default configuration](resources/config.yml) for all settings and their defaults.
+EasyEdit redirects the former `easyedit-v3.1` default to `easyedit` when loading data.
+Custom data sources and the saved configuration remain unchanged.
 
 <details>
 <summary>Supported languages</summary>
