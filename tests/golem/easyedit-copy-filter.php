@@ -8,7 +8,7 @@ use pocketmine\world\Position;
 return static function ($agent, array $params): bool {
     $server = $agent->getServer();
     $world = $server->getWorldManager()->getDefaultWorld();
-    $player = $server->getPlayerExact('EasyTest');
+    $player = $server->getPlayerExact('EasyCopy');
     if ($world === null || $player === null) {
         throw new RuntimeException('Test world or player is unavailable');
     }
