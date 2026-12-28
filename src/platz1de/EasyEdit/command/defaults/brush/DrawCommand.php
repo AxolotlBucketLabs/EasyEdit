@@ -6,15 +6,28 @@ namespace platz1de\EasyEdit\command\defaults\brush;
 
 use Generator;
 use platz1de\EasyEdit\brush\DrawSettings;
+use platz1de\EasyEdit\command\CommandCompletion;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\command\flags\CommandFlag;
 use platz1de\EasyEdit\command\flags\CommandFlagCollection;
 use platz1de\EasyEdit\command\KnownPermissions;
 use platz1de\EasyEdit\session\Session;
+use pocketmine\network\mcpe\protocol\AvailableCommandsPacket;
+use pocketmine\network\mcpe\protocol\types\command\CommandParameter;
 
 class DrawCommand extends EasyEditCommand
 {
+	private const SHAPES = ["cube", "sphere", "cylinder", "hcube", "hsphere", "hcylinder"];
+
+	public function getCompletionOverloads(Session $session): array
+	{
+		return CommandCompletion::withPositionals([
+			[CommandCompletion::choice("action", ["on", "off"])],
+			[CommandCompletion::choice("shape", self::SHAPES), CommandParameter::standard("radius", AvailableCommandsPacket::ARG_TYPE_INT, 0, true), CommandCompletion::choice("hollow", ["true", "false"], true)]
+		], []);
+	}
+
 	public function __construct()
 	{
 		parent::__construct("/draw", [KnownPermissions::PERMISSION_BRUSH, KnownPermissions::PERMISSION_EDIT]);
@@ -43,7 +56,7 @@ class DrawCommand extends EasyEditCommand
 				throw new InvalidUsageException();
 			}
 		} else {
-			if (!in_array($shape, ["cube", "sphere", "cylinder", "hcube", "hsphere", "hcylinder"], true)
+			if (!in_array($shape, self::SHAPES, true)
 				|| count($args) > 3 || isset($args[1]) && !ctype_digit($args[1])
 				|| isset($args[2]) && !in_array($args[2], ["true", "false"], true)) {
 				throw new InvalidUsageException();

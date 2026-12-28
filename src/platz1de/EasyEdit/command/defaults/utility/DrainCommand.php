@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\command\defaults\utility;
 
 use Generator;
+use platz1de\EasyEdit\command\CommandCompletion;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\flags\CommandFlag;
 use platz1de\EasyEdit\command\flags\CommandFlagCollection;
@@ -22,6 +23,11 @@ use platz1de\EasyEdit\utils\ConfigManager;
 
 class DrainCommand extends EasyEditCommand
 {
+	public function getCompletionOverloads(Session $session): array
+	{
+		return CommandCompletion::withPositionals([[CommandCompletion::choice("mode", ["selection", "connected"], true)]], $this->getKnownFlags($session));
+	}
+
 	public function __construct()
 	{
 		parent::__construct("/drain", [KnownPermissions::PERMISSION_EDIT, KnownPermissions::PERMISSION_GENERATE]);

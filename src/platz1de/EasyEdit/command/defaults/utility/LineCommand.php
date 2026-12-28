@@ -4,6 +4,7 @@ namespace platz1de\EasyEdit\command\defaults\utility;
 
 use Generator;
 use InvalidArgumentException;
+use platz1de\EasyEdit\command\CommandCompletion;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\FlagArgumentParser;
 use platz1de\EasyEdit\command\flags\BlockCommandFlag;
@@ -21,6 +22,7 @@ use platz1de\EasyEdit\task\pathfinding\PathfindingTask;
 use platz1de\EasyEdit\utils\ArgumentParser;
 use pocketmine\block\utils\DyeColor;
 use pocketmine\block\VanillaBlocks;
+use pocketmine\network\mcpe\protocol\types\command\CommandOverload;
 
 class LineCommand extends EasyEditCommand
 {
@@ -31,6 +33,16 @@ class LineCommand extends EasyEditCommand
 	private const MODE_LINE = 0;
 	private const MODE_PATH = 1;
 	private const MODE_SOLID_PATH = 2;
+
+	public function getCompletionOverloads(Session $session): array
+	{
+		$overloads = CommandCompletion::build($this->flagOrder, $this->getKnownFlags($session));
+		$overloads[] = new CommandOverload(false, [
+			CommandCompletion::choice("mode", ["find", "search", "solid", "no-diagonal", "find-direct", "find-line"]),
+			...$overloads[0]->getParameters()
+		]);
+		return $overloads;
+	}
 
 	public function __construct()
 	{

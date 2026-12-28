@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace platz1de\EasyEdit\command\defaults\generation;
 
 use Generator;
+use platz1de\EasyEdit\command\CommandCompletion;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\command\flags\CommandFlag;
@@ -14,6 +15,8 @@ use platz1de\EasyEdit\math\BlockVector;
 use platz1de\EasyEdit\pattern\functional\PlannedPattern;
 use platz1de\EasyEdit\selection\Cube;
 use platz1de\EasyEdit\session\Session;
+use pocketmine\network\mcpe\protocol\AvailableCommandsPacket;
+use pocketmine\network\mcpe\protocol\types\command\CommandParameter;
 use platz1de\EasyEdit\task\editing\SetTask;
 use pocketmine\utils\Random;
 use pocketmine\world\generator\object\TreeFactory;
@@ -22,6 +25,16 @@ use pocketmine\world\World;
 
 class TreeCommand extends EasyEditCommand
 {
+	private const TYPES = ["oak" => TreeType::OAK, "birch" => TreeType::BIRCH, "jungle" => TreeType::JUNGLE, "spruce" => TreeType::SPRUCE];
+
+	public function getCompletionOverloads(Session $session): array
+	{
+		return CommandCompletion::withPositionals([
+			[CommandCompletion::choice("type", array_keys(self::TYPES)), CommandParameter::standard("seed", AvailableCommandsPacket::ARG_TYPE_INT, 0, true)],
+			[CommandCompletion::choice("action", ["list"])]
+		], []);
+	}
+
 	public function __construct()
 	{
 		parent::__construct("/tree", [KnownPermissions::PERMISSION_GENERATE, KnownPermissions::PERMISSION_EDIT]);
@@ -42,7 +55,7 @@ class TreeCommand extends EasyEditCommand
 			|| !$this->testPermission($session->asPlayer(), KnownPermissions::PERMISSION_GENERATE)) {
 			return;
 		}
-		$types = ["oak" => TreeType::OAK, "birch" => TreeType::BIRCH, "jungle" => TreeType::JUNGLE, "spruce" => TreeType::SPRUCE];
+		$types = self::TYPES;
 		if (count($args) === 1 && strtolower($args[0]) === "list") {
 			$session->sendMessage("tree-list", ["{types}" => implode(", ", array_keys($types))]);
 			return;

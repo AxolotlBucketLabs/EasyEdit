@@ -17,6 +17,16 @@ final class CommandCompletion
 	private static ?CommandHardEnum $directions = null;
 	/** @var array<string, CommandHardEnum> */
 	private static array $flagEnums = [];
+	/** @var array<string, CommandHardEnum> */
+	private static array $choices = [];
+
+	/** @param list<string> $values */
+	public static function choice(string $name, array $values, bool $optional = false): CommandParameter
+	{
+		$key = implode("\0", $values);
+		$enum = self::$choices[$key] ??= new CommandHardEnum("EasyEditChoice" . substr(hash("sha256", $key), 0, 16), $values);
+		return CommandParameter::enum($name, $enum, 0, $optional);
+	}
 
 	/**
 	 * @param array<string, bool> $order
@@ -32,6 +42,9 @@ final class CommandCompletion
 			}
 		}
 		$result = [new CommandOverload(false, $parameters)];
+		if ($flags === []) {
+			return $result;
+		}
 		foreach ($flags as $name => $flag) {
 			$aliases = ["--" . $name, "-" . $flag->getId()];
 			foreach ($flag->getAliases() as $alias) {
@@ -66,6 +79,9 @@ final class CommandCompletion
 		$result = [];
 		foreach ($positionals as $parameters) {
 			$result[] = new CommandOverload(false, $parameters);
+		}
+		if ($flags === []) {
+			return $result;
 		}
 		// The empty positional overload from build() is replaced by the variants above.
 		return [...$result, ...array_slice(self::build([], $flags), 1)];

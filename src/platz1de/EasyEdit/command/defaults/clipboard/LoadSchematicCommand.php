@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\command\defaults\clipboard;
 
 use Generator;
+use platz1de\EasyEdit\command\CommandCompletion;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\flags\CommandFlag;
 use platz1de\EasyEdit\command\flags\CommandFlagCollection;
@@ -14,9 +15,16 @@ use platz1de\EasyEdit\schematic\SchematicFileAdapter;
 use platz1de\EasyEdit\session\Session;
 use platz1de\EasyEdit\task\schematic\SchematicLoadTask;
 use platz1de\EasyEdit\utils\MixedUtils;
+use pocketmine\network\mcpe\protocol\AvailableCommandsPacket;
+use pocketmine\network\mcpe\protocol\types\command\CommandParameter;
 
 class LoadSchematicCommand extends EasyEditCommand
 {
+	public function getCompletionOverloads(Session $session): array
+	{
+		return CommandCompletion::withPositionals([[CommandParameter::standard("schematic", AvailableCommandsPacket::ARG_TYPE_STRING)]], []);
+	}
+
 	public function __construct()
 	{
 		parent::__construct("/loadschematic", [KnownPermissions::PERMISSION_READDISK, KnownPermissions::PERMISSION_CLIPBOARD], ["/load"]);

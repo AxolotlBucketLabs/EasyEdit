@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace platz1de\EasyEdit\command\defaults\selection;
 
 use Generator;
+use platz1de\EasyEdit\command\CommandCompletion;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\command\exception\PatternParseException;
@@ -15,10 +16,20 @@ use platz1de\EasyEdit\pattern\BlockMask;
 use platz1de\EasyEdit\pattern\parser\ParseError;
 use platz1de\EasyEdit\pattern\parser\PatternParser;
 use platz1de\EasyEdit\session\Session;
+use pocketmine\network\mcpe\protocol\AvailableCommandsPacket;
+use pocketmine\network\mcpe\protocol\types\command\CommandParameter;
 use pocketmine\data\bedrock\block\convert\UnsupportedBlockStateException;
 
 class MaskCommand extends EasyEditCommand
 {
+	public function getCompletionOverloads(Session $session): array
+	{
+		return CommandCompletion::withPositionals([
+			[CommandCompletion::choice("action", ["clear"])],
+			[CommandParameter::standard("block", AvailableCommandsPacket::ARG_TYPE_STRING, 0, true)]
+		], []);
+	}
+
 	public function __construct()
 	{
 		parent::__construct("/mask", [KnownPermissions::PERMISSION_EDIT]);

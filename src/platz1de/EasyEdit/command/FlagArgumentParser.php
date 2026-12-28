@@ -32,7 +32,7 @@ trait FlagArgumentParser
 	/**
 	 * @return CommandFlag[]
 	 */
-	protected function getCompletionFlags(Session $session): array
+	public function getCompletionFlags(Session $session): array
 	{
 		return $this->getKnownFlags($session);
 	}

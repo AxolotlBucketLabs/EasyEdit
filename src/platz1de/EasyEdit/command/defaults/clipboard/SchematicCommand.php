@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace platz1de\EasyEdit\command\defaults\clipboard;
 
 use Generator;
+use platz1de\EasyEdit\command\CommandCompletion;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\command\flags\CommandFlag;
@@ -21,9 +22,22 @@ use platz1de\EasyEdit\task\schematic\SchematicLoadTask;
 use platz1de\EasyEdit\task\schematic\SchematicSaveTask;
 use platz1de\EasyEdit\thread\input\task\CleanStorageTask;
 use pocketmine\Server;
+use pocketmine\network\mcpe\protocol\AvailableCommandsPacket;
+use pocketmine\network\mcpe\protocol\types\command\CommandParameter;
 
 class SchematicCommand extends EasyEditCommand
 {
+	private const NAMED_ACTIONS = ["load", "create", "paste"];
+	private const SIMPLE_ACTIONS = ["list", "unload"];
+
+	public function getCompletionOverloads(Session $session): array
+	{
+		return CommandCompletion::withPositionals([
+			[CommandCompletion::choice("action", self::SIMPLE_ACTIONS)],
+			[CommandCompletion::choice("action", self::NAMED_ACTIONS), CommandParameter::standard("schematic", AvailableCommandsPacket::ARG_TYPE_STRING)]
+		], []);
+	}
+
 	public function __construct()
 	{
 		parent::__construct("/schem", [KnownPermissions::PERMISSION_CLIPBOARD], ["/schematic", "/schematics"]);
@@ -41,8 +55,8 @@ class SchematicCommand extends EasyEditCommand
 	public function parseArguments(CommandFlagCollection $flags, Session $session, array $args): Generator
 	{
 		$action = strtolower($args[0] ?? "");
-		if (!in_array($action, ["list", "load", "unload", "create", "paste"], true)
-			|| count($args) !== (in_array($action, ["list", "unload"], true) ? 1 : 2)) {
+		if (!in_array($action, self::SIMPLE_ACTIONS, true) && !in_array($action, self::NAMED_ACTIONS, true)
+			|| count($args) !== (in_array($action, self::SIMPLE_ACTIONS, true) ? 1 : 2)) {
 			throw new InvalidUsageException();
 		}
 		$player = $session->asPlayer();

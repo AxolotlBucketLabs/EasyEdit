@@ -6,9 +6,32 @@ use Generator;
 use platz1de\EasyEdit\command\flags\CommandFlag;
 use platz1de\EasyEdit\command\flags\CommandFlagCollection;
 use platz1de\EasyEdit\session\Session;
+use pocketmine\network\mcpe\protocol\types\command\CommandOverload;
 
 class FlagRemapAlias extends EasyEditCommand
 {
+	/** @return CommandOverload[] */
+	public function getCompletionOverloads(Session $session): array
+	{
+		$fixed = [];
+		foreach ($this->parent->getCompletionFlags($session) as $name => $flag) {
+			if ($flag->getName() === $this->flag->getName()) {
+				$fixed[] = "--" . $name;
+			}
+		}
+		return array_values(array_filter($this->parent->getCompletionOverloads($session), static function (CommandOverload $overload) use ($fixed): bool {
+			$first = $overload->getParameters()[0] ?? null;
+			if ($first !== null && $first->paramName === "flag") {
+				foreach ($fixed as $name) {
+					if (in_array($name, $first->enum?->getValues() ?? [], true)) {
+						return false;
+					}
+				}
+			}
+			return true;
+		}));
+	}
+
 	public function __construct(private EasyEditCommand $parent, private CommandFlag $flag, string $name, array $aliases = [])
 	{
 		parent::__construct($name, $parent->getPermissions(), $aliases);

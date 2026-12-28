@@ -10,9 +10,7 @@ use platz1de\EasyEdit\session\Session;
 use platz1de\EasyEdit\utils\Messages;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
-use pocketmine\network\mcpe\protocol\AvailableCommandsPacket;
 use pocketmine\network\mcpe\protocol\types\command\CommandOverload;
-use pocketmine\network\mcpe\protocol\types\command\CommandParameter;
 use pocketmine\player\Player;
 use pocketmine\plugin\Plugin;
 use pocketmine\plugin\PluginOwned;
@@ -62,7 +60,13 @@ abstract class EasyEditCommand extends Command implements PluginOwned, CommandEx
 	 */
 	public function getCompletionOverloads(Session $session): array
 	{
-		return [new CommandOverload(false, [CommandParameter::standard("args", AvailableCommandsPacket::ARG_TYPE_RAWTEXT, 0, true)])];
+		return [new CommandOverload(false, [])];
+	}
+
+	/** @return CommandFlag[] */
+	public function getCompletionFlags(Session $session): array
+	{
+		return $this->getKnownFlags($session);
 	}
 
 	/**

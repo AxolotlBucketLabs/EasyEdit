@@ -44,7 +44,7 @@ class OverlayCommand extends AliasedPatternCommand
 	/**
 	 * @return CommandFlag[]
 	 */
-	protected function getCompletionFlags(Session $session): array
+	public function getCompletionFlags(Session $session): array
 	{
 		return [
 			"pattern" => new PatternCommandFlag("pattern", [], "p"),

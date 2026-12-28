@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace platz1de\EasyEdit\command\defaults\generation;
 
 use Generator;
+use platz1de\EasyEdit\command\CommandCompletion;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\command\flags\BlockCommandFlag;
@@ -15,11 +16,23 @@ use platz1de\EasyEdit\math\BlockVector;
 use platz1de\EasyEdit\pattern\functional\DecorationPattern;
 use platz1de\EasyEdit\selection\Cube;
 use platz1de\EasyEdit\session\Session;
+use pocketmine\network\mcpe\protocol\AvailableCommandsPacket;
+use pocketmine\network\mcpe\protocol\types\command\CommandParameter;
 use platz1de\EasyEdit\task\editing\SetTask;
 use platz1de\EasyEdit\utils\ConfigManager;
 
 class DecorationCommand extends EasyEditCommand
 {
+	public function getCompletionOverloads(Session $session): array
+	{
+		return CommandCompletion::withPositionals([[
+			CommandParameter::standard("block", AvailableCommandsPacket::ARG_TYPE_STRING),
+			CommandParameter::standard("radius", AvailableCommandsPacket::ARG_TYPE_INT),
+			CommandParameter::standard("density", AvailableCommandsPacket::ARG_TYPE_INT, 0, true),
+			CommandParameter::standard("seed", AvailableCommandsPacket::ARG_TYPE_INT, 0, true)
+		]], []);
+	}
+
 	public function __construct()
 	{
 		parent::__construct("/decoration", [KnownPermissions::PERMISSION_GENERATE, KnownPermissions::PERMISSION_EDIT], ConfigManager::builderToolsCompatibility() ? ["/d"] : []);

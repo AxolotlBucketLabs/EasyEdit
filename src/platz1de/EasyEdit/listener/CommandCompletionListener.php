@@ -56,7 +56,8 @@ final class CommandCompletionListener
 				$updated = false;
 				foreach ($data->commandData as $commandData) {
 					$command = Server::getInstance()->getCommandMap()->getCommand($commandData->name);
-					if (!$command instanceof EasyEditCommand || $command->getLabel() !== $commandData->name ||
+					if (!$command instanceof EasyEditCommand ||
+						($command->getLabel() !== $commandData->name && !in_array($commandData->name, $command->getAliases(), true)) ||
 						$command->getDescription() !== $commandData->description) {
 						continue;
 					}

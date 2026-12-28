@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace platz1de\EasyEdit\command\defaults\utility;
 
 use Generator;
+use platz1de\EasyEdit\command\CommandCompletion;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\command\flags\CommandFlag;
@@ -14,6 +15,11 @@ use platz1de\EasyEdit\session\Session;
 
 class ClearInventoryCommand extends EasyEditCommand
 {
+	public function getCompletionOverloads(Session $session): array
+	{
+		return CommandCompletion::withPositionals([[CommandCompletion::choice("confirmation", ["confirm"])]], []);
+	}
+
 	public function __construct()
 	{
 		parent::__construct("/clearinventory", [KnownPermissions::PERMISSION_CLEAR_INVENTORY], ["/ci"]);

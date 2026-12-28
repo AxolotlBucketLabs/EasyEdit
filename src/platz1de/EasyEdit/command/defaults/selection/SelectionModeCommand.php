@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\command\defaults\selection;
 
 use Generator;
+use platz1de\EasyEdit\command\CommandCompletion;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\command\flags\CommandFlag;
@@ -12,6 +13,13 @@ use platz1de\EasyEdit\session\Session;
 
 class SelectionModeCommand extends EasyEditCommand
 {
+	private const MODES = ["cuboid", "extend", "poly"];
+
+	public function getCompletionOverloads(Session $session): array
+	{
+		return CommandCompletion::withPositionals([[CommandCompletion::choice("mode", self::MODES)]], []);
+	}
+
 	public function __construct()
 	{
 		parent::__construct("/sel", [KnownPermissions::PERMISSION_SELECT], ["/selection"]);
@@ -30,7 +38,7 @@ class SelectionModeCommand extends EasyEditCommand
 	/** @return Generator<CommandFlag> */
 	public function parseArguments(CommandFlagCollection $flags, Session $session, array $args): Generator
 	{
-		if (count($args) !== 1 || !in_array($args[0], ["cuboid", "extend", "poly"], true)) {
+		if (count($args) !== 1 || !in_array($args[0], self::MODES, true)) {
 			throw new InvalidUsageException();
 		}
 		$session->setSelectionMode($args[0]);

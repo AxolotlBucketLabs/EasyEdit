@@ -76,7 +76,7 @@ class CopyCommand extends EasyEditCommand
 	/**
 	 * @return CommandFlag[]
 	 */
-	protected function getCompletionFlags(Session $session): array
+	public function getCompletionFlags(Session $session): array
 	{
 		return [
 			"center" => VectorCommandFlag::with(OffGridBlockVector::zero(), "relative", [], "c"),
