@@ -20,7 +20,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 - [x] `c53c4bfd` uses `World::setChunk()` for full chunk replacements and retains the subchunk update path for small edits. A disposable-server probe verified that a block survives save, unload and reload.
 - [x] `cba99a6e` resends virtual window and outline blocks after a client receives a chunk. Visual behavior still needs verification with a Bedrock client.
 - [ ] Test #118, #122 and older undo reports with blocks, tiles, entities and collision across chunks, negative coordinates, undo/redo and save/reload. Use a separate copy of the world. The data loss reported in #118 has yet to be reproduced.
-- [ ] Test #116 and the rotate/flip reports on all three axes with large selections, negative offsets, directional blocks and NBT. Compare each block against the expected transformation.
+- [ ] Test #116 and the rotate/flip reports on all three axes with large selections and negative offsets. A Golem test covers four rotations, paired flips on each axis, a directional stair, an inventory tile, an excluded block, and undo/redo. Vertical tile flips now use the sum of both Y bounds.
 - [ ] Test `history-depth`, copy/cut/paste and cleanup when a world unloads. Verify rendering and persistence separately.
 
 ## M3 — Compatibility and automated checks

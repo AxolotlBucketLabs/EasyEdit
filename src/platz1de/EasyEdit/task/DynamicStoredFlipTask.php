@@ -51,7 +51,7 @@ class DynamicStoredFlipTask extends ExecutableTask
 		foreach ($selection->requestBlockStates() as $key => $state) {
 			$palette[$key] = BlockRotationManipulator::flip($this->axis, $state);
 		}
-		$map = BlockStateTranslationManager::requestRuntimeId($palette);
+		$map = $palette === [] ? [] : BlockStateTranslationManager::requestRuntimeId($palette);
 
 		//TODO: Add a less wasteful way to copy a selection properly
 		$flipped = $selection->createSafeClone();
@@ -65,14 +65,23 @@ class DynamicStoredFlipTask extends ExecutableTask
 		$constructors = iterator_to_array(match ($this->axis) {
 			Axis::X => $selection->asShapeConstructors(function (int $x, int $y, int $z) use ($dx, $selection, $flipped, $map): void {
 				$block = $selection->getIterator()->getBlock($x, $y, $z);
+				if ($block === 0) {
+					return;
+				}
 				$flipped->addBlock($dx - $x, $y, $z, $map[$block] ?? throw new UnexpectedValueException("Unknown block $block"));
 			}, SelectionContext::full()),
 			Axis::Y => $selection->asShapeConstructors(function (int $x, int $y, int $z) use ($dy, $selection, $flipped, $map): void {
 				$block = $selection->getIterator()->getBlock($x, $y, $z);
+				if ($block === 0) {
+					return;
+				}
 				$flipped->addBlock($x, $dy - $y, $z, $map[$block] ?? throw new UnexpectedValueException("Unknown block $block"));
 			}, SelectionContext::full()),
 			Axis::Z => $selection->asShapeConstructors(function (int $x, int $y, int $z) use ($dz, $selection, $flipped, $map): void {
 				$block = $selection->getIterator()->getBlock($x, $y, $z);
+				if ($block === 0) {
+					return;
+				}
 				$flipped->addBlock($x, $y, $dz - $z, $map[$block] ?? throw new UnexpectedValueException("Unknown block $block"));
 			}, SelectionContext::full()),
 			default => throw new UnexpectedValueException("Invalid axis " . $this->axis)
@@ -83,8 +92,9 @@ class DynamicStoredFlipTask extends ExecutableTask
 				$constructor->moveTo($chunk);
 			}
 		}
+		$coordinateSum = $selection->getPos1()->getComponent($this->axis) + $selection->getPos2()->getComponent($this->axis);
 		foreach ($selection->getTiles($selection->getPos1(), $selection->getPos2()) as $tile) {
-			$flipped->addTile(TileUtils::flipCompound($this->axis, $tile, $selection->getPos2()->getComponent($this->axis)));
+			$flipped->addTile(TileUtils::flipCompound($this->axis, $tile, $coordinateSum));
 		}
 		if ($this->shouldWriteInPlace()) {
 			StorageModule::forceStore($this->saveId, $flipped);

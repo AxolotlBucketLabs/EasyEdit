@@ -137,7 +137,9 @@ class ChunkController
 							if (!is_int($block)) {
 								throw new \UnexpectedValueException("Invalid block palette entry");
 							}
-							$palette[$block] = $block;
+							if ($block !== 0) {
+								$palette[$block] = $block;
+							}
 						}
 					}
 				}

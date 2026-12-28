@@ -63,21 +63,21 @@ class TileUtils
 	/**
 	 * @param int         $axis
 	 * @param CompoundTag $compoundTag
-	 * @param int         $maxX
+	 * @param int         $coordinateSum Sum of the minimum and maximum coordinates on the axis
 	 * @return CompoundTag|null
 	 */
-	public static function flipCompound(int $axis, CompoundTag $compoundTag, int $maxX): ?CompoundTag
+	public static function flipCompound(int $axis, CompoundTag $compoundTag, int $coordinateSum): ?CompoundTag
 	{
 		$compoundTag = clone $compoundTag;
 		switch ($axis) {
 			case Axis::X:
-				$compoundTag->setInt(Tile::TAG_X, $maxX - $compoundTag->getInt(Tile::TAG_X));
+				$compoundTag->setInt(Tile::TAG_X, $coordinateSum - $compoundTag->getInt(Tile::TAG_X));
 				break;
 			case Axis::Z:
-				$compoundTag->setInt(Tile::TAG_Z, $maxX - $compoundTag->getInt(Tile::TAG_Z));
+				$compoundTag->setInt(Tile::TAG_Z, $coordinateSum - $compoundTag->getInt(Tile::TAG_Z));
 				break;
 			case Axis::Y:
-				$compoundTag->setInt(Tile::TAG_Y, $maxX - $compoundTag->getInt(Tile::TAG_Y));
+				$compoundTag->setInt(Tile::TAG_Y, $coordinateSum - $compoundTag->getInt(Tile::TAG_Y));
 				break;
 		}
 
@@ -86,10 +86,10 @@ class TileUtils
 		if ($compoundTag->getTag(Chest::TAG_PAIRX) instanceof IntTag && $compoundTag->getTag(Chest::TAG_PAIRZ) instanceof IntTag) {
 			switch ($axis) {
 				case Axis::X:
-					$compoundTag->setInt(Chest::TAG_PAIRX, $maxX - $compoundTag->getInt(Chest::TAG_PAIRX));
+					$compoundTag->setInt(Chest::TAG_PAIRX, $coordinateSum - $compoundTag->getInt(Chest::TAG_PAIRX));
 					break;
 				case Axis::Z:
-					$compoundTag->setInt(Chest::TAG_PAIRZ, $maxX - $compoundTag->getInt(Chest::TAG_PAIRZ));
+					$compoundTag->setInt(Chest::TAG_PAIRZ, $coordinateSum - $compoundTag->getInt(Chest::TAG_PAIRZ));
 					break;
 			}
 		}

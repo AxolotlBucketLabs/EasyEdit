@@ -1,0 +1,28 @@
+{"op":"spawn","args":{"name":"EasyTransform"}}
+{"op":"op","player":"EasyTransform"}
+{"op":"script","args":{"file":"easyedit-transform.php","params":{"action":"source"}}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//pos1 256 90 256"}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//pos2 258 90 256"}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//copy --exclude stone"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//rotate"}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//rotate"}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//rotate"}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//rotate"}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//flip x"}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//flip x"}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//flip y"}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//flip y"}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//flip z"}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//flip z"}}
+{"op":"wait","args":{"ticks":120}}
+{"op":"script","args":{"file":"easyedit-transform.php","params":{"action":"target"}}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//paste"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-transform.php","params":{"action":"pasted"}}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-transform.php","params":{"action":"undone"}}}
+{"op":"chat","player":"EasyTransform","args":{"message":"//redo"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-transform.php","params":{"action":"pasted"}}}

@@ -49,7 +49,7 @@ class DynamicStoredRotateTask extends ExecutableTask
 		foreach ($selection->requestBlockStates() as $key => $state) {
 			$palette[$key] = BlockRotationManipulator::rotate($state);
 		}
-		$map = BlockStateTranslationManager::requestRuntimeId($palette);
+		$map = $palette === [] ? [] : BlockStateTranslationManager::requestRuntimeId($palette);
 
 		$rotated = $selection->createSafeClone();
 		$rotated->free();
@@ -60,6 +60,9 @@ class DynamicStoredRotateTask extends ExecutableTask
 		$dz = $selection->getPos2()->z;
 		$constructors = iterator_to_array($selection->asShapeConstructors(function (int $x, int $y, int $z) use ($dz, $selection, $rotated, $map): void {
 			$block = $selection->getIterator()->getBlock($x, $y, $z);
+			if ($block === 0) {
+				return;
+			}
 			$rotated->addBlock($dz - $z, $y, $x, $map[$block] ?? throw new RuntimeException("Missing block $block"));
 		}, SelectionContext::full()));
 		//TODO: add possibility to response to requests
