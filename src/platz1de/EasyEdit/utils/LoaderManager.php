@@ -52,7 +52,7 @@ class LoaderManager
 	}
 
 	/**
-	 * Implementation of World::setChunk without loading unnecessary Chunks which get overwritten anyways
+	 * Install edited chunks, using subchunk packets for small edits when available.
 	 * @param World            $world
 	 * @param int              $x
 	 * @param int              $z
@@ -76,30 +76,34 @@ class LoaderManager
 			}
 		}
 
-		$chunk->setTerrainDirty();
+		if ($preparedInjections === []) {
+			$world->setChunk($x, $z, $chunk);
+			// The supplied tile data is authoritative, including when setChunk transferred old tiles.
+			foreach ($chunk->getTiles() as $tile) {
+				$tile->close();
+			}
+			foreach ($world->getChunkPlayers($x, $z) as $player) {
+				ChunkRefreshListener::getInstance()->addAffectedPlayer($player->getName());
+			}
+		} else {
+			$chunk->setTerrainDirty();
+			(function () use ($preparedInjections, $z, $x, $chunkHash, $chunk): void {
+				$this->chunks[$chunkHash] = $chunk;
+				$this->blockCacheSize -= count($this->blockCache[$chunkHash] ?? []);
+				unset($this->blockCache[$chunkHash], $this->changedBlocks[$chunkHash], $this->blockCollisionBoxCache[$chunkHash]);
 
-		(function () use ($preparedInjections, $z, $x, $chunkHash, $chunk): void {
-			$this->chunks[$chunkHash] = $chunk;
-
-			unset($this->blockCache[$chunkHash], $this->changedBlocks[$chunkHash], $this->blockCollisionBoxCache[$chunkHash]);
-
-			foreach ($this->getChunkListeners($x, $z) as $loader) {
-				//In 1.16 Mojang really ruined Chunk updates, normal block rendering is delayed by about 1-5 seconds
-				if ($loader instanceof Player) {
-					if ($preparedInjections !== []) {
+				foreach ($this->getChunkListeners($x, $z) as $loader) {
+					if ($loader instanceof Player) {
 						foreach ($preparedInjections as $injection) {
 							//Hack to allow instant, flicker-free block setting, costly network wise
 							$loader->getNetworkSession()->sendDataPacket(UpdateSubChunkBlocksInjector::create($injection));
 						}
 					} else {
 						$loader->onChunkChanged($x, $z, $chunk);
-						ChunkRefreshListener::getInstance()->addAffectedPlayer($loader->getName());
 					}
-				} else {
-					$loader->onChunkChanged($x, $z, $chunk);
 				}
-			}
-		})->call($world);
+			})->call($world);
+		}
 
 		foreach ($chunkInformation->getTiles() as $rawTile) {
 			$tile = TileFactory::getInstance()->createFromData($world, $rawTile);
