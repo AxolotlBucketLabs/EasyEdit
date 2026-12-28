@@ -1,0 +1,29 @@
+{"op":"spawn","args":{"name":"EasyPoly"}}
+{"op":"op","player":"EasyPoly"}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-polygon.php","params":{"action":"prepare"}}}
+{"op":"wait","args":{"ticks":200}}
+{"op":"script","args":{"file":"easyedit-polygon.php","params":{"action":"setup"}}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//sel poly"}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//pos1 -18 90 -18"}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//pos2 -12 92 -18"}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//pos2 -12 92 -16"}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//pos2 -16 92 -16"}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//pos2 -16 92 -12"}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//pos2 -18 92 -12"}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//mask stone"}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//set dirt"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-polygon.php","params":{"action":"edited"}}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//mask dirt"}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//copy --position -18,90,-18"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//mask clear"}}
+{"op":"script","args":{"file":"easyedit-polygon.php","params":{"action":"target"}}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//paste"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-polygon.php","params":{"action":"pasted"}}}
+{"op":"chat","player":"EasyPoly","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-polygon.php","params":{"action":"undone"}}}
+{"op":"reset"}
