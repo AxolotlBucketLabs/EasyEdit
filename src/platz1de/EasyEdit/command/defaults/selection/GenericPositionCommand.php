@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\command\defaults\selection;
 
 use platz1de\EasyEdit\command\EasyEditCommand;
+use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\command\exception\NoTargetBlockException;
 use platz1de\EasyEdit\command\FlagArgumentParser;
 use platz1de\EasyEdit\command\flags\CommandFlag;
@@ -38,6 +39,10 @@ class GenericPositionCommand extends EasyEditCommand
 			}
 			$session->selectPos($block->getPosition(), $this->number);
 			return;
+		}
+		if (($flags->hasFlag("x") || $flags->hasFlag("y") || $flags->hasFlag("z"))
+			&& !($flags->hasFlag("x") && $flags->hasFlag("y") && $flags->hasFlag("z"))) {
+			throw new InvalidUsageException();
 		}
 		if ($flags->hasFlag("x") && $flags->hasFlag("y") && $flags->hasFlag("z")) {
 			$session->selectPos(Position::fromObject(ArgumentParser::parseCoordinates($session, $flags->getStringFlag("x"), $flags->getStringFlag("y"), $flags->getStringFlag("z")), $session->asPlayer()->getPosition()->getWorld()), $this->number);

@@ -86,12 +86,12 @@ class LineCommand extends EasyEditCommand
 	 */
 	public function parseArguments(CommandFlagCollection $flags, Session $session, array $args): Generator
 	{
-		if (isset($args[0]) && !is_numeric($args[0])) {
+		$mode = strtolower($args[0] ?? "");
+		if (in_array($mode, ["find", "search", "solid", "no-diagonal", "find-direct", "find-line"], true)) {
 			if (!$flags->hasFlag("mode")) {
-				yield IntegerCommandFlag::with(match ($args[0]) {
+				yield IntegerCommandFlag::with(match ($mode) {
 					"find", "search" => self::MODE_PATH,
-					"solid", "no-diagonal", "find-direct", "find-line" => self::MODE_SOLID_PATH,
-					default => self::MODE_LINE
+					"solid", "no-diagonal", "find-direct", "find-line" => self::MODE_SOLID_PATH
 				}, "mode");
 			}
 			array_shift($args);

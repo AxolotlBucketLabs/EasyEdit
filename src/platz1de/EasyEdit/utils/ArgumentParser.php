@@ -5,7 +5,6 @@ namespace platz1de\EasyEdit\utils;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\math\OffGridBlockVector;
-use platz1de\EasyEdit\pattern\parser\ParseError;
 use platz1de\EasyEdit\session\Session;
 use pocketmine\math\Facing;
 use pocketmine\math\Vector3;
@@ -22,17 +21,29 @@ class ArgumentParser
 	 */
 	public static function parseCoordinatesNonRounded(Session $session, string $x, string $y, string $z): Vector3
 	{
+		foreach ([$x, $y, $z] as $coordinate) {
+			$number = str_starts_with($coordinate, "~") || str_starts_with($coordinate, "^") ? substr($coordinate, 1) : $coordinate;
+			if ($number !== "" && (!is_numeric($number) || !is_finite((float) $number))) {
+				throw new InvalidUsageException();
+			}
+			if ($coordinate === "") {
+				throw new InvalidUsageException();
+			}
+		}
 		$player = $session->asPlayer();
 		if ($x !== "" && $x[0] === "^") {
 			//really weird directional coordinates, this essentially rotates the whole coordinate system
 			if (($y[0] ?? "") !== "^" || ($z[0] ?? "") !== "^") {
-				throw new ParseError("Invalid directional coordinates");
+				throw new InvalidUsageException();
 			}
 			$d = $player->getDirectionVector();
 			return $player->getEyePos()
 				->addVector((new Vector3(-$d->getZ(), 0, $d->getX()))->normalize()->multiply((float) substr($x, 1)))
 				->addVector($player->getDirectionVector()->cross(new Vector3($d->getZ(), 0, -$d->getX()))->normalize()->multiply((float) substr($y, 1)))
 				->addVector($player->getDirectionVector()->multiply((float) substr($z, 1)));
+		}
+		if (str_starts_with($y, "^") || str_starts_with($z, "^")) {
+			throw new InvalidUsageException();
 		}
 		return new Vector3(self::parseCoordinate($player->getPosition()->getX(), $x), self::parseCoordinate($player->getPosition()->getY(), $y), self::parseCoordinate($player->getPosition()->getZ(), $z));
 	}

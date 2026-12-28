@@ -1,0 +1,23 @@
+{"op":"spawn","args":{"name":"EasyCoords"}}
+{"op":"op","player":"EasyCoords"}
+{"op":"wait","args":{"ticks":30}}
+{"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"setup"}}}
+{"op":"teleport","player":"EasyCoords","args":{"x":256.5,"y":200,"z":256.5}}
+{"op":"wait","args":{"ticks":20}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//sel cuboid"}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//pos1 256 200 256"}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//pos2 257 200 257"}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//pos1 bad bad bad"}}
+{"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"selection"}}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//pos2 ~bad ~ ~"}}
+{"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"selection"}}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//pos1 256"}}
+{"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"selection"}}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//pos1 ^1 200 ^2"}}
+{"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"selection"}}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//pos1 1e999 200 256"}}
+{"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"selection"}}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//line nonsense 258 200 256 stone"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"line-empty"}}}
+{"op":"reset"}
