@@ -18,7 +18,7 @@ Permission names in the tables omit the `easyedit.` prefix. For example, `select
 | `//view` | `select` | View the selection. `//show` is an alias. |
 | `//wand` | `util` | Get a selection axe. Selecting also requires `select`. |
 
-In polygon mode, `//pos1` starts the polygon and `//pos2` adds vertices. The vertices define the inclusive height range. See [selection design](SELECTION-DESIGN.md) for limits and supported operations.
+In polygon mode, `//pos1` starts the polygon and `//pos2` adds vertices. The vertices define the inclusive height range. Polygon selections support set, replace, copy, cut and biome edits. Other operations reject polygons when their behavior is undefined. Polygons require 3 to 64 distinct vertices, cannot cross themselves or contain collinear edges, and are limited to 65,536 bounding columns.
 
 ## Editing
 
@@ -61,7 +61,7 @@ History and clipboard data are session-local. Use `//schem` to save a selection 
 | `//schem paste <name>` | `clipboard`, `readdisk`, `edit` | Paste a named schematic. |
 | `//loadschematic <name>`, `//saveschematic <name>` | `clipboard` and `readdisk` or `writedisk` | Load to or save from the clipboard. The aliases are `//load` and `//save`. |
 
-`//schematic` and `//schematics` alias `//schem`. EasyEdit reads Sponge, MCEdit and MCStructure files and writes Sponge files. See [migration guidance](BUILDERTOOLS-MIGRATION.md#schematic-and-world-data) for format limits.
+`//schematic` and `//schematics` alias `//schem`. EasyEdit reads Sponge, MCEdit and MCStructure files and writes Sponge files. See [migration guidance](MIGRATION.md#schematic-and-world-data) for format limits.
 
 ## Generation
 
@@ -76,7 +76,17 @@ History and clipboard data are session-local. Use `//schem` to save a selection 
 | `//decoration <block> <radius> [density] [seed]` | `generate`, `edit` | Decorate exposed surfaces. |
 | `//noise` | `generate`, `edit` | Apply the noise generator to the selection. |
 
-Shape commands also accept named flags such as `--hollow` and `--thickness` where supported. See [generation tools](GENERATION-TOOLS.md) for bounds and replacement rules.
+Shape commands also accept named flags such as `--hollow` and `--thickness` where supported.
+
+### Generation limits
+
+`//tree list` lists oak, birch, jungle and spruce. `//tree oak 123` uses a seed. The surrounding chunks must be loaded, and placement skips blocks whose state changed after planning.
+
+`//island` accepts a radius of 1 to 32 and a depth of 1 to 16, defaulting to 8. The grass surface is at the player's block position. The tapered layers replace only air and water without tiles. A seed controls variation at the edge.
+
+`//decoration` accepts a radius of 1 to 32 and a density of 0 to 100 percent, defaulting to 90. It searches up to 16 blocks above and below the player and preserves occupied blocks and tiles. A seed controls placement.
+
+Generation uses normal edit history and the active session mask. Cancellation can leave a partial edit that can be undone while the session remains available.
 
 ## Brushes and utilities
 
@@ -85,7 +95,7 @@ Shape commands also accept named flags such as `--hollow` and `--thickness` wher
 | `//brush sphere`, `//brush cube`, `//brush cylinder`, `//brush pyramid` | `brush`, `edit` to use | Create a shape brush. |
 | `//brush cone`, `//brush torus`, `//brush ellipsoid` | `brush`, `edit` to use | Create another shape brush. |
 | `//brush smooth`, `//brush naturalize`, `//brush paste` | `brush`, `edit` to use | Smooth, naturalize or paste with a brush. |
-| `//brush expand`, `//brush expand-down`, `//brush smooth-top`, `//brush smooth-bottom` | `brush`, `edit` to use | Edit connected faces or smooth a surface. See [face brush behavior](REPAIR-AND-BRUSH-DESIGN.md). |
+| `//brush expand`, `//brush expand-down`, `//brush smooth-top`, `//brush smooth-bottom` | `brush`, `edit` to use | Edit connected faces or smooth a surface. See [face brushes](#face-brushes). |
 | `//fill [block] [direction]`, `//drain [--selection\|--connected]` | `generate`, `edit` | Fill a connected area or drain liquids. Defaults depend on compatibility mode. |
 | `//line [find\|solid] <x> <y> <z> [block]` | `generate`, `edit` | Draw a line or find a path to a position. |
 | `//blockinfo`, `//iteminfo` | `util` | Get a block information stick or inspect the held item. |
@@ -96,8 +106,14 @@ Shape commands also accept named flags such as `--hollow` and `--thickness` wher
 | `//status`, `//cancel`, `//benchmark` | `manage` | Inspect or cancel the current task, or run a benchmark on a temporary world. |
 | `//pastestates` | `manage`, `generate`, `edit` | Place known block states for debugging. |
 
-The `//br` alias opens brush commands. See [patterns](wiki/Patterns.md) for block and condition syntax.
+The `//br` alias opens brush commands. See [patterns](PATTERNS.md) for block and condition syntax.
+
+### Face brushes
+
+`//brush expand 2` extends the connected top face and `//brush expand-down 2` extends the bottom face. The horizontal distance is limited to 1 to 64 and capped by `fill-distance`. The brush replaces air and skips source tiles.
+
+`//brush smooth-top 5` and `//brush smooth-bottom 5` smooth a surface within a radius of 1 to 16. The worker uses a 3 by 3 neighborhood and moves a matching surface by at most one layer toward the median. It requires nine matching samples and skips tiles and occupied destinations. Undo and redo record the changes.
 
 ## BuilderTools compatibility
 
-Set `buildertools-compatibility` to `true` and restart to enable overlapping aliases and `//draw`. In this mode, `//fill` fills the selection and `//flood` runs the connected fill. `//drain` defaults to selection mode. See the [migration guide](BUILDERTOOLS-MIGRATION.md) for permissions, conflicts and differences.
+Set `buildertools-compatibility` to `true` and restart to enable overlapping aliases and `//draw`. In this mode, `//fill` fills the selection and `//flood` runs the connected fill. `//drain` defaults to selection mode. See the [migration guide](MIGRATION.md) for permissions, conflicts and differences.

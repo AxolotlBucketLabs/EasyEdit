@@ -18,7 +18,7 @@ Equivalent means the same basic workflow. Adapted means syntax, defaults, limits
 | --- | --- | --- |
 | `//pos1` (`//1`), `//pos2` (`//2`) | `//pos1`, `//pos2` | Adapted. Coordinates may be supplied explicitly. |
 | `//hpos1` (`//h1`), `//hpos2` (`//h2`) | `//hpos1`, `//hpos2` | Adapted. Targeting uses a bounded ray and rejects missing targets. Short aliases are opt-in. |
-| `//selection`, `//sel` | `//sel` | Adapted. Modes are `cuboid`, `extend`, `poly`. Start a polygon with `//pos1` and add vertices with `//pos2`. The vertices define the height range. See [selection design](SELECTION-DESIGN.md). |
+| `//selection`, `//sel` | `//sel` | Adapted. Modes are `cuboid`, `extend`, `poly`. Start a polygon with `//pos1` and add vertices with `//pos2`. The vertices define the height range. See [selection design](COMMANDS.md#selection). |
 | `//wand`, `//chunk` | `//wand`, `//chunk` | Equivalent for cuboid selection. `//chunk --selection` expands to chunk bounds. |
 | `//fill`, `//set`, `//change` | `//set`, opt-in `//fill` and `//change` | Adapted. The default `//fill` is a connected fill. Compatibility mode exposes it as `//flood`. |
 | `//replace`, `//naturalize`, `//center`, `//walls` (`//wall`), `//outline` (`//hset`) | `//replace`, `//naturalize`, `//center`, `//walls`, `//sides` (`//hset`, opt-in `//outline`) | Adapted. `//sides` includes all six faces and supports thickness. `//walls` uses horizontal faces. Commands without defined polygon semantics reject polygon selections. |
@@ -62,7 +62,7 @@ EasyEdit writes Sponge schematics. It reads Sponge, MCEdit and MCStructure with 
 
 BuilderTools `.btschematics` use PHP serialization. EasyEdit does not deserialize them. Export from a trusted BuilderTools installation to a supported format where possible, then validate the result on a copy of the world. There is no native-format converter in this release. Clipboard, undo and redo data are not migrated between plugins.
 
-The 1.4 world fixer has no safe automatic equivalent. For legacy worlds, stop the server, back up the world and record explicit source and destination block-state mappings. Run a separate offline dry run that counts affected states and identifies tiles before applying any changes to a copy. Preserve tile data only for compatible destinations, review samples and retain the original for recovery. Placed Bedrock blocks cannot reliably reveal the original Java state. See [repair design](REPAIR-AND-BRUSH-DESIGN.md).
+The 1.4 world fixer has no safe automatic equivalent. For legacy worlds, stop the server, back up the world and record explicit source and destination block-state mappings. Run a separate offline dry run that counts affected states and identifies tiles before applying any changes to a copy. Preserve tile data only for compatible destinations, review samples and retain the original for recovery. Placed Bedrock blocks cannot reliably reveal the original Java state. For a known mapping, test an explicit `//replace` on a copied world and inspect the affected states with `//blockinfo` first. EasyEdit does not provide an automatic `//fix` command.
 
 Edits can be partially applied when a task is cancelled. Use undo while the session and server are still running. After a crash or restart, restore from the world backup if the resulting state is uncertain. Session history is not a durable recovery log.
 

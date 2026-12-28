@@ -74,13 +74,17 @@ With an account that has `easyedit.select` and `easyedit.edit`, run these comman
 - `//pos2` selects the second corner.
 - `//set stone` fills the selection with stone.
 
-See the [command and permission reference](docs/COMMANDS.md) for the full command list and schematic formats. Use `//commands` in game to browse available commands. The [pattern guide](docs/wiki/README.md) covers patterns and other operator topics. For existing BuilderTools servers, see the [migration guide](docs/BUILDERTOOLS-MIGRATION.md).
+Use `//commands` in game to browse available commands.
 
-## Integration and validation
+## Documentation
 
-The [documentation index](docs/README.md) links to the plugin API, testing instructions, diagnostics, roadmap and upstream triage.
-
-PHPStan runs at `max`. See [local testing](docs/TESTING.md) for the pinned server checkout and validation commands.
+- [Commands and permissions](docs/COMMANDS.md) covers editing, generation and brushes.
+- [Patterns](docs/PATTERNS.md) explains block states, tags and conditions.
+- [BuilderTools migration](docs/MIGRATION.md) covers aliases, permissions and schematic limits.
+- [Plugin API](docs/PLUGIN-API.md) documents trusted integrations.
+- [Development](docs/DEVELOPMENT.md) covers checks, translations and diagnostics.
+- [Roadmap](docs/ROADMAP.md) records implementation and upstream triage.
+- [Changelog](CHANGELOG.md) records fork and upstream releases.
 
 ## License
 
