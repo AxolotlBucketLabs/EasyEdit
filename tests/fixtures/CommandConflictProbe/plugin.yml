@@ -1,0 +1,5 @@
+name: CommandConflictProbe
+version: 1.0.0
+main: easyedit\probe\CommandConflictProbe
+api: 5.0.0
+loadbefore: [EasyEdit]

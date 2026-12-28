@@ -1,0 +1,6 @@
+{"op":"chat","message":"//draw"}
+{"op":"wait","duration":"2s"}
+{"op":"chat","message":"/easyedit:/draw sphere 2 false"}
+{"op":"wait","duration":"2s"}
+{"op":"report"}
+{"op":"quit"}

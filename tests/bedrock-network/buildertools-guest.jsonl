@@ -1,0 +1,4 @@
+{"op":"chat","message":"//clearinventory confirm"}
+{"op":"wait","duration":"2s"}
+{"op":"report"}
+{"op":"quit"}

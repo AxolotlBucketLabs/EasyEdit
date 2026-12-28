@@ -1,0 +1,32 @@
+{"op":"chat","message":"//sel poly"}
+{"op":"wait","duration":"1s"}
+{"op":"chat","message":"//pos1 256 90 256"}
+{"op":"wait","duration":"1s"}
+{"op":"chat","message":"//pos2 259 91 256"}
+{"op":"wait","duration":"1s"}
+{"op":"chat","message":"//pos2 256 91 259"}
+{"op":"wait","duration":"1s"}
+{"op":"chat","message":"//mask air"}
+{"op":"wait","duration":"1s"}
+{"op":"chat","message":"//set stone"}
+{"op":"wait","duration":"4s"}
+{"op":"chat","message":"//undo"}
+{"op":"wait","duration":"4s"}
+{"op":"chat","message":"//mask clear"}
+{"op":"wait","duration":"1s"}
+{"op":"chat","message":"//sel cuboid"}
+{"op":"wait","duration":"1s"}
+{"op":"chat","message":"//draw sphere 2 false"}
+{"op":"wait","duration":"1s"}
+{"op":"chat","message":"//draw off"}
+{"op":"wait","duration":"1s"}
+{"op":"chat","message":"//cc"}
+{"op":"wait","duration":"1s"}
+{"op":"chat","message":"//biome list"}
+{"op":"wait","duration":"1s"}
+{"op":"chat","message":"//schem list"}
+{"op":"wait","duration":"1s"}
+{"op":"chat","message":"/buildertools"}
+{"op":"wait","duration":"3s"}
+{"op":"report"}
+{"op":"quit"}
