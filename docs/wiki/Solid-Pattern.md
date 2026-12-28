@@ -1,8 +1,7 @@
-# Solid Pattern
+# Solid pattern
 
-Checks if the block at the current position is regarded as "solid" (non-nature block)
+The solid condition matches blocks outside the configured terrain ignore list. It does not test whether a block is physically solid.
 
-WARNING: Contrary to the name, this does not mean the block is solid
-Affected blocks can be configured in the config (normally everything except leaves, fluids & plants)
+For example, `solid(stone)` places stone where the existing block matches the condition. Change `terrain-ignored-blocks` in the [default configuration](../../resources/config.yml) to adjust the list.
 
 [Original wiki page](https://github.com/platz1de/EasyEdit/wiki/Solid-Pattern)

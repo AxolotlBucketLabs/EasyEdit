@@ -1,31 +1,15 @@
-# Random Pattern
+# Random pattern
 
-The Random Pattern as it name suggests selects a random Pattern.
+Separate patterns with commas to choose among them. For example, `dirt,stone,air` chooses one of those blocks at each position.
 
-The patterns are separated by a comma and can be used in any order
+## Weights
 
-Examples:
+Prefix a pattern with a percentage to change its weight.
 
-`dirt,stone,air`
+- `70%dirt,30%grass` weights dirt at 70 and grass at 30.
+- `10%stone,10%dirt` leaves an 80 percent chance of no change.
+- `150%stone,50%dirt` scales the weights to 75 percent stone and 25 percent dirt.
 
-`red_wool,green_wool,yellow_wool,orange_wool`
-
-## Weighted Patterns
-
-When one pattern should be more likely than another, the weighted notation can be used:
-
-`percentage%pattern`
-
-Example:
-
-`70%dirt,30%grass` - 70% chance for dirt, 30% chance for grass
-
-If the sum of given percentages is smaller than 100, there is a chance to not change anything:
-
-`10%stone,10%dirt` - 80% of the selected area will not be affected
-
-If the sum of given percentages is greater than 100, given probabilities are scaled accordingly:
-
-`150%stone,50%dirt` - 75% will be set to stone, 25% will be set to dirt
+See [logical connections](Logical-Connection.md) to try alternatives in order.
 
 [Original wiki page](https://github.com/platz1de/EasyEdit/wiki/Random-Pattern)

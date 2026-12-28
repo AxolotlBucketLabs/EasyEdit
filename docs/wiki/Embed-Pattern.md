@@ -1,17 +1,9 @@
-# Embed Pattern
+# Embed pattern
 
-This pattern is unavailable in the current parser. The examples below are retained for historical reference.
+The current parser does not support this pattern. The original version checked the blocks above neighboring horizontal positions.
 
-Checks if the block at the current position is near a block of the given type at a higher position
+Historical examples include `embed;grass(...)` and `embed;quartz_pillar(chiseled_quartz_block)`. These examples do not run in the current version.
 
-All horizontal sides of the block are checked if they have the block above them. This allows to "embed" the blocks (surround the higher blocks)
-
-See [Checkblock Pattern](Checkblock-Pattern.md) for more information
-
-Examples:
-
-`embed;grass(...)` - Checks if one of the neighbor higher blocks is grass
-
-`embed;quartz_pillar(chiseled_quartz_block)` - Embeds a quartz pillar with chiseled quartz blocks (surrounds the pillars on the floor)
+See [above](Above-Pattern.md) for the supported vertical check.
 
 [Original wiki page](https://github.com/platz1de/EasyEdit/wiki/Embed-Pattern)

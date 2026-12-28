@@ -1,14 +1,9 @@
-# Center Pattern
+# Center pattern
 
-Checks if the block at the current position is part of the selection's center
+The center condition selects the center of a supported shape. For a cuboid, the center can contain one to eight blocks. A cylinder's center is at its base.
 
-Examples:
+For example, `center(red_wool)` places red wool at the center.
 
-`center(red_wool)` - Set the center to red wool
-
-Note: the center of some structures are not what you might expect
-
-- center of cylinders is at the bottom, not at the vertical center
-- center block count of cuboids can range from 1 to 8
+See [sides](Sides-Pattern.md) and [walls](Wall-Pattern.md) for boundary conditions.
 
 [Original wiki page](https://github.com/platz1de/EasyEdit/wiki/Center-Pattern)

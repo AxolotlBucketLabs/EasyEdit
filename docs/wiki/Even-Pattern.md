@@ -1,13 +1,11 @@
-# Even Pattern
+# Even pattern
 
-Checks if the given coordinates are even on the selected axis.
+The even condition checks whether coordinates on the selected axes are even.
 
-Examples:
+- `even;x(stone)` checks X.
+- `even;y;z(stone)` checks both Y and Z.
+- `even;x(even;z(black_wool).white_wool).even;z(white_wool).black_wool` creates a two-dimensional checkerboard.
 
-`even;x(...)` - checks if x-Coordinate is even
-
-`even;y;z(...)`- checks if y-Coordinate AND z-Coordinate is even
-
-`even;x(even;z(black_wool).white_wool).even;z(white_wool).black_wool` - A 2d checkers pattern
+See [odd](Odd-Pattern.md) and [divisible](Divisible-Pattern.md) for other coordinate conditions.
 
 [Original wiki page](https://github.com/platz1de/EasyEdit/wiki/Even-Pattern)

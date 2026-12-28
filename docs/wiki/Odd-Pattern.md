@@ -1,13 +1,11 @@
-# Odd Pattern
+# Odd pattern
 
-Checks if the given coordinates are odd on the selected axis.
+The odd condition checks whether coordinates on the selected axes are odd.
 
-Examples:
+- `odd;x(stone)` checks X.
+- `odd;y;z(stone)` checks both Y and Z.
+- `odd;x(odd;z(black_wool).white_wool).odd;z(white_wool).black_wool` creates a two-dimensional checkerboard.
 
-`odd;x(...)` - checks if x-Coordinate is odd
-
-`odd;y;z(...)`- checks if y-Coordinate AND z-Coordinate is odd
-
-`odd;x(odd;z(black_wool).white_wool).odd;z(white_wool).black_wool` - A 2d checkers pattern
+See [even](Even-Pattern.md) and [divisible](Divisible-Pattern.md) for other coordinate conditions.
 
 [Original wiki page](https://github.com/platz1de/EasyEdit/wiki/Odd-Pattern)

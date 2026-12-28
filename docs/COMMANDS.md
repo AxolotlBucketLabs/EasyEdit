@@ -1,139 +1,103 @@
-# Commands and tools
+# Commands and permissions
 
-Command arguments in angle brackets are required. Arguments in square brackets are optional. Permissions listed for a command may be combined with the permission required by the action it performs.
+Use `//commands` in game to browse commands and flags available to your account. Arguments in angle brackets are required. Arguments in square brackets are optional. The examples below use the default command names.
 
-Selection:
+Permission names in the tables omit the `easyedit.` prefix. For example, `select` means `easyedit.select`. Commands listing multiple permissions require all of them. See [plugin.yml](../plugin.yml) for defaults.
 
-| Command                                           | Description                                                  | Permission      | Aliases/Notice                                                                  |
-|---------------------------------------------------|--------------------------------------------------------------|-----------------|---------------------------------------------------------------------------------|
-| `//pos1 [x] [y] [z]` | Set the first position                                       | `easyedit.select` | `//1`<br>left click a block in creative with a wooden axe                         |
-| `//pos2 [x] [y] [z]` | Set the second position | `easyedit.select` | `//2`<br>break a block in creative with a wooden axe                              |
-| `//deselect` | Clear the current selection | `easyedit.select` | |
-| `//extend [direction] [count]`<br>`//extend vertical` | Extend the selected area                                     | `easyedit.select` | `//expand`<br>Look into the direction you want to extend to                       |
-| `//extend --min <x>,<y>,<z> --max <x>,<y>,<z>` | Modify the selected area by the given vectors                | `easyedit.select` | "Min" and "Max" refer to the corners of the selection                           |
-| `//set <pattern>` | Set blocks in the selected area                              | `easyedit.edit`   | |
-| `//replace <block> <pattern>` | Replace blocks in the selected area                          | `easyedit.edit`   | |
-| `//replace <pattern>` | Replace all solid blocks in the selected area                | `easyedit.edit`   | |
-| `//overlay <pattern>` | Overlay blocks in the selected area                          | `easyedit.edit`   | Set blocks above existing blocks                                                |
-| `//naturalize [pattern] [pattern] [pattern]` | Naturalize the selected area                                 | `easyedit.edit`   | |
-| `//smooth` | Smooth the selected area                                     | `easyedit.edit`   | |
-| `//center [pattern]` | Set the center blocks of the selected area                   | `easyedit.edit`   | `//middle`                                                                        |
-| `//walls [pattern]` | Set the walls of the selected area                           | `easyedit.edit`   | `//wall`                                                                          |
-| `//sides [pattern]` | Set the sides of the selected area                           | `easyedit.edit`   | `//side`                                                                          |
-| `//move [direction] [count]` | Move the selected area                                       | `easyedit.edit`   | Look into the direction you want the selected blocks to move into               |
-| `//stack [direction] [count]` | Stack the selected area                                      | `easyedit.edit`   | Look into the direction you want the selected blocks to stack into              |
-| `//istack [direction] [count]` | Stack the selected area without overwriting existing terrain | `easyedit.edit`   | |
-| `//count [radius] [-d]` | Count blocks in the selected area                            | `easyedit.select` | |
-| `//size [--count]` | Show selection bounds and world, optionally scan selected blocks | `easyedit.select` | |
-| `//biome <id>` | Set the biome within the selection using a registered biome ID | `easyedit.edit` | |
-| `//chunk [--selection]` | Select the current chunk or expand the selection to whole chunks | `easyedit.select` | |
-| `//extinguish [radius]` | Extinguish fire in the selected area                         | `easyedit.edit`   | `//ext`                                                                           |
-| `//view` | View the selected area                                       | `easyedit.select` | `//show`<br>also allows exporting as a 3d model (thank mojang for buggy textures) |
+## Selection
 
-History:
+| Command | Permission | Action |
+| --- | --- | --- |
+| `//pos1 [x] [y] [z]`, `//pos2 [x] [y] [z]` | `select` | Set a corner or add a polygon vertex. Omit coordinates to use your position. |
+| `//hpos1`, `//hpos2` | `select` | Set a position using the block you target. |
+| `//sel <cuboid\|extend\|poly>` | `select` | Set the selection mode. `//selection` is an alias. |
+| `//extend [direction] [count]` | `select` | Extend the selection. `//extend vertical` extends it vertically. |
+| `//chunk [--selection]` | `select` | Select the current chunk or expand the selection to chunk bounds. |
+| `//deselect` | `select` | Clear the selection. |
+| `//size [--count]`, `//count [-d]` | `select` | Inspect bounds or count blocks. The detailed count includes block states. |
+| `//view` | `select` | View the selection. `//show` is an alias. |
+| `//wand` | `util` | Get a selection axe. Selecting also requires `select`. |
 
-| Command                  | Description                  | Permission                                         | Aliases/Notice             |
-|--------------------------|------------------------------|----------------------------------------------------|----------------------------|
-| `//undo [count]` | Revert your latest change    | `easyedit.history` `easyedit.edit`                     |                            |
-| `//undo <target> [count]` | Revert targets latest change | `easyedit.history` `easyedit.edit` `easyedit.history.other` | Can be disabled via config |
-| `//redo [count]` | Revert your latest undo      | `easyedit.history` `easyedit.edit`                     |                            |
-| `//redo <target> [count]` | Revert targets latest undo   | `easyedit.history` `easyedit.edit` `easyedit.history.other` | Can be disabled via config |
+In polygon mode, `//pos1` starts the polygon and `//pos2` adds vertices. The vertices define the inclusive height range. See [selection design](SELECTION-DESIGN.md) for limits and supported operations.
 
-Clipboard:
+## Editing
 
-| Command                 | Description                                         | Permission                            | Aliases/Notice                                                    |
-|-------------------------|-----------------------------------------------------|---------------------------------------|-------------------------------------------------------------------|
-| `//copy [--center] [--exclude <block>]` | Copy the selected area | `easyedit.clipboard` | Excluded blocks are left untouched when pasting |
-| `//cut [--center]` | Cut the selected area and copy it to your clipboard | `easyedit.clipboard` `easyedit.edit`      | Copies and replaces with air                                      |
-| `//paste` | Paste the clipboard                                 | `easyedit.clipboard` `easyedit.edit`      |                                                                   |
-| `//insert` | Insert the clipboard                                | `easyedit.clipboard` `easyedit.edit`      | Paste only into air blocks                                        |
-| `//merge` | Merge current terrain with the clipboard            | `easyedit.clipboard` `easyedit.edit`      | Paste only non-air blocks                                         |
-| `//rpaste` | Replace current terrain with the clipboard          | `easyedit.clipboard` `easyedit.edit`      | Replace non-air blocks with non-air blocks from the selection     |
-| `//rotate` | Rotate the clipboard                                | `easyedit.clipboard`                    | Rotates by 90 Degrees                                             |
-| `//flip [direction]` | Flip the clipboard, mirroring at copied position    | `easyedit.clipboard`                    | Flips on axis you look on, always uses selected point as "mirror" |
-| `//load <schematicName>` | Load a saved schematic from disk                    | `easyedit.readdisk` `easyedit.clipboard`  | `//loadschematic`                                                   |
-| `//save <schematicName>` | Save your clipboard as a schematic to disk          | `easyedit.writedisk` `easyedit.clipboard` | `//saveschematic`                                                   |
+| Command | Permission | Action |
+| --- | --- | --- |
+| `//set <pattern>` | `edit` | Set selected blocks. |
+| `//replace [block] <pattern>` | `edit` | Replace matching blocks. Without a source block, replace blocks outside the configured terrain ignore list. |
+| `//overlay <pattern>`, `//naturalize`, `//smooth` | `edit` | Overlay, naturalize or smooth the selection. |
+| `//center [pattern]`, `//walls [pattern]`, `//sides [pattern]` | `edit` | Edit the center, horizontal walls or all faces of a supported selection. |
+| `//move [direction] [count]` | `edit` | Move the selection. |
+| `//stack [direction] [count]`, `//istack [direction] [count]` | `generate`, `edit` | Repeat the selection. `//istack` places only into air. |
+| `//biome <id\|name\|list>` | `edit` | Set a registered biome or list available biomes. |
+| `//mask [block\|!block\|clear]` | `edit` | Inspect, set, invert or clear the session mask. |
+| `//extinguish [radius]` | `edit` | Extinguish fire in the selection. |
 
-Generation:
+`//expand` aliases `//extend`. `//middle`, `//wall` and `//side` alias the corresponding shape commands. `//hset` and `//hollow` alias `//sides`. Some operations require a cuboid and reject polygon selections. An active mask restricts supported edits.
 
-| Command                                                | Description                            | Permission                      | Aliases/Notice         |
-|--------------------------------------------------------|----------------------------------------|---------------------------------|------------------------|
-| `//cube <size> <pattern>` | Generate a cube                        | `easyedit.generate` `easyedit.edit` | `//cb`                   |
-| `//hcube <size> <pattern> [thickness]` | Generate a hollow cube                 | `easyedit.generate` `easyedit.edit` | `//hcb` `//hollowcube`     |
-| `//sphere <radius> <pattern>` | Generate a sphere                      | `easyedit.generate` `easyedit.edit` | `//sph`                  |
-| `//hsphere <radius> <pattern> [thickness]` | Generate a hollow sphere               | `easyedit.generate` `easyedit.edit` | `//hsph` `//hollowsphere`  |
-| `//cylinder <radius> <height> <pattern>` | Generate a cylinder                    | `easyedit.generate` `easyedit.edit` | `//cy`                   |
-| `//hcylinder <radius> <height> <pattern> [thickness]` | Generate a hollow cylinder             | `easyedit.generate` `easyedit.edit` | `//hcy` `//hollowcylinder` |
-| `//noise` | Generate using a simple noise function | `easyedit.generate` `easyedit.edit` |                        |
+## Clipboard and history
 
-Utility:
+| Command | Permission | Action |
+| --- | --- | --- |
+| `//copy [--center] [--exclude <block>]` | `clipboard` | Copy the selection. Excluded blocks remain untouched on paste. |
+| `//cut [--center]` | `clipboard`, `edit` | Copy and remove the selection. |
+| `//paste`, `//insert`, `//merge`, `//rpaste` | `clipboard`, `edit` | Paste all blocks, only into air, only non-air blocks or only over solid blocks, respectively. |
+| `//rotate`, `//flip [direction]` | `clipboard` | Rotate the clipboard by 90 degrees or flip it on an axis. |
+| `//clearclipboard` | `clipboard` | Clear the session clipboard. |
+| `//undo [count]`, `//redo [count]` | `history`, `edit` | Undo or redo edits in your session. |
+| `//undo <target> [count]`, `//redo <target> [count]` | `history`, `history.other`, `edit` | Access another player's history when enabled in the configuration. |
 
-| Command                                                                | Description                                 | Permission                                      | Aliases/Notice                                                                            |
-|------------------------------------------------------------------------|---------------------------------------------|-------------------------------------------------|-------------------------------------------------------------------------------------------|
-| `//commands [page]` | List all EasyEdit commands                  | -                                               | `//h` `//cmd`                                                                                 |
-| `//brush sphere [radius] [pattern] [gravity]` | Create a spherical Brush                    | `easyedit.brush` <br> (To use: `easyedit.edit`)     | `//br sph`                                                                                  |
-| `//brush smooth [radius]` | Create a smoothing Brush                    | `easyedit.brush` <br> (To use: `easyedit.edit`)     | `//br smooth`                                                                               |
-| `//brush naturalize [radius] [topBlock] [middleBlock] [bottomBlock]` | Create a naturalize Brush                   | `easyedit.brush` <br> (To use: `easyedit.edit`)     | `//br nat`                                                                                  |
-| `//brush cylinder [radius] [height] [pattern] [gravity]` | Create a cylindrical Brush                  | `easyedit.brush` <br> (To use: `easyedit.edit`)     | `//br cy`                                                                                   |
-| `//brush paste [insert]` | Create a pasting brush | `easyedit.brush` and `easyedit.edit` | `//br paste` |
-| `//fill <Block> [direction]` | Fill an area                                | `easyedit.edit` `easyedit.generate`                 | Fills into looking direction                                                              |
-| `//drain` | Drain an area                               | `easyedit.edit` `easyedit.generate`                 | |
-| `//line <x> <y> <z> [pattern]` | Draw a line                                 | `easyedit.edit` `easyedit.generate`                 |                                                                                           |
-| `//line find <x> <y> <z> [pattern]` | Find a path allowing diagonal steps | `easyedit.edit` `easyedit.generate` | Can be slow |
-| `//line solid <x> <y> <z> [pattern]` | Find a path without diagonal steps | `easyedit.edit` `easyedit.generate` | Can be slow |
-| `//blockinfo` | Get a blockinfo stick                       | `easyedit.util`                                   | `//bi`                                                                                      |
-| `//builderrod` | Get a builder rod                           | `easyedit.rod`                                    | `//rod`<br>Expands the clicked blockface                                                    |
-| `//status` | Check on the EditThread                     | `easyedit.manage`                                 |                                                                                           |
-| `//cancel` | Cancel the current task                     | `easyedit.manage`                                 |                                                                                           |
-| `//benchmark` | Start a benchmark                           | `easyedit.manage`                                 | This will create a temporary world and edit a few preset actions                          |
-| `//pastestates` | Paste all known blockstates                 | `easyedit.edit` `easyedit.generate` `easyedit.manage` | Mainly for debugging (can be used as an oversight of all existing blocks though)          |
-| `//wand` | Get a wooden Axe                            | `easyedit.util`                                   | Every normal axe works as well (as long as you have permissions and are in creative mode) |
-
-Movement:
-
-| Command   | Description                 | Permission                  | Aliases/Notice                                          |
-|-----------|-----------------------------|-----------------------------|---------------------------------------------------------|
-| `//thru` | Teleport through blocks     | `easyedit.util`               | `//t`                                                     |
-| `//unstuck` | Teleport to a safe location | `easyedit.util`               | `//u`                                                     |
-| `//up` | Teleport up                 | `easyedit.util` `easyedit.edit` | Places a glass block below you for simplified selecting |
-
-## Additional tools
-
-Use `//iteminfo` with `easyedit.util` to inspect the item in your hand.
-
-Other brush shapes include `cube`, `pyramid`, `cone`, `torus`, and `ellipsoid`.
-
-## Face brushes
-
-Use `//brush expand 2` or `//brush expand-down 2` to extend a connected face into air. The size is the maximum number of horizontal block steps, from 1 to 64, subject to `fill-distance`.
-
-Use `//brush smooth-top 5` or `//brush smooth-bottom 5` to smooth a matching surface by up to one layer within a horizontal radius of 1–16 blocks. Tiles and occupied destinations are preserved. See [face brush behavior](REPAIR-AND-BRUSH-DESIGN.md).
-
-## Patterns
-
-See the [pattern guide](wiki/Patterns.md) for block patterns, conditions and examples.
-
-Patterns can use Bedrock and Java block state syntax. Conversion depends on the available mappings.
+History and clipboard data are session-local. Use `//schem` to save a selection for later use.
 
 ## Schematics
 
-To load external schematic files, place them in the "schematics" folder inside the EasyEdit plugin data folder. <br>
-Just execute `//load <schematicName>` to load them and then use `//paste` to paste them. Omitting the name (`//load`) will list all available schematics.
+| Command | Permission | Action |
+| --- | --- | --- |
+| `//schem list` | `clipboard`, `readdisk` | List files in the schematic directory. |
+| `//schem unload` | `clipboard` | Clear the session clipboard. |
+| `//schem load <name>` | `clipboard`, `readdisk` | Load a named schematic into the clipboard. |
+| `//schem create <name>` | `clipboard`, `writedisk` | Save a cuboid selection to disk. Clear the active mask first. |
+| `//schem paste <name>` | `clipboard`, `readdisk`, `edit` | Paste a named schematic. |
+| `//loadschematic <name>`, `//saveschematic <name>` | `clipboard` and `readdisk` or `writedisk` | Load to or save from the clipboard. The aliases are `//load` and `//save`. |
 
-To save a schematic, use `//save <schematicName>`. This will save the current clipboard (which was previous copied using `//copy`) to the schematics folder.
+`//schematic` and `//schematics` alias `//schem`. EasyEdit reads Sponge, MCEdit and MCStructure files and writes Sponge files. See [migration guidance](BUILDERTOOLS-MIGRATION.md#schematic-and-world-data) for format limits.
 
-Schematic conversion uses the bundled block mappings. Some versions or states may use a fallback mapping.<br>
-This includes blocks and tile entities.
+## Generation
 
-Supported Formats:
-- Sponge
-- McEdit (reading only)
-- McStructure (reading only)
+| Command | Permission | Action |
+| --- | --- | --- |
+| `//cube <size> <pattern>`, `//hcube <size> <pattern>` | `generate`, `edit` | Generate a cube or hollow cube. |
+| `//sphere <radius> <pattern>`, `//hsphere <radius> <pattern>` | `generate`, `edit` | Generate a sphere or hollow sphere. |
+| `//cylinder <radius> <height> <pattern>`, `//hcylinder <radius> <height> <pattern>` | `generate`, `edit` | Generate a cylinder or hollow cylinder. |
+| `//pyramid <size> <pattern> [height]`, `//hpyramid <size> <pattern> [height]` | `generate`, `edit` | Generate a pyramid or hollow pyramid. |
+| `//tree <type> [seed]`, `//tree list` | `generate`, `edit` | Place a supported tree or list tree types. |
+| `//island <radius> [depth] [seed]` | `generate`, `edit` | Generate a bounded island. |
+| `//decoration <block> <radius> [density] [seed]` | `generate`, `edit` | Decorate exposed surfaces. |
+| `//noise` | `generate`, `edit` | Apply the noise generator to the selection. |
 
-## Performance
+Shape commands also accept named flags such as `--hollow` and `--thickness` where supported. See [generation tools](GENERATION-TOOLS.md) for bounds and replacement rules.
 
-EasyEdit aims to be as fast as possible while still allowing for a ton of features. <br>
-Large edits can run in the background. Use `//status` to check the current operation.
+## Brushes and utilities
 
-EasyEdit counteracts this by loading chunks on the fly, only loading the blocks that are actually being edited at the moment. <br>
-Large selections still consume server resources. Test large edits on a backup or a disposable world first.
+| Command | Permission | Action |
+| --- | --- | --- |
+| `//brush sphere`, `//brush cube`, `//brush cylinder`, `//brush pyramid` | `brush`, `edit` to use | Create a shape brush. |
+| `//brush cone`, `//brush torus`, `//brush ellipsoid` | `brush`, `edit` to use | Create another shape brush. |
+| `//brush smooth`, `//brush naturalize`, `//brush paste` | `brush`, `edit` to use | Smooth, naturalize or paste with a brush. |
+| `//brush expand`, `//brush expand-down`, `//brush smooth-top`, `//brush smooth-bottom` | `brush`, `edit` to use | Edit connected faces or smooth a surface. See [face brush behavior](REPAIR-AND-BRUSH-DESIGN.md). |
+| `//fill [block] [direction]`, `//drain [--selection\|--connected]` | `generate`, `edit` | Fill a connected area or drain liquids. Defaults depend on compatibility mode. |
+| `//line [find\|solid] <x> <y> <z> [block]` | `generate`, `edit` | Draw a line or find a path to a position. |
+| `//blockinfo`, `//iteminfo` | `util` | Get a block information stick or inspect the held item. |
+| `//builderrod` | `rod` | Get the builder rod. |
+| `//clearinventory confirm` | `clearinventory` | Clear the executing player's inventory. |
+| `//thru`, `//unstuck`, `//up [amount]` | `util`, plus `edit` for `//up` | Move through blocks, find a safe position or move upward. |
+| `//commands [page]` | `info` | List available commands. |
+| `//status`, `//cancel`, `//benchmark` | `manage` | Inspect or cancel the current task, or run a benchmark on a temporary world. |
+| `//pastestates` | `manage`, `generate`, `edit` | Place known block states for debugging. |
+
+The `//br` alias opens brush commands. See [patterns](wiki/Patterns.md) for block and condition syntax.
+
+## BuilderTools compatibility
+
+Set `buildertools-compatibility` to `true` and restart to enable overlapping aliases and `//draw`. In this mode, `//fill` fills the selection and `//flood` runs the connected fill. `//drain` defaults to selection mode. See the [migration guide](BUILDERTOOLS-MIGRATION.md) for permissions, conflicts and differences.

@@ -1,13 +1,10 @@
-# Below Pattern
+# Below pattern
 
-Checks if the block at the current position is below a block of the given type (block above is checked)
+The below condition checks the block immediately above the current position.
 
-See [Checkblock Pattern](Checkblock-Pattern.md) for more information
+- `below;red_wool(stone)` places stone below red wool.
+- `below;#wool(stone)` matches the wool tag.
 
-Examples:
-
-`below;red_wool(...)` - Checks if the block above is red wool
-
-`below;#wool(...)` - Checks if the block above matches the wool tag
+See [block checks](Checkblock-Pattern.md) and [above](Above-Pattern.md).
 
 [Original wiki page](https://github.com/platz1de/EasyEdit/wiki/Below-Pattern)

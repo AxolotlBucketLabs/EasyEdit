@@ -1,17 +1,9 @@
-# Around Pattern
+# Around pattern
 
-Removed since 3.0.0.
+The current parser does not support this pattern. The original version checked all neighboring blocks.
 
-This pattern is unavailable in the current parser. The examples below are retained for historical reference.
+Historical examples include `around;red_wool(...)` and `around;wool(...)`. These examples do not run in the current version.
 
-Checks if the block at the current position is near a block of the given type (all sides of the block are checked)
-
-See [Checkblock Pattern](Checkblock-Pattern.md) for more information
-
-Examples:
-
-`around;red_wool(...)` - Checks if one of the neighbor blocks is red wool
-
-`around;wool(...)` - Checks if one of the neighbor blocks is any type of wool (allows all colors)
+See [block checks](Checkblock-Pattern.md) for supported conditions.
 
 [Original wiki page](https://github.com/platz1de/EasyEdit/wiki/Around-Pattern)

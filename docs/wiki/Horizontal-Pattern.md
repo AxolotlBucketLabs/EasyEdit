@@ -1,17 +1,9 @@
-# Horizontal Pattern
+# Horizontal pattern
 
-Removed since 3.0.0.
+The current parser does not support this pattern. The original version checked horizontal neighbors.
 
-This pattern is unavailable in the current parser. The examples below are retained for historical reference.
+Historical examples include `horizontal;red_wool(...)` and `horizontal;wool(...)`. These examples do not run in the current version.
 
-Checks if the block at the current position is near a block of the given type in horizontal direction (all horizontal sides of the block are checked)
-
-See [Checkblock Pattern](Checkblock-Pattern.md) for more information
-
-Examples:
-
-`horizontal;red_wool(...)` - Checks if one of the horizontal neighbor blocks is red wool
-
-`horizontal;wool(...)` - Checks if one of the horizontal neighbor blocks is any type of wool (allows all colors)
+See [block checks](Checkblock-Pattern.md) for supported conditions.
 
 [Original wiki page](https://github.com/platz1de/EasyEdit/wiki/Horizontal-Pattern)

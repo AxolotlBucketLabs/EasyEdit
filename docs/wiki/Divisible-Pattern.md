@@ -1,13 +1,11 @@
-# Divisible Pattern
+# Divisible pattern
 
-Checks if the given coordinates are divisible through the selected number on the selected axis.
+The divisible condition checks whether coordinates on the selected axes are divisible by a positive number.
 
-Examples:
+- `divisible;2;x(stone)` matches even X coordinates.
+- `divisible;16;x;z(stone)` matches positions where both X and Z are divisible by 16.
+- `divisible;16;x;y;z(stone)` checks all three axes.
 
-`divisible;2;x(...)` - checks if x-Coordinate is even
-
-`divisible;16;x;z(...)`- checks if x-Coordinate AND z-Coordinate are divisible through 16 (sets blocks at each chunks 0;0 coordinate)
-
-`divisible;16;x;y;z(...)`- checks if x, y AND z-Coordinate are divisible through 16 (sets blocks at each subchunks 0;0 coordinate)
+See [odd](Odd-Pattern.md) and [even](Even-Pattern.md) for parity checks.
 
 [Original wiki page](https://github.com/platz1de/EasyEdit/wiki/Divisible-Pattern)
