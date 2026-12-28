@@ -123,8 +123,9 @@ class Session
 
 	/**
 	 * @param BlockListSelectionIdentifier $id
+	 * @param bool $clearFuture Whether a new edit invalidates the redo stack
 	 */
-	public function addToHistory(BlockListSelectionIdentifier $id): void
+	public function addToHistory(BlockListSelectionIdentifier $id, bool $clearFuture = true): void
 	{
 		$id = $id->toIdentifier();
 		if (!$id->isValid()) {
@@ -142,7 +143,7 @@ class Session
 			}
 		}
 
-		if (!$this->future->isEmpty()) {
+		if ($clearFuture && !$this->future->isEmpty()) {
 			CleanStorageTask::from(iterator_to_array($this->future, false));
 			$this->future = new SplStack();
 		}
@@ -182,10 +183,11 @@ class Session
 	public function undoStep(Session $executor): void
 	{
 		if ($this->canUndo()) {
-			$executor->runTask(new StaticPasteTask($this->past->shift()->markForDeletion()))->then(function (EditTaskResult $result) {
-				$this->sendMessage("blocks-pasted", ["{time}" => $result->getFormattedTime(), "{changed}" => MixedUtils::humanReadable($result->getAffected())]);
-				$this->addToFuture($result->getSelection());
-			});
+			$executor->runTask(new StaticPasteTask($this->past->shift()->markForDeletion()))
+				->onSuccess(function (EditTaskResult $result): void {
+					$this->sendMessage("blocks-pasted", ["{time}" => $result->getFormattedTime(), "{changed}" => MixedUtils::humanReadable($result->getAffected())]);
+				})
+				->then(fn(EditTaskResult $result) => $this->addToFuture($result->getSelection()));
 		}
 	}
 
@@ -195,7 +197,11 @@ class Session
 	public function redoStep(Session $executor): void
 	{
 		if ($this->canRedo()) {
-			$executor->runEditTask("blocks-pasted", new StaticPasteTask($this->future->shift()->markForDeletion()));
+			$executor->runTask(new StaticPasteTask($this->future->shift()->markForDeletion()))
+				->onSuccess(function (EditTaskResult $result): void {
+					$this->sendMessage("blocks-pasted", ["{time}" => $result->getFormattedTime(), "{changed}" => MixedUtils::humanReadable($result->getAffected())]);
+				})
+				->then(fn(EditTaskResult $result) => $this->addToHistory($result->getSelection(), false));
 		}
 	}
 
