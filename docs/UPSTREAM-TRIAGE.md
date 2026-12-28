@@ -1,152 +1,152 @@
-# Đối chiếu issue và PR upstream
+# Upstream issue and PR triage
 
-Ảnh chụp audit ngày 27/12/2026. Mỗi mục có một dòng. Mã mốc liên kết với [roadmap](ROADMAP.md).
+The December 27, 2026 audit snapshot contains one row per item. Milestone codes refer to the [roadmap](ROADMAP.md).
 
-Trạng thái GitHub phản ánh thảo luận tại thời điểm audit. Quyết định là hướng xử lý trên main local. Các mục lịch sử chưa có phép thử riêng vẫn cần xác minh khi chạy thực tế.
+GitHub states reflect the audit snapshot. Decisions describe the proposed handling on local `main`. Historical reports without dedicated tests still need runtime verification.
 
-| Mục | Trạng thái | Nội dung | Mốc và hướng xử lý |
+| Item | State | Summary | Milestone and action |
 |---|---|---|---|
-| [#1](https://github.com/platz1de/EasyEdit/issues/1) | Đóng | Paste lỗi kiểu đối số getChunk trên API cũ. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#2](https://github.com/platz1de/EasyEdit/issues/2) | Đóng | Undo làm các lệnh tiếp theo không chạy, log lỗi ItemFactory. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#3](https://github.com/platz1de/EasyEdit/issues/3) | Đóng | Undo báo thành công nhưng thế giới không đổi, kể cả bản dev lúc đó. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#5](https://github.com/platz1de/EasyEdit/issues/5) | Đóng | Đề nghị hset, cube và hcube. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#6](https://github.com/platz1de/EasyEdit/issues/6) | Đóng | Đề nghị trọng số phần trăm và xoay công trình. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#7](https://github.com/platz1de/EasyEdit/issues/7) | Đóng | Hỏi hỗ trợ ExtendedBlocks trên API 3, maintainer dừng cập nhật API này. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#8](https://github.com/platz1de/EasyEdit/issues/8) | Đóng | World bị unload khi dùng AutoDisableWorlds, báo lỗi Position. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#9](https://github.com/platz1de/EasyEdit/pull/9) | Merge | PR kiểm tra dữ liệu trước khi EditThread chờ. | M1 · Thay đổi vòng chờ cũ đã được xem xét; sửa shutdown trong e47cf7f3. |
-| [#10](https://github.com/platz1de/EasyEdit/issues/10) | Đóng | Yêu cầu không rõ về lệnh dọn đối tượng. | M7 · Thiếu phạm vi rõ hoặc ngoài mục tiêu hiện tại. |
-| [#11](https://github.com/platz1de/EasyEdit/issues/11) | Đóng | Tile/chest mất dữ liệu không ổn định khi set trong chunk. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#12](https://github.com/platz1de/EasyEdit/issues/12) | Đóng | Đề nghị tách bản dịch ra từng tệp. | M3 · Đối chiếu khóa và nội dung bản dịch hiện tại. |
-| [#13](https://github.com/platz1de/EasyEdit/issues/13) | Đóng | Đề nghị builder wand mở rộng mặt khối liên thông. | M4 · Đối chiếu brush và pattern hiện có trước khi mở rộng. |
-| [#16](https://github.com/platz1de/EasyEdit/pull/16) | Merge | PR thêm bản dịch Nhật. | M3 · Đối chiếu khóa và nội dung bản dịch hiện tại. |
-| [#17](https://github.com/platz1de/EasyEdit/issues/17) | Đóng | Import Sponge schematic thiếu palette hoặc chứa block chưa biết. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#18](https://github.com/platz1de/EasyEdit/issues/18) | Đóng | PM4 lỗi nạp dữ liệu chuyển đổi và logException, maintainer chỉ sang dev. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#19](https://github.com/platz1de/EasyEdit/issues/19) | Đóng | Lỗi hiển thị có thể không thuộc EasyEdit. | M7 · Thiếu phạm vi rõ hoặc ngoài mục tiêu hiện tại. |
-| [#20](https://github.com/platz1de/EasyEdit/issues/20) | Mở | Đề nghị popup blockinfo, tên world/biome và số block khi chọn. | M4 · Cân nhắc hiển thị thông tin khi chọn dưới dạng tùy chọn; kiểm tra chi phí đếm. |
-| [#21](https://github.com/platz1de/EasyEdit/issues/21) | Đóng | Khởi động v2 lỗi mkdir khi tạo thư mục schematics. | M1 · Main tạo thư mục đệ quy và kiểm tra lại; chưa tái hiện lỗi mkdir. |
-| [#22](https://github.com/platz1de/EasyEdit/issues/22) | Đóng | Chunk chưa load gây lỗi editing thread, muốn cô lập lỗi plugin. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#23](https://github.com/platz1de/EasyEdit/issues/23) | Đóng | Rìu gỗ thường kích hoạt wand trong creative, hành vi được giải thích là chủ ý. | M4 · Đối chiếu lệnh và giao diện hiện có. |
-| [#24](https://github.com/platz1de/EasyEdit/issues/24) | Mở | Đề nghị lệnh fix cho block từ Java Edition. | M6 · Hoãn //fix cho đến khi xác định được quy tắc sửa block và dữ liệu chuyển đổi. |
-| [#25](https://github.com/platz1de/EasyEdit/issues/25) | Đóng | Yêu cầu hỗ trợ PM5 khi API chưa phát hành. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#26](https://github.com/platz1de/EasyEdit/issues/26) | Đóng | Smooth truy cập khóa -1 không tồn tại. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#27](https://github.com/platz1de/EasyEdit/issues/27) | Đóng | Thay chest, barrel, spawner không xóa tile cũ. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#28](https://github.com/platz1de/EasyEdit/issues/28) | Đóng | Lỗi putInt nhận array trên môi trường fork PMMP. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#29](https://github.com/platz1de/EasyEdit/pull/29) | Merge | PR thêm bản dịch Việt. | M3 · Đối chiếu khóa và nội dung bản dịch hiện tại. |
-| [#30](https://github.com/platz1de/EasyEdit/issues/30) | Mở | Đề nghị iteminfo hiển thị ID và độ bền vật phẩm. | M4 · Iteminfo đã có trên main; độ bền tối đa nằm ngoài phạm vi PR #115. |
-| [#31](https://github.com/platz1de/EasyEdit/issues/31) | Đóng | Truy cập subchunk Y âm ngoài giới hạn. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#32](https://github.com/platz1de/EasyEdit/issues/32) | Đóng | Pattern có trọng số phần trăm không áp dụng đúng. | M4 · Sửa trường hợp 0% vẫn được chọn trong `b018f0ea`; có test hồi quy. |
-| [#33](https://github.com/platz1de/EasyEdit/issues/33) | Đóng | Yêu cầu bản PM 4.10, maintainer xác nhận đã tương thích lúc đó. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#34](https://github.com/platz1de/EasyEdit/issues/34) | Đóng | Nhầm //fill với //set trong vùng chọn. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#35](https://github.com/platz1de/EasyEdit/issues/35) | Đóng | Hỏi nhận tùy biến theo hợp đồng, maintainer từ chối. | M7 · Thiếu phạm vi rõ hoặc ngoài mục tiêu hiện tại. |
-| [#36](https://github.com/platz1de/EasyEdit/issues/36) | Đóng | Hỏi vị trí biến trong ExtendBlockFaceTask. | M7 · Thiếu phạm vi rõ hoặc ngoài mục tiêu hiện tại. |
-| [#37](https://github.com/platz1de/EasyEdit/issues/37) | Đóng | Replace lá theo ID cũ không khớp do trạng thái persistent. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#38](https://github.com/platz1de/EasyEdit/issues/38) | Đóng | Wand không đặt được pos2 qua tương tác, dự kiến sửa ở PM5. | M4 · Đối chiếu lệnh và giao diện hiện có. |
-| [#39](https://github.com/platz1de/EasyEdit/issues/39) | Đóng | Server::broadcastPackets không còn tồn tại trên API mới. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#40](https://github.com/platz1de/EasyEdit/issues/40) | Đóng | Copy không tạo clipboard trên PM5 beta, người báo xác nhận đã sửa. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#41](https://github.com/platz1de/EasyEdit/issues/41) | Đóng | Lệnh up với độ cao lớn vượt world bounds gây crash. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#42](https://github.com/platz1de/EasyEdit/pull/42) | Merge | PR thêm bản dịch Indonesia. | M3 · Đối chiếu khóa và nội dung bản dịch hiện tại. |
-| [#43](https://github.com/platz1de/EasyEdit/issues/43) | Đóng | Constructor EditThread yêu cầu ThreadedLogger nhưng nhận MainLogger. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#44](https://github.com/platz1de/EasyEdit/issues/44) | Đóng | Replace đọc HeightMapCache::ignore chưa khởi tạo. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#45](https://github.com/platz1de/EasyEdit/issues/45) | Đóng | Brush/set hiển thị block sai đến khi reconnect, nghi lệch registry. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#46](https://github.com/platz1de/EasyEdit/pull/46) | Merge | PR thêm bản dịch Nga. | M3 · Đối chiếu khóa và nội dung bản dịch hiện tại. |
-| [#47](https://github.com/platz1de/EasyEdit/issues/47) | Đóng | Load schematic lớn báo hết buffer gần ngưỡng 131 nghìn block. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#48](https://github.com/platz1de/EasyEdit/issues/48) | Đóng | Cut/undo không chạy, thiếu log và đóng do không phản hồi. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#49](https://github.com/platz1de/EasyEdit/issues/49) | Đóng | Custom block hiển thị sai khi copy, maintainer dẫn commit đóng. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#50](https://github.com/platz1de/EasyEdit/issues/50) | Đóng | Load schematic báo hết buffer, trùng #47. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#51](https://github.com/platz1de/EasyEdit/issues/51) | Đóng | Đề nghị lệnh xóa vùng chọn. | M4 · Đối chiếu lệnh và giao diện hiện có. |
-| [#52](https://github.com/platz1de/EasyEdit/pull/52) | Đóng, chưa merge | PR bản dịch Nga đóng vì đã có trên dev. | M3 · Đối chiếu khóa và nội dung bản dịch hiện tại. |
-| [#53](https://github.com/platz1de/EasyEdit/issues/53) | Đóng | Đề nghị brush replace, maintainer chỉ cách dùng checkblock pattern. | M4 · Đối chiếu brush và pattern hiện có trước khi mở rộng. |
-| [#54](https://github.com/platz1de/EasyEdit/pull/54) | Merge | PR thêm bản dịch Tây Ban Nha. | M3 · Đối chiếu khóa và nội dung bản dịch hiện tại. |
-| [#55](https://github.com/platz1de/EasyEdit/issues/55) | Đóng | Muốn tự hiện số block khi chọn hai điểm, liên quan #20. | M4 · Đối chiếu lệnh và giao diện hiện có. |
-| [#56](https://github.com/platz1de/EasyEdit/issues/56) | Đóng | HeightMapCache::$ignore chưa khởi tạo, trùng #44. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#57](https://github.com/platz1de/EasyEdit/issues/57) | Đóng | Rotate không chạy với nhiều góc, thiếu chi tiết trong phần văn bản. | M2 · Kiểm tra copy, biến đổi và paste qua ranh giới chunk. |
-| [#58](https://github.com/platz1de/EasyEdit/issues/58) | Đóng | Crash liên quan lỗi HeightMapCache, trùng #44 theo maintainer. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#59](https://github.com/platz1de/EasyEdit/issues/59) | Đóng | Loadschematic không chạy, đóng do thiếu phản hồi. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#60](https://github.com/platz1de/EasyEdit/issues/60) | Đóng | Block tag không nhận diện gây UnsupportedBlockStateException. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#61](https://github.com/platz1de/EasyEdit/issues/61) | Đóng | Schematic hết buffer, trùng #47 theo maintainer. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#62](https://github.com/platz1de/EasyEdit/issues/62) | Đóng | Báo overlay nhưng log cho thấy HeightMapCache chưa khởi tạo. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#63](https://github.com/platz1de/EasyEdit/issues/63) | Đóng | Tag không hợp lệ gây crash, trùng #60. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#64](https://github.com/platz1de/EasyEdit/issues/64) | Đóng | Muốn dùng custom blocks từ Customies, trùng #49. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#65](https://github.com/platz1de/EasyEdit/issues/65) | Đóng | Replace với một block gây lỗi HeightMapCache, trùng #44. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#66](https://github.com/platz1de/EasyEdit/issues/66) | Đóng | PM 5.3 lỗi nâng cấp block state thiếu color, restart không giải quyết cho người báo. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#67](https://github.com/platz1de/EasyEdit/issues/67) | Đóng | Nghi undo quá nhiều bước, maintainer giải thích copy không ghi history. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#68](https://github.com/platz1de/EasyEdit/issues/68) | Đóng | Stack hướng nam truy cập chunk chưa load, maintainer dẫn bản sửa. | M2 · Kiểm tra copy, biến đổi và paste qua ranh giới chunk. |
-| [#69](https://github.com/platz1de/EasyEdit/issues/69) | Đóng | Schematic lớn hết buffer, maintainer dẫn commit 30756c0. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#70](https://github.com/platz1de/EasyEdit/issues/70) | Đóng | Rotate lỗi, maintainer dẫn commit d02199e và bản dev. | M2 · Kiểm tra copy, biến đổi và paste qua ranh giới chunk. |
-| [#71](https://github.com/platz1de/EasyEdit/issues/71) | Mở | Đề nghị brush expand, replace và smooth theo mặt trên/dưới. | M4 · Replace đã có qua checkblock; expand và smooth theo mặt cần thiết kế và kiểm thử riêng. |
-| [#72](https://github.com/platz1de/EasyEdit/issues/72) | Đóng | Góp ý dùng DiskResourceProvider nội bộ, đề xuất fopen. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#73](https://github.com/platz1de/EasyEdit/issues/73) | Đóng | Muốn bỏ air khi paste, maintainer chỉ các chế độ paste. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#74](https://github.com/platz1de/EasyEdit/issues/74) | Đóng | Flip lỗi chunk chưa load, maintainer dẫn commit d02199e. | M2 · Kiểm tra copy, biến đổi và paste qua ranh giới chunk. |
-| [#75](https://github.com/platz1de/EasyEdit/issues/75) | Đóng | Naturalize brush ở mép khác kỳ vọng, maintainer hướng dẫn brush hình trụ. | M4 · Đối chiếu brush và pattern hiện có trước khi mở rộng. |
-| [#76](https://github.com/platz1de/EasyEdit/issues/76) | Đóng | Xung đột chữ ký getResourcePath với PluginBase. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#77](https://github.com/platz1de/EasyEdit/issues/77) | Đóng | Unknown block tag 10306, thiếu log đầy đủ, reporter nói đã sửa. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#78](https://github.com/platz1de/EasyEdit/issues/78) | Đóng | Replace lá không persistent không khớp, maintainer hướng dẫn tag/state. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#79](https://github.com/platz1de/EasyEdit/issues/79) | Đóng | Flip duyệt generator đã đóng, được tách rồi gộp theo #82. | M2 · Kiểm tra copy, biến đổi và paste qua ranh giới chunk. |
-| [#80](https://github.com/platz1de/EasyEdit/issues/80) | Đóng | Fork PM đổi chữ ký createBlockUpdatePackets, fork không được hỗ trợ. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#81](https://github.com/platz1de/EasyEdit/issues/81) | Đóng | Muốn mask/filter cho brush, checkblock pattern đã đáp ứng một phần. | M4 · Đối chiếu brush và pattern hiện có trước khi mở rộng. |
-| [#82](https://github.com/platz1de/EasyEdit/issues/82) | Đóng | Rotate/flip selection lớn trả 0 hoặc lỗi generator, PR #91 liên quan. | M2 · Kiểm tra copy, biến đổi và paste qua ranh giới chunk. |
-| [#83](https://github.com/platz1de/EasyEdit/issues/83) | Mở | Muốn bỏ qua các loại block khi copy, merge chỉ giải quyết air lúc paste. | M4 · Đề xuất bộ lọc copy; //merge chỉ bỏ air khi paste. Xác định cú pháp và kiểm thử trước. |
-| [#84](https://github.com/platz1de/EasyEdit/issues/84) | Mở | Đề nghị thay biome. | M6 · Gom với #119 và #141; cần lưu biome vào undo/redo và kiểm thử reload. |
-| [#85](https://github.com/platz1de/EasyEdit/issues/85) | Đóng | Merge làm lá thành air theo báo cáo, thiếu xác minh. | M2 · Kiểm tra copy, biến đổi và paste qua ranh giới chunk. |
-| [#86](https://github.com/platz1de/EasyEdit/issues/86) | Đóng | CopyTask trả float trong khi khai báo int. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#87](https://github.com/platz1de/EasyEdit/issues/87) | Đóng | Hỏi dùng block trên tay cho set, maintainer nói đã có. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#88](https://github.com/platz1de/EasyEdit/issues/88) | Đóng | Rotate cấu trúc lớn thất bại, trùng #82. | M2 · Kiểm tra copy, biến đổi và paste qua ranh giới chunk. |
-| [#89](https://github.com/platz1de/EasyEdit/issues/89) | Đóng | Save slab lỗi state top_slot_bit sau thay đổi metadata 1.20.30. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#90](https://github.com/platz1de/EasyEdit/pull/90) | Đóng, chưa merge | PR sửa rotate/flip bị đóng, maintainer yêu cầu nhánh dev và dùng tab. | M2 · Kiểm tra copy, biến đổi và paste qua ranh giới chunk. |
-| [#91](https://github.com/platz1de/EasyEdit/pull/91) | Merge | PR sửa rotate/flip cho #82, merge vào dev. | M2 · Bản sửa rotate/flip đã merge upstream; bổ sung test trục và selection lớn. |
-| [#92](https://github.com/platz1de/EasyEdit/issues/92) | Đóng | Rotate vùng lớn lỗi, trùng #82. | M2 · Kiểm tra copy, biến đổi và paste qua ranh giới chunk. |
-| [#93](https://github.com/platz1de/EasyEdit/issues/93) | Đóng | Đề nghị fix block khi chuyển Java/Bedrock, trùng #24. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#94](https://github.com/platz1de/EasyEdit/issues/94) | Đóng | Crash khi staff đang xây, nội dung chủ yếu là ảnh. | M2 · Kiểm tra lại luồng sửa, lịch sử và khôi phục trên world thử nghiệm. |
-| [#95](https://github.com/platz1de/EasyEdit/issues/95) | Đóng | Đề nghị hỗ trợ định dạng mcstructure. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#96](https://github.com/platz1de/EasyEdit/issues/96) | Đóng | Rotate vùng lớn không được, trùng #82. | M2 · Kiểm tra copy, biến đổi và paste qua ranh giới chunk. |
-| [#97](https://github.com/platz1de/EasyEdit/issues/97) | Đóng | Brush chỉ ra sand do cú pháp pattern có khoảng trắng thừa. | M4 · Đối chiếu brush và pattern hiện có trước khi mở rộng. |
-| [#98](https://github.com/platz1de/EasyEdit/issues/98) | Đóng | Hỏi tạo mặt phẳng bằng fill, maintainer hướng dẫn set. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#99](https://github.com/platz1de/EasyEdit/issues/99) | Đóng | Hỏi tạo schematic, maintainer hướng dẫn save ra Sponge .schem. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#100](https://github.com/platz1de/EasyEdit/issues/100) | Đóng | NBT schematic gặp AbstractListTag chưa triển khai. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#101](https://github.com/platz1de/EasyEdit/issues/101) | Mở | Đề nghị API đơn giản để plugin khác đặt block. | M6 · Thiết kế API bất đồng bộ, quyền truy cập world và tính ổn định trước khi công bố. |
-| [#102](https://github.com/platz1de/EasyEdit/issues/102) | Đóng | Crash invalid argument khi join, trùng theo maintainer, dẫn commit 7a213a3. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#103](https://github.com/platz1de/EasyEdit/pull/103) | Đóng, chưa merge | PR chặn fork PMMP, đóng không merge. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#104](https://github.com/platz1de/EasyEdit/issues/104) | Đóng | Yêu cầu sửa rotate/flip, trùng #82. | M2 · Kiểm tra copy, biến đổi và paste qua ranh giới chunk. |
-| [#105](https://github.com/platz1de/EasyEdit/issues/105) | Đóng | ChunkSerializer::getSubChunkCount đổi số đối số, maintainer dẫn f122535. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#106](https://github.com/platz1de/EasyEdit/pull/106) | Đóng, chưa merge | PR sửa LoaderManager bị đóng, maintainer sửa theo cách khác ở f122535. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#107](https://github.com/platz1de/EasyEdit/pull/107) | Đóng, chưa merge | PR nhánh dev sai base, báo PacketSerializerContext bị xóa. | M3 · PR đóng do sai nhánh đích; thay đổi PacketSerializerContext đã có qua #108. |
-| [#108](https://github.com/platz1de/EasyEdit/pull/108) | Merge | PR loại PacketSerializerContext, merge vào dev. | M3 · Main dùng bộ mã hóa mới; kiểm tra packet bằng compatibility probe. |
-| [#109](https://github.com/platz1de/EasyEdit/issues/109) | Đóng | Lỗi class/PacketSerializerContext, maintainer hướng dẫn v3.1.0. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#110](https://github.com/platz1de/EasyEdit/issues/110) | Đóng | Wand spam lỗi PacketSerializerContext, maintainer chỉ v3.1.0. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#111](https://github.com/platz1de/EasyEdit/issues/111) | Đóng | Shape nhỏ hơn khoảng 32 không sinh đúng, reporter xác nhận v3.1.0 hoạt động. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#112](https://github.com/platz1de/EasyEdit/issues/112) | Đóng | Cut/flip/paste không thấy cấu trúc, reporter xác nhận hướng flip dọc như #116. | M2 · Kiểm tra copy, biến đổi và paste qua ranh giới chunk. |
-| [#113](https://github.com/platz1de/EasyEdit/issues/113) | Đóng | Yêu cầu cập nhật API, metadata release Poggit từng thiếu API version. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#114](https://github.com/platz1de/EasyEdit/pull/114) | Merge | PR thêm history-depth để giới hạn undo, 0 tắt và -1 không giới hạn. | M2 · Main có history-depth; kiểm thử giới hạn và undo/redo. |
-| [#115](https://github.com/platz1de/EasyEdit/pull/115) | Merge | PR thêm iteminfo, ưu tiên NBT và ID thay cho độ bền của #30. | M4 · Main có iteminfo; có test thông tin item. |
-| [#116](https://github.com/platz1de/EasyEdit/issues/116) | Mở | Flip theo trục Y không đổi dù báo thành công, đề nghị alias trục. | M2 · Kiểm thử flip trục Y với tọa độ âm, block có hướng và tile; main có logic sửa offset. |
-| [#117](https://github.com/platz1de/EasyEdit/issues/117) | Đóng | Paste schematic chỉ hiện nửa cấu trúc, thiếu dữ liệu xác nhận. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#118](https://github.com/platz1de/EasyEdit/issues/118) | Mở | Undo brush làm vùng quanh hình cầu thành air ở một world, nguy cơ mất dữ liệu. | M2 · Ưu tiên kiểm thử undo brush trên bản sao world; chưa tái hiện lỗi được báo. |
-| [#119](https://github.com/platz1de/EasyEdit/issues/119) | Mở | Đề nghị lệnh đổi biome. | M6 · Gom với #84 và #141; cần kiểm thử lưu, tải lại và undo biome. |
-| [#120](https://github.com/platz1de/EasyEdit/issues/120) | Đóng | Save .schem làm hỏng slab và cỏ, maintainer dẫn cập nhật data 1.21. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#121](https://github.com/platz1de/EasyEdit/issues/121) | Đóng | Dùng /fill ngoài vùng chọn làm ngập map, nhầm nghĩa lệnh. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#122](https://github.com/platz1de/EasyEdit/pull/122) | Merge | PR xóa cache collision box khi inject chunk để entity di chuyển đúng. | M2 · Đường full chunk dùng World::setChunk; đường injection xóa cache collision. Commit c53c4bfd. |
-| [#123](https://github.com/platz1de/EasyEdit/issues/123) | Đóng | Đề nghị replace brush, trùng #71, dùng checkblock pattern. | M4 · Đối chiếu brush và pattern hiện có trước khi mở rộng. |
-| [#124](https://github.com/platz1de/EasyEdit/pull/124) | Merge | PR đồng bộ bản dịch Việt. | M3 · Bản dịch Việt có trên main. |
-| [#125](https://github.com/platz1de/EasyEdit/issues/125) | Đóng | Schematic thiếu tag Width, có thể sai hoặc không hỗ trợ định dạng. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#126](https://github.com/platz1de/EasyEdit/issues/126) | Mở | WaterdogPE báo lỗi decode AvailableCommandsPacket khi chuyển server. | M7 · Cần phiên bản proxy, client và log; kiểm thử tích hợp WaterdogPE khi có môi trường. |
-| [#127](https://github.com/platz1de/EasyEdit/issues/127) | Đóng | Copy gặp lỗi state translator, maintainer dẫn mapping data 1.21.60. | M2 · Kiểm tra bằng dữ liệu schematic, tile và mapping của Axolotl-PM. |
-| [#128](https://github.com/platz1de/EasyEdit/pull/128) | Merge | PR thêm brush cube, pyramid, cone, torus, ellipsoid. | M4 · Các brush hình học có trên main. |
-| [#129](https://github.com/platz1de/EasyEdit/issues/129) | Mở | Disconnect sau cut/paste khiến callback gửi packet cho player đã ngắt. | M2 · Main kiểm tra isConnected() trong callback teleport; cần test ngắt kết nối đúng thời điểm. |
-| [#130](https://github.com/platz1de/EasyEdit/issues/130) | Mở | KaraiAntiCheat xử lý injector không hỗ trợ, gây lỗi hiển thị khi edit. | M7 · Cần môi trường KaraiAntiCheat để xác minh tương tác injector; chưa kết luận nguyên nhân. |
-| [#131](https://github.com/platz1de/EasyEdit/pull/131) | Merge | PR thêm tiếng Ukraine và cập nhật tiếng Nga. | M3 · Đối chiếu bản dịch Ukraine và Nga với khóa hiện tại. |
-| [#132](https://github.com/platz1de/EasyEdit/issues/132) | Mở | Flip thiếu data, maintainer nghi resources/repo chưa được clone đầy đủ. | M3 · `842fa356` sửa phiên bản dữ liệu khi offline và báo rõ file thiếu. Vẫn cần xác minh lỗi gốc. |
-| [#133](https://github.com/platz1de/EasyEdit/issues/133) | Mở | Báo vanilla commands biến mất trên Bedrock Dedicated Server, nền tảng chưa xác nhận. | M7 · Chưa xác định đúng server trong báo cáo; cần phiên bản và log trước khi kết luận. |
-| [#134](https://github.com/platz1de/EasyEdit/issues/134) | Mở | PM 5.34.1 làm set lỗi, PR #135 được thay bằng #136. | M3 · Main dùng bộ mã hóa hiện tại; giữ kiểm thử packet và chạy thử set trên server. |
-| [#135](https://github.com/platz1de/EasyEdit/pull/135) | Đóng, chưa merge | PR cập nhật ext-encoding bị đóng do #136 thay thế. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#136](https://github.com/platz1de/EasyEdit/pull/136) | Merge | PR chuyển packet encoding sang pmmp/ext-encoding, merge dev. | M3 · Main dùng bộ mã hóa hiện tại; kiểm thử packet. |
-| [#137](https://github.com/platz1de/EasyEdit/pull/137) | Merge | PR cập nhật tiếng Nhật. | M3 · Đối chiếu bản dịch Nhật với khóa hiện tại. |
-| [#138](https://github.com/platz1de/EasyEdit/pull/138) | Đóng, chưa merge | PR chuyển PacketSerializer sang ByteBufferWriter, đóng không merge. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#139](https://github.com/platz1de/EasyEdit/issues/139) | Đóng | Thiếu PacketSerializer, maintainer xác định trùng #134. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#140](https://github.com/platz1de/EasyEdit/issues/140) | Đóng | Sphere bán kính nhỏ lỗi, maintainer giải thích khác biệt đường fast-set. | M4 · Đối chiếu cú pháp, dữ liệu block và hành vi lệnh hiện tại. |
-| [#141](https://github.com/platz1de/EasyEdit/issues/141) | Mở | Đề nghị lệnh thay biome, cùng chủ đề #119 và #84. | M6 · Gom với #84 và #119; chưa triển khai lệnh biome. |
-| [#142](https://github.com/platz1de/EasyEdit/pull/142) | Merge | PR sửa khai báo nullable ngầm bị PHP 8.4 deprecate. | M3 · Main đã khai báo nullable tường minh cho PHP 8.4. |
-| [#143](https://github.com/platz1de/EasyEdit/issues/143) | Đóng | Set không chạy do PacketSerializer, maintainer nghi trùng #134. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#144](https://github.com/platz1de/EasyEdit/issues/144) | Đóng | PacketSerializer không tồn tại, trùng #134 theo maintainer. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#145](https://github.com/platz1de/EasyEdit/issues/145) | Đóng | Fork NG-PocketMine đổi chữ ký createBlockUpdatePackets, không hỗ trợ fork. | M3 · Kiểm tra trên phiên bản Axolotl-PM và PHP mục tiêu. |
-| [#146](https://github.com/platz1de/EasyEdit/pull/146) | Merge | PR cập nhật CommonTypes::putBlockPosition cho Bedrock 1.26.10. | M3 · Main dùng giao thức của Axolotl-PM 5.53.0; kiểm tra bằng probe. |
-| [#147](https://github.com/platz1de/EasyEdit/issues/147) | Đóng | Hỏi port sang Amsonia, maintainer đồng ý và nhắc dependency data. | M6 · Đánh giá hợp đồng API và giới hạn tích hợp. |
+| [#1](https://github.com/platz1de/EasyEdit/issues/1) | Closed | Paste failed with a getChunk argument type error on an older API. | M2 · Test editing, history and recovery in a disposable world. |
+| [#2](https://github.com/platz1de/EasyEdit/issues/2) | Closed | Undo prevented later commands from running, with an ItemFactory error in the log. | M2 · Test editing, history and recovery in a disposable world. |
+| [#3](https://github.com/platz1de/EasyEdit/issues/3) | Closed | Undo reported success without changing the world, including on the dev build at the time. | M2 · Test editing, history and recovery in a disposable world. |
+| [#5](https://github.com/platz1de/EasyEdit/issues/5) | Closed | Requested hset, cube and hcube. | M4 · Compare current command syntax, block data and behavior. |
+| [#6](https://github.com/platz1de/EasyEdit/issues/6) | Closed | Requested percentage weights and structure rotation. | M4 · Compare current command syntax, block data and behavior. |
+| [#7](https://github.com/platz1de/EasyEdit/issues/7) | Closed | Asked about ExtendedBlocks on API 3. The maintainer had ended support for that API. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#8](https://github.com/platz1de/EasyEdit/issues/8) | Closed | A world unloaded by AutoDisableWorlds caused a Position error. | M2 · Test editing, history and recovery in a disposable world. |
+| [#9](https://github.com/platz1de/EasyEdit/pull/9) | Merged | PR to check data before the EditThread waits. | M1 · The older wait-loop change was reviewed. Shutdown was fixed in e47cf7f3. |
+| [#10](https://github.com/platz1de/EasyEdit/issues/10) | Closed | Unclear request for an entity cleanup command. | M7 · The scope is unclear or outside the current target. |
+| [#11](https://github.com/platz1de/EasyEdit/issues/11) | Closed | Tile and chest data was reportedly lost intermittently when setting blocks in a chunk. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#12](https://github.com/platz1de/EasyEdit/issues/12) | Closed | Requested separate translation files. | M3 · Compare translation keys and current locale content. |
+| [#13](https://github.com/platz1de/EasyEdit/issues/13) | Closed | Requested a builder wand that expands across connected block faces. | M4 · Compare existing brushes and patterns before extending them. |
+| [#16](https://github.com/platz1de/EasyEdit/pull/16) | Merged | PR adding a Japanese translation. | M3 · Compare translation keys and current locale content. |
+| [#17](https://github.com/platz1de/EasyEdit/issues/17) | Closed | Sponge schematic import lacked a palette or contained unknown blocks. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#18](https://github.com/platz1de/EasyEdit/issues/18) | Closed | PM4 failed to load conversion data and log the exception. The maintainer referred the reporter to dev. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#19](https://github.com/platz1de/EasyEdit/issues/19) | Closed | Display issue possibly unrelated to EasyEdit. | M7 · The scope is unclear or outside the current target. |
+| [#20](https://github.com/platz1de/EasyEdit/issues/20) | Open | Requested blockinfo popups, world and biome names, and selection block counts. | M4 · Consider optional selection information and measure the cost of counting. |
+| [#21](https://github.com/platz1de/EasyEdit/issues/21) | Closed | Version 2 failed to create the schematics directory at startup. | M1 · Main creates the directory recursively and checks it again. The mkdir error has not been reproduced. |
+| [#22](https://github.com/platz1de/EasyEdit/issues/22) | Closed | An unloaded chunk caused an edit-thread error. The reporter wanted plugin errors isolated. | M2 · Test editing, history and recovery in a disposable world. |
+| [#23](https://github.com/platz1de/EasyEdit/issues/23) | Closed | An ordinary wooden axe triggered the wand in creative mode. The maintainer described this as intended. | M4 · Compare current commands and user interface behavior. |
+| [#24](https://github.com/platz1de/EasyEdit/issues/24) | Open | Requested a fix command for blocks imported from Java Edition. | M6 · Defer //fix until block repair rules and conversion data are defined. |
+| [#25](https://github.com/platz1de/EasyEdit/issues/25) | Closed | Requested PM5 support before the API was released. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#26](https://github.com/platz1de/EasyEdit/issues/26) | Closed | Smoothing accessed a missing key at index -1. | M2 · Test editing, history and recovery in a disposable world. |
+| [#27](https://github.com/platz1de/EasyEdit/issues/27) | Closed | Replacing chests, barrels and spawners did not remove old tiles. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#28](https://github.com/platz1de/EasyEdit/issues/28) | Closed | A fork passed an array to putInt. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#29](https://github.com/platz1de/EasyEdit/pull/29) | Merged | PR adding a Vietnamese translation. | M3 · Compare translation keys and current locale content. |
+| [#30](https://github.com/platz1de/EasyEdit/issues/30) | Open | Requested item IDs and durability in iteminfo. | M4 · Iteminfo is present on main. Maximum durability was outside PR #115’s scope. |
+| [#31](https://github.com/platz1de/EasyEdit/issues/31) | Closed | Negative subchunk Y was outside the valid range. | M2 · Test editing, history and recovery in a disposable world. |
+| [#32](https://github.com/platz1de/EasyEdit/issues/32) | Closed | Percentage weights in patterns did not behave as expected. | M4 · Commit b018f0ea fixes selection of a 0% pattern. A regression test covers it. |
+| [#33](https://github.com/platz1de/EasyEdit/issues/33) | Closed | Requested PM 4.10. The maintainer confirmed compatibility at the time. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#34](https://github.com/platz1de/EasyEdit/issues/34) | Closed | Confusion between //fill and //set in a selection. | M4 · Compare current command syntax, block data and behavior. |
+| [#35](https://github.com/platz1de/EasyEdit/issues/35) | Closed | Asked for paid customization. The maintainer declined. | M7 · The scope is unclear or outside the current target. |
+| [#36](https://github.com/platz1de/EasyEdit/issues/36) | Closed | Asked where a variable was defined in ExtendBlockFaceTask. | M7 · The scope is unclear or outside the current target. |
+| [#37](https://github.com/platz1de/EasyEdit/issues/37) | Closed | Replacing leaves by an old ID failed because of the persistent state. | M4 · Compare current command syntax, block data and behavior. |
+| [#38](https://github.com/platz1de/EasyEdit/issues/38) | Closed | The wand could not set pos2 through interaction. A PM5 fix was expected. | M4 · Compare current commands and user interface behavior. |
+| [#39](https://github.com/platz1de/EasyEdit/issues/39) | Closed | Server::broadcastPackets was no longer available in a newer API. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#40](https://github.com/platz1de/EasyEdit/issues/40) | Closed | Copy did not create a clipboard on a PM5 beta. The reporter confirmed the fix. | M2 · Test editing, history and recovery in a disposable world. |
+| [#41](https://github.com/platz1de/EasyEdit/issues/41) | Closed | A large height passed to the up command exceeded world bounds and caused a crash. | M2 · Test editing, history and recovery in a disposable world. |
+| [#42](https://github.com/platz1de/EasyEdit/pull/42) | Merged | PR adding an Indonesian translation. | M3 · Compare translation keys and current locale content. |
+| [#43](https://github.com/platz1de/EasyEdit/issues/43) | Closed | The EditThread constructor expected ThreadedLogger but received MainLogger. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#44](https://github.com/platz1de/EasyEdit/issues/44) | Closed | Replace read an uninitialized HeightMapCache::ignore. | M2 · Test editing, history and recovery in a disposable world. |
+| [#45](https://github.com/platz1de/EasyEdit/issues/45) | Closed | Brush and set displayed incorrect blocks until reconnecting. A registry mismatch was suspected. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#46](https://github.com/platz1de/EasyEdit/pull/46) | Merged | PR adding a Russian translation. | M3 · Compare translation keys and current locale content. |
+| [#47](https://github.com/platz1de/EasyEdit/issues/47) | Closed | Loading a large schematic exhausted a buffer near 131,000 blocks. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#48](https://github.com/platz1de/EasyEdit/issues/48) | Closed | Cut and undo stopped working without a useful log, and the server became unresponsive. | M2 · Test editing, history and recovery in a disposable world. |
+| [#49](https://github.com/platz1de/EasyEdit/issues/49) | Closed | Custom blocks displayed incorrectly after copying. The maintainer linked a fix. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#50](https://github.com/platz1de/EasyEdit/issues/50) | Closed | Loading a schematic exhausted a buffer. Duplicate of #47. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#51](https://github.com/platz1de/EasyEdit/issues/51) | Closed | Requested a command to clear a selection. | M4 · Compare current commands and user interface behavior. |
+| [#52](https://github.com/platz1de/EasyEdit/pull/52) | Closed, unmerged | Russian translation PR closed because the translation was already on dev. | M3 · Compare translation keys and current locale content. |
+| [#53](https://github.com/platz1de/EasyEdit/issues/53) | Closed | Requested brush replace. The maintainer explained how to use checkblock patterns. | M4 · Compare existing brushes and patterns before extending them. |
+| [#54](https://github.com/platz1de/EasyEdit/pull/54) | Merged | PR adding a Spanish translation. | M3 · Compare translation keys and current locale content. |
+| [#55](https://github.com/platz1de/EasyEdit/issues/55) | Closed | Requested an automatic block count after selecting two positions, related to #20. | M4 · Compare current commands and user interface behavior. |
+| [#56](https://github.com/platz1de/EasyEdit/issues/56) | Closed | HeightMapCache::$ignore was uninitialized. Duplicate of #44. | M2 · Test editing, history and recovery in a disposable world. |
+| [#57](https://github.com/platz1de/EasyEdit/issues/57) | Closed | Rotate failed at several angles. The text lacked details. | M2 · Test copy, transformations and paste across chunk boundaries. |
+| [#58](https://github.com/platz1de/EasyEdit/issues/58) | Closed | Crash involving an uninitialized HeightMapCache. The maintainer linked it to #44. | M2 · Test editing, history and recovery in a disposable world. |
+| [#59](https://github.com/platz1de/EasyEdit/issues/59) | Closed | Loadschematic did not work. The report closed without a response. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#60](https://github.com/platz1de/EasyEdit/issues/60) | Closed | An unknown block tag caused UnsupportedBlockStateException. | M4 · Compare current command syntax, block data and behavior. |
+| [#61](https://github.com/platz1de/EasyEdit/issues/61) | Closed | A large schematic exhausted a buffer. The maintainer marked it as a duplicate of #47. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#62](https://github.com/platz1de/EasyEdit/issues/62) | Closed | The report concerned overlay, but the log showed an uninitialized HeightMapCache. | M2 · Test editing, history and recovery in a disposable world. |
+| [#63](https://github.com/platz1de/EasyEdit/issues/63) | Closed | An invalid tag caused a crash. Duplicate of #60. | M4 · Compare current command syntax, block data and behavior. |
+| [#64](https://github.com/platz1de/EasyEdit/issues/64) | Closed | Requested Customies custom-block support. Duplicate of #49. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#65](https://github.com/platz1de/EasyEdit/issues/65) | Closed | Replacing a single block caused a HeightMapCache error. Duplicate of #44. | M2 · Test editing, history and recovery in a disposable world. |
+| [#66](https://github.com/platz1de/EasyEdit/issues/66) | Closed | PM 5.3 failed to upgrade a block state with a missing color. Restarting did not help the reporter. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#67](https://github.com/platz1de/EasyEdit/issues/67) | Closed | The reporter thought undo skipped too many steps. The maintainer explained that copy does not enter history. | M2 · Test editing, history and recovery in a disposable world. |
+| [#68](https://github.com/platz1de/EasyEdit/issues/68) | Closed | Stacking south accessed an unloaded chunk. The maintainer linked a fix. | M2 · Test copy, transformations and paste across chunk boundaries. |
+| [#69](https://github.com/platz1de/EasyEdit/issues/69) | Closed | A large schematic exhausted a buffer. The maintainer linked commit 30756c0. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#70](https://github.com/platz1de/EasyEdit/issues/70) | Closed | Rotate failed. The maintainer linked commit d02199e and the dev branch. | M2 · Test copy, transformations and paste across chunk boundaries. |
+| [#71](https://github.com/platz1de/EasyEdit/issues/71) | Open | Requested brush expand, replace and smoothing on top or bottom faces. | M4 · Checkblock already covers replace filtering. Design face-based expand and smooth separately. |
+| [#72](https://github.com/platz1de/EasyEdit/issues/72) | Closed | Suggested replacing the internal DiskResourceProvider with fopen. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#73](https://github.com/platz1de/EasyEdit/issues/73) | Closed | Requested skipping air during paste. The maintainer explained paste modes. | M4 · Compare current command syntax, block data and behavior. |
+| [#74](https://github.com/platz1de/EasyEdit/issues/74) | Closed | Flip accessed an unloaded chunk. The maintainer linked commit d02199e. | M2 · Test copy, transformations and paste across chunk boundaries. |
+| [#75](https://github.com/platz1de/EasyEdit/issues/75) | Closed | Naturalize brush behaved differently at edges. The maintainer suggested a cylindrical brush. | M4 · Compare existing brushes and patterns before extending them. |
+| [#76](https://github.com/platz1de/EasyEdit/issues/76) | Closed | getResourcePath conflicted with the PluginBase signature. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#77](https://github.com/platz1de/EasyEdit/issues/77) | Closed | Unknown block tag 10306. The log was incomplete, and the reporter later said it was fixed. | M4 · Compare current command syntax, block data and behavior. |
+| [#78](https://github.com/platz1de/EasyEdit/issues/78) | Closed | Replacing non-persistent leaves did not match. The maintainer suggested using tags or states. | M4 · Compare current command syntax, block data and behavior. |
+| [#79](https://github.com/platz1de/EasyEdit/issues/79) | Closed | Flip iterated a closed generator. The changes were split and later combined under #82. | M2 · Test copy, transformations and paste across chunk boundaries. |
+| [#80](https://github.com/platz1de/EasyEdit/issues/80) | Closed | A PM fork changed createBlockUpdatePackets. The fork was unsupported. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#81](https://github.com/platz1de/EasyEdit/issues/81) | Closed | Requested brush masks or filters. Checkblock patterns covered part of the request. | M4 · Compare existing brushes and patterns before extending them. |
+| [#82](https://github.com/platz1de/EasyEdit/issues/82) | Closed | Rotate and flip returned zero or failed on a closed generator for large selections. PR #91 is related. | M2 · Test copy, transformations and paste across chunk boundaries. |
+| [#83](https://github.com/platz1de/EasyEdit/issues/83) | Open | Requested skipping selected block types during copy. Merge only skips air during paste. | M4 · Design copy filtering syntax. //merge only skips air during paste. Test clipboard and undo. |
+| [#84](https://github.com/platz1de/EasyEdit/issues/84) | Open | Requested biome editing. | M6 · Group with #119 and #141. Include biome history and reload tests. |
+| [#85](https://github.com/platz1de/EasyEdit/issues/85) | Closed | Merge reportedly turned leaves into air. The report lacked confirmation. | M2 · Test copy, transformations and paste across chunk boundaries. |
+| [#86](https://github.com/platz1de/EasyEdit/issues/86) | Closed | CopyTask returned a float where an int was declared. | M2 · Test editing, history and recovery in a disposable world. |
+| [#87](https://github.com/platz1de/EasyEdit/issues/87) | Closed | Asked how to use the held block for set. The maintainer said it was supported. | M4 · Compare current command syntax, block data and behavior. |
+| [#88](https://github.com/platz1de/EasyEdit/issues/88) | Closed | Large structures failed to rotate. Duplicate of #82. | M2 · Test copy, transformations and paste across chunk boundaries. |
+| [#89](https://github.com/platz1de/EasyEdit/issues/89) | Closed | Saving slabs failed on the top_slot_bit state after the 1.20.30 metadata change. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#90](https://github.com/platz1de/EasyEdit/pull/90) | Closed, unmerged | Rotate/flip PR closed. The maintainer requested the dev branch and use of Tab. | M2 · Test copy, transformations and paste across chunk boundaries. |
+| [#91](https://github.com/platz1de/EasyEdit/pull/91) | Merged | PR fixing rotate/flip for #82, merged into dev. | M2 · The rotate/flip fix was merged upstream. Add tests for axes and large selections. |
+| [#92](https://github.com/platz1de/EasyEdit/issues/92) | Closed | Rotation of a large region failed. Duplicate of #82. | M2 · Test copy, transformations and paste across chunk boundaries. |
+| [#93](https://github.com/platz1de/EasyEdit/issues/93) | Closed | Requested Java/Bedrock block fixes. Duplicate of #24. | M4 · Compare current command syntax, block data and behavior. |
+| [#94](https://github.com/platz1de/EasyEdit/issues/94) | Closed | Crash while staff were building. The report mainly contained images. | M2 · Test editing, history and recovery in a disposable world. |
+| [#95](https://github.com/platz1de/EasyEdit/issues/95) | Closed | Requested mcstructure format support. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#96](https://github.com/platz1de/EasyEdit/issues/96) | Closed | Large-region rotation failed. Duplicate of #82. | M2 · Test copy, transformations and paste across chunk boundaries. |
+| [#97](https://github.com/platz1de/EasyEdit/issues/97) | Closed | Brush produced only sand because of extra spaces in the pattern. | M4 · Compare existing brushes and patterns before extending them. |
+| [#98](https://github.com/platz1de/EasyEdit/issues/98) | Closed | Asked how to create a flat surface with fill. The maintainer suggested set. | M4 · Compare current command syntax, block data and behavior. |
+| [#99](https://github.com/platz1de/EasyEdit/issues/99) | Closed | Asked how to create a schematic. The maintainer suggested saving to Sponge .schem. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#100](https://github.com/platz1de/EasyEdit/issues/100) | Closed | Schematic NBT encountered an unimplemented AbstractListTag. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#101](https://github.com/platz1de/EasyEdit/issues/101) | Open | Requested a simple API for other plugins to place blocks. | M6 · Define asynchronous behavior, world access and API stability before publishing an API. |
+| [#102](https://github.com/platz1de/EasyEdit/issues/102) | Closed | Invalid argument crash on join. The maintainer linked commit 7a213a3 as a duplicate fix. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#103](https://github.com/platz1de/EasyEdit/pull/103) | Closed, unmerged | PR to block PM forks was closed without merging. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#104](https://github.com/platz1de/EasyEdit/issues/104) | Closed | Requested a rotate/flip fix. Duplicate of #82. | M2 · Test copy, transformations and paste across chunk boundaries. |
+| [#105](https://github.com/platz1de/EasyEdit/issues/105) | Closed | ChunkSerializer::getSubChunkCount changed its argument count. The maintainer linked f122535. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#106](https://github.com/platz1de/EasyEdit/pull/106) | Closed, unmerged | LoaderManager PR closed. The maintainer fixed the issue differently in f122535. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#107](https://github.com/platz1de/EasyEdit/pull/107) | Closed, unmerged | A dev PR used the wrong base and reported the removal of PacketSerializerContext. | M3 · The PR was closed for using the wrong base. #108 removed PacketSerializerContext. |
+| [#108](https://github.com/platz1de/EasyEdit/pull/108) | Merged | PR removing PacketSerializerContext, merged into dev. | M3 · Main uses the current encoder. Check packets with the compatibility probe. |
+| [#109](https://github.com/platz1de/EasyEdit/issues/109) | Closed | Missing class or PacketSerializerContext error. The maintainer recommended v3.1.0. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#110](https://github.com/platz1de/EasyEdit/issues/110) | Closed | The wand repeatedly triggered a PacketSerializerContext error. The maintainer recommended v3.1.0. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#111](https://github.com/platz1de/EasyEdit/issues/111) | Closed | Shapes smaller than about 32 blocks generated incorrectly. The reporter confirmed v3.1.0 worked. | M4 · Compare current command syntax, block data and behavior. |
+| [#112](https://github.com/platz1de/EasyEdit/issues/112) | Closed | Cut, flip and paste produced no structure. The reporter identified a vertical flip, as in #116. | M2 · Test copy, transformations and paste across chunk boundaries. |
+| [#113](https://github.com/platz1de/EasyEdit/issues/113) | Closed | Requested an API update. Poggit release metadata had omitted the API version. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#114](https://github.com/platz1de/EasyEdit/pull/114) | Merged | PR adding history-depth to limit undo, with 0 disabling it and -1 allowing unlimited history. | M2 · Main has history-depth. Test its limits with undo and redo. |
+| [#115](https://github.com/platz1de/EasyEdit/pull/115) | Merged | PR adding iteminfo with NBT and IDs, replacing the durability focus of #30. | M4 · Main has iteminfo and a test for item information. |
+| [#116](https://github.com/platz1de/EasyEdit/issues/116) | Open | A Y-axis flip reported success without changing the structure. The report suggested axis aliases. | M2 · Test Y-axis flips with negative coordinates, directional blocks and tiles. Main contains offset logic. |
+| [#117](https://github.com/platz1de/EasyEdit/issues/117) | Closed | A pasted schematic showed only half the structure. Evidence was incomplete. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#118](https://github.com/platz1de/EasyEdit/issues/118) | Open | Brush undo turned the area around a sphere into air in one world, risking data loss. | M2 · Prioritize brush undo tests on a copy of the world. The reported data loss remains unconfirmed. |
+| [#119](https://github.com/platz1de/EasyEdit/issues/119) | Open | Requested a //biome command. | M6 · Group with #84 and #141. Test biome save, reload and undo. |
+| [#120](https://github.com/platz1de/EasyEdit/issues/120) | Closed | Saving .schem damaged slab and grass states. The maintainer linked a 1.21 data update. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#121](https://github.com/platz1de/EasyEdit/issues/121) | Closed | Using /fill outside a selection flooded the map. The reporter misunderstood the command. | M4 · Compare current command syntax, block data and behavior. |
+| [#122](https://github.com/platz1de/EasyEdit/pull/122) | Merged | PR clearing collision-box cache when injecting chunks so entities move correctly. | M2 · Full chunks use World::setChunk and the injection path clears collision cache. See c53c4bfd. |
+| [#123](https://github.com/platz1de/EasyEdit/issues/123) | Closed | Requested brush replace. Duplicate of #71, with checkblock suggested. | M4 · Compare existing brushes and patterns before extending them. |
+| [#124](https://github.com/platz1de/EasyEdit/pull/124) | Merged | PR synchronizing Vietnamese translations. | M3 · The Vietnamese translation is present on main. |
+| [#125](https://github.com/platz1de/EasyEdit/issues/125) | Closed | Schematic lacked the Width tag. It may have been invalid or unsupported. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#126](https://github.com/platz1de/EasyEdit/issues/126) | Open | WaterdogPE reported an AvailableCommandsPacket decode error during a server transfer. | M7 · Obtain proxy and client versions and logs, then test with WaterdogPE. |
+| [#127](https://github.com/platz1de/EasyEdit/issues/127) | Closed | Copy encountered a state translator error. The maintainer pointed to 1.21.60 mapping data. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
+| [#128](https://github.com/platz1de/EasyEdit/pull/128) | Merged | PR adding cube, pyramid, cone, torus and ellipsoid brushes. | M4 · The geometric brushes are present on main. |
+| [#129](https://github.com/platz1de/EasyEdit/issues/129) | Open | The server crashed when a player disconnected after cut/paste. | M2 · Main checks isConnected() in the teleport callback. Test disconnection at the relevant time. |
+| [#130](https://github.com/platz1de/EasyEdit/issues/130) | Open | KaraiAntiCheat did not handle an injector, causing display problems during edits. | M7 · Reproduce with KaraiAntiCheat to establish the injector interaction. |
+| [#131](https://github.com/platz1de/EasyEdit/pull/131) | Merged | PR adding Ukrainian and updating Russian translations. | M3 · Compare Ukrainian and Russian translations with current keys. |
+| [#132](https://github.com/platz1de/EasyEdit/issues/132) | Open | Flip lacked data. The maintainer suspected resources/repo was incomplete. | M3 · Commit 842fa356 fixes offline data versioning and clarifies missing-file errors. The original report still needs verification. |
+| [#133](https://github.com/platz1de/EasyEdit/issues/133) | Open | Vanilla commands reportedly disappeared on Bedrock Dedicated Server. The platform was unconfirmed. | M7 · Identify the server version and obtain logs before drawing conclusions. |
+| [#134](https://github.com/platz1de/EasyEdit/issues/134) | Open | Setting blocks failed after PM 5.34.1. PR #135 was superseded by #136. | M3 · Main uses the current encoder. Retain packet tests and test set on the server. |
+| [#135](https://github.com/platz1de/EasyEdit/pull/135) | Closed, unmerged | PR updating ext-encoding closed in favor of #136. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#136](https://github.com/platz1de/EasyEdit/pull/136) | Merged | PR moving packet encoding to pmmp/ext-encoding, merged into dev. | M3 · Main uses the current encoder. Test packet serialization. |
+| [#137](https://github.com/platz1de/EasyEdit/pull/137) | Merged | PR updating Japanese translations. | M3 · Compare Japanese translations with current keys. |
+| [#138](https://github.com/platz1de/EasyEdit/pull/138) | Closed, unmerged | PR replacing PacketSerializer with ByteBufferWriter, closed without merging. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#139](https://github.com/platz1de/EasyEdit/issues/139) | Closed | Missing PacketSerializer. The maintainer identified a duplicate of #134. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#140](https://github.com/platz1de/EasyEdit/issues/140) | Closed | Small spheres behaved incorrectly. The maintainer explained the fast-set path difference. | M4 · Compare current command syntax, block data and behavior. |
+| [#141](https://github.com/platz1de/EasyEdit/issues/141) | Open | Requested a biome command, related to #119 and #84. | M6 · Group with #84 and #119. The biome command is not implemented. |
+| [#142](https://github.com/platz1de/EasyEdit/pull/142) | Merged | PR fixing implicit nullable declarations deprecated in PHP 8.4. | M3 · Main uses explicit nullable declarations for PHP 8.4. |
+| [#143](https://github.com/platz1de/EasyEdit/issues/143) | Closed | Set failed because of PacketSerializer. The maintainer suspected a duplicate of #134. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#144](https://github.com/platz1de/EasyEdit/issues/144) | Closed | PacketSerializer was missing. The maintainer identified a duplicate of #134. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#145](https://github.com/platz1de/EasyEdit/issues/145) | Closed | The NG-PocketMine fork changed the createBlockUpdatePackets signature. It was unsupported. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#146](https://github.com/platz1de/EasyEdit/pull/146) | Merged | PR updating CommonTypes::putBlockPosition for Bedrock 1.26.10. | M3 · Main uses the Axolotl-PM 5.53.0 protocol. Verify it with the compatibility probe. |
+| [#147](https://github.com/platz1de/EasyEdit/issues/147) | Closed | Asked about an Amsonia port. The maintainer agreed and noted the data dependency. | M6 · Define the integration contract and its limits. |

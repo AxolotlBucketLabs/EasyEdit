@@ -1,79 +1,79 @@
-# Roadmap EasyEdit cho Axolotl-PM
+# EasyEdit roadmap for Axolotl-PM
 
-## Phạm vi
+## Scope
 
-Mục tiêu là giữ các thao tác chỉnh sửa an toàn trên Axolotl-PM 5.53.0 và PHP 8.4, với PHPStan `max`. Mốc bắt đầu là `68570bc5`. Mã nguồn server dùng để kiểm tra là [`6f76778a`](https://github.com/axolotl-pm/PocketMine-MP/tree/6f76778a7bed75ca75046d2f0c185bef1ed59ae9), thuộc bản 5.53.0. `plugin.yml` khai báo API 5.53.0. Giao thức Bedrock đi theo server này.
+The goal is to keep editing operations safe on Axolotl-PM 5.53.0 and PHP 8.4, with PHPStan at `max`. The starting revision was `68570bc5`. Tests used server revision [`6f76778a`](https://github.com/axolotl-pm/PocketMine-MP/tree/6f76778a7bed75ca75046d2f0c185bef1ed59ae9), part of release 5.53.0. `plugin.yml` declares API 5.53.0. Bedrock protocol support follows that server.
 
-[Bảng truy vết upstream](UPSTREAM-TRIAGE.md) bao gồm 144 issue và PR trong ảnh chụp ngày 27/12/2026. Bảng fork bên dưới dựa trên 11 fork được audit ngày 28/12/2026, 30 nhánh và 1.493 commit có thể truy cập. Lịch sử chung được kiểm kê bằng Git, phần đọc thay đổi tập trung vào 60 commit có khác biệt. Trạng thái đóng hoặc merge không chứng minh hành vi đúng trên Axolotl-PM.
+The [upstream issue and PR triage](UPSTREAM-TRIAGE.md) covers 144 items from the December 27, 2026 snapshot. The fork review covered 11 forks, 30 branches and 1,493 accessible commits on December 28, 2026. Git was used to inventory shared history, with code review focused on 60 differing commits. A closed or merged status alone does not establish correct behavior on Axolotl-PM.
 
-Mỗi thay đổi độc lập được commit trên `main` local. Các thay đổi từ fork được chuyển theo hợp đồng API hiện tại, có kiểm thử tương ứng khi khả thi. Những đề xuất chưa đủ dữ liệu hoặc đòi hỏi thay đổi định dạng lưu trữ được ghi ở các mốc sau.
+Independent changes are committed locally on `main`. Fork changes are adapted to the current API contract and tested where practical. Proposals needing more evidence or changes to stored data formats are tracked in the later milestones.
 
-## M1 — Vòng đời và lỗi tác vụ
+## M1 — Lifecycle and task failures
 
-- [x] `e47cf7f3` xử lý hủy khi đang chờ block state lúc shutdown. Đã thử bản vá trên server riêng 3 lần sau khi tái hiện treo 3 lần ở baseline.
-- [x] `f2a022fe` chỉ gửi thông báo thành công khi tác vụ thành công. Vẫn giữ dữ liệu undo của tác vụ dở dang. Kiểm thử callback trực tiếp và qua payload cho cả thành công, lỗi, hủy.
-- [x] `4087274b` tách serializer khỏi đăng ký runtime ID trong worker. Test mô phỏng ID đã được dùng; cần thử thêm cùng plugin khối tùy chỉnh trên server thật.
-- [ ] Chạy kiểm thử tích hợp khi dừng giữa một tác vụ chỉnh sửa đang chạy và khi người chơi ngắt kết nối. Kiểm tra history sau hủy một phần.
+- [x] `e47cf7f3` handles cancellation while waiting for block states during shutdown. The baseline hung in three runs, and the patch passed three runs on a disposable server.
+- [x] `f2a022fe` sends success messages only for successful tasks while retaining undo data for partial edits. Tests cover direct and serialized success, failure and cancellation callbacks.
+- [x] `4087274b` separates serializer registration from runtime ID registration in workers. A test simulates an occupied ID. Test with a custom-block plugin on a server as well.
+- [ ] Run integration tests for shutdown during an edit and player disconnection. Check history after partial cancellation.
 
-## M2 — Dữ liệu thế giới và lịch sử
+## M2 — World data and history
 
-- [x] `c53c4bfd` dùng `World::setChunk()` cho đường trả về chunk đầy đủ, giữ đường cập nhật subchunk cho chỉnh sửa nhỏ. Probe trên server riêng xác nhận block còn sau save, unload và reload.
-- [x] `cba99a6e` gửi lại khối ảo của cửa sổ và đường viền khi client nhận chunk. Cần xác minh hình ảnh trên client Bedrock.
-- [ ] #118, #122 và các báo cáo undo cũ cần kiểm thử block, tile, entity và collision qua nhiều chunk, tọa độ âm, undo/redo và save/reload. Dùng bản sao world riêng. Chưa tái hiện được mất dữ liệu của #118.
-- [ ] #116 và nhóm rotate/flip cần kiểm tra đủ ba trục, selection lớn, offset âm, block có hướng và NBT. So sánh từng block với dữ liệu trước biến đổi.
-- [ ] Kiểm tra giới hạn `history-depth`, thao tác copy/cut/paste và cleanup khi world bị unload. Xác nhận lỗi hiển thị và lỗi lưu riêng biệt.
+- [x] `c53c4bfd` uses `World::setChunk()` for full chunk replacements and retains the subchunk update path for small edits. A disposable-server probe verified that a block survives save, unload and reload.
+- [x] `cba99a6e` resends virtual window and outline blocks after a client receives a chunk. Visual behavior still needs verification with a Bedrock client.
+- [ ] Test #118, #122 and older undo reports with blocks, tiles, entities and collision across chunks, negative coordinates, undo/redo and save/reload. Use a separate copy of the world. The data loss reported in #118 has yet to be reproduced.
+- [ ] Test #116 and the rotate/flip reports on all three axes with large selections, negative offsets, directional blocks and NBT. Compare each block against the expected transformation.
+- [ ] Test `history-depth`, copy/cut/paste and cleanup when a world unloads. Verify rendering and persistence separately.
 
-## M3 — Tương thích và kiểm tra tự động
+## M3 — Compatibility and automated checks
 
-- [x] `719f69c3` thêm CI PHP 8.4, PHPStan `max` và các test hồi quy với checkout Axolotl-PM ghim theo commit. Workflow đã được kiểm tra bằng các lệnh tương ứng ở local. Chưa chạy trên GitHub Actions.
-- [x] `842fa356` dùng phiên bản block state từ metadata bundled khi offline và báo rõ file dữ liệu thiếu. Test bắt được phiên bản 0 trước sửa.
-- [ ] Kiểm tra build PHAR và folder với submodule sạch, đường download lỗi và dữ liệu phiên bản không khớp. Ghi phiên bản server, client và dữ liệu trong kết quả.
-- [ ] Kiểm tra các lệnh, quyền, bản dịch, packet và hành vi client bằng Golem hoặc client Bedrock. Với #126 và #130 cần môi trường proxy/anti-cheat tương ứng.
+- [x] `719f69c3` adds PHP 8.4 CI, PHPStan `max` and regression tests using a pinned Axolotl-PM source revision. Equivalent commands passed locally. The GitHub Actions workflow has yet to run.
+- [x] `842fa356` uses bundled block-state metadata when offline and reports missing bundled files clearly. The regression test detected a zero version before the fix.
+- [ ] Check clean-submodule folder and PHAR builds, failed downloads and mismatched data versions. Record server, client and data versions in the results.
+- [ ] Test commands, permissions, translations, packets and client behavior with Golem or a Bedrock client. #126 and #130 require the corresponding proxy or anti-cheat environment.
 
-## M4 — Lệnh, pattern và trải nghiệm
+## M4 — Commands, patterns and usability
 
-- [x] `b018f0ea` loại điểm 0 trong phép chọn ngẫu nhiên để pattern 0% không được chọn. Có test hồi quy.
-- [x] `//iteminfo`, brush hình học, tên trục và gợi ý lệnh đã có trên main. Đối chiếu #30, #115, #128 và các thay đổi giao thức liên quan.
-- [ ] #71 và #123 đã có cách lọc qua checkblock. Xác định cú pháp cho brush expand/smooth theo mặt trước khi thêm.
-- [ ] #83 cần bộ lọc lúc copy. Kiểm tra ảnh hưởng đến clipboard và undo. #20 cần tùy chọn hiển thị thông tin khi chọn và đo chi phí đếm.
+- [x] `b018f0ea` removes the extra zero endpoint from weighted random selection so a 0% pattern cannot be selected. A regression test covers this case.
+- [x] `//iteminfo`, geometric brushes, axis aliases and command completion are present on `main`. These were compared with #30, #115, #128 and related protocol changes.
+- [ ] #71 and #123 already have a filtering option through checkblock. Define syntax for face-based brush expand and smooth before implementing them.
+- [ ] #83 requests filtering during copy. Check effects on clipboard and undo. #20 requests optional selection information; measure the cost of counting blocks.
 
-## M5 — Vùng chọn và hiệu năng
+## M5 — Selections and performance
 
-- [ ] Đánh giá multi-region, polygon/convex và lệnh chọn chunk từ Iridia. Thiết kế hợp đồng selection, serialization, clipboard, undo và đường viền trước khi port từng kiểu.
-- [ ] Benchmark thay đổi vòng lặp/lookup của Iridia trên cùng world và cùng thao tác. So sánh thời gian, RAM, block và tile sau chỉnh sửa. Chỉ nhận tối ưu khi kết quả đúng và có lợi ích đo được.
+- [ ] Evaluate multi-region, polygon/convex selections and chunk-selection commands from Iridia. Design selection, serialization, clipboard, undo and outline contracts before porting each type.
+- [ ] Benchmark Iridia's loop and lookup changes on the same world and operations. Compare time, memory, blocks and tiles. Adopt optimizations when results remain correct and measurements show a benefit.
 
-## M6 — Tính năng cần thiết kế
+## M6 — Features requiring design
 
-- [ ] #84, #119, #141 đề xuất đổi biome. Thiết kế lưu biome theo trục Y, undo/redo, đồng bộ client và save/reload. Chưa triển khai vì history hiện tập trung vào block.
-- [ ] #24 và #93 đề xuất `//fix`. Xác định loại block cần sửa, quy tắc mapping và cách xem trước trước khi thay đổi world.
-- [ ] #101 đề xuất API cho plugin khác. Xác định quyền truy cập world, vòng đời tác vụ, hủy và tính ổn định của API.
+- [ ] #84, #119 and #141 request biome editing. Design vertical biome storage, undo/redo, client synchronization and save/reload. The current history primarily tracks blocks.
+- [ ] #24 and #93 request `//fix`. Define the blocks to repair, mapping rules and a preview before changing the world.
+- [ ] #101 requests an API for other plugins. Define world access, task lifecycle, cancellation and API stability.
 
-## M7 — Báo cáo và tích hợp cần thêm bằng chứng
+## M7 — Reports and integrations needing evidence
 
-- [ ] Thu thập log và phiên bản cho các báo cáo thiếu thông tin, gồm #126, #130, #133. Tái hiện trên môi trường tương ứng trước khi sửa.
-- [ ] Với lỗi chỉ có ảnh, log cũ hoặc liên quan fork server khác, lưu bằng chứng còn thiếu và điều kiện tái hiện. Không đánh dấu đã sửa khi chưa xác minh.
-- [ ] Nếu cần báo cáo chẩn đoán, thiết kế bản xuất cục bộ theo yêu cầu, lọc dữ liệu người chơi và cho người vận hành tự xem trước. EasyEdit hiện không có chức năng tự tải crash report lên dịch vụ riêng. Không gửi issue hay dữ liệu ra ngoài trong quá trình này.
+- [ ] Collect logs and versions for incomplete reports, including #126, #130 and #133. Reproduce them in the corresponding environment before changing code.
+- [ ] Record missing evidence and reproduction conditions for image-only reports, old logs and other server forks. Keep unverified reports marked as such.
+- [ ] If diagnostic reports are needed, design an on-demand local export with player data filtering and operator preview. EasyEdit currently has no feature that automatically uploads crash reports to a separate service. This work sends no issues or data externally.
 
-## Đối chiếu các fork
+## Fork decisions
 
-| Nguồn | Quyết định |
+| Source | Decision |
 |---|---|
-| [axolotl-plugin-orphanage/EasyEdit](https://github.com/axolotl-plugin-orphanage/EasyEdit) | Ưu tiên cao nhất. `63dc5bd` port 5.45, Composer, PHPStan và CI. Main đã dùng 5.53 và PHPStan `max`; CI mới ghim source server. `9e3b1fa` sửa shutdown, `9c910a0` sửa cảnh báo PHPStan, `075ede1` merge cùng bản sửa qua [PR #1](https://github.com/axolotl-plugin-orphanage/EasyEdit/pull/1). Đã chuyển cả hành vi và sửa phân tích tĩnh trong `e47cf7f3`. |
-| [xEditedNewt/EasyEdit](https://github.com/xEditedNewt/EasyEdit) | `c4fd43f` và `e58009a` đã chuyển trong `f2a022fe`, `4087274b`. Packet và fallback đã có triển khai tương đương. |
-| [Iridia-Bedrock/FastAsyncWorldEdit](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit) | `8c5fd64` được chuyển chọn lọc trong `c53c4bfd`, `cba99a6e`. [PR #1](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/1), [#2](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/2), [#3](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/3) thuộc M5. [#4](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/4) cần benchmark. Giữ tên và bản dịch EasyEdit. |
-| [Pikotyan484/EasyEdit](https://github.com/Pikotyan484/EasyEdit) | [PR #1](https://github.com/Pikotyan484/EasyEdit/pull/1), [#2](https://github.com/Pikotyan484/EasyEdit/pull/2), [#3](https://github.com/Pikotyan484/EasyEdit/pull/3) sửa API packet và thêm Composer. Main đã dùng API hiện tại, giữ công cụ kiểm tra riêng. |
-| [DerCooleVonDem/EasyEdit](https://github.com/DerCooleVonDem/EasyEdit) | Brush hình học đã có trên main và upstream [#128](https://github.com/platz1de/EasyEdit/pull/128). |
-| [NhanAZ-Contributions/EasyEdit](https://github.com/NhanAZ-Contributions/EasyEdit) | Tên trục và tiếng Việt đã được tích hợp. |
-| [SkyLake-git/EasyEdit](https://github.com/SkyLake-git/EasyEdit) | PHP 8.4, tên trục và cập nhật Bedrock đã được đối chiếu với main. |
-| [matsuyuki1231/EasyEdit](https://github.com/matsuyuki1231/EasyEdit) | Thay `PacketSerializerContext` và gợi ý lệnh cũ đã có hướng tương đương trên main. |
-| [altayofficial/EasyEdit](https://github.com/altayofficial/EasyEdit) | Hỗ trợ Altay riêng, chưa có yêu cầu hỗ trợ nền tảng này. |
-| [PIXRA-Network/EasyEdit-NG](https://github.com/PIXRA-Network/EasyEdit-NG) | Shim NetherGames không áp dụng cho API Axolotl-PM. |
-| [Silentmussle913/EasyEdit-SRBWFork](https://github.com/Silentmussle913/EasyEdit-SRBWFork) | API packet cũ và ID cố định đã được thay bằng API hiện tại và xử lý worker ở M1. |
+| [axolotl-plugin-orphanage/EasyEdit](https://github.com/axolotl-plugin-orphanage/EasyEdit) | Highest priority. `63dc5bd` ports to 5.45 and adds Composer, PHPStan and CI. `main` already targets 5.53 and PHPStan `max`; the new CI pins the server source. `9e3b1fa` fixes shutdown, `9c910a0` fixes its static analysis warning, and `075ede1` merges the fix through [PR #1](https://github.com/axolotl-plugin-orphanage/EasyEdit/pull/1). Both behavior and analysis fixes are in `e47cf7f3`. |
+| [xEditedNewt/EasyEdit](https://github.com/xEditedNewt/EasyEdit) | `c4fd43f` and `e58009a` were adapted in `f2a022fe` and `4087274b`. Equivalent packet and fallback handling is already present. |
+| [Iridia-Bedrock/FastAsyncWorldEdit](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit) | Parts of `8c5fd64` were adapted in `c53c4bfd` and `cba99a6e`. [PR #1](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/1), [#2](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/2) and [#3](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/3) belong to M5. [#4](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/4) needs benchmarking. Keep the EasyEdit name and translations. |
+| [Pikotyan484/EasyEdit](https://github.com/Pikotyan484/EasyEdit) | [PR #1](https://github.com/Pikotyan484/EasyEdit/pull/1), [#2](https://github.com/Pikotyan484/EasyEdit/pull/2) and [#3](https://github.com/Pikotyan484/EasyEdit/pull/3) update packet APIs and add Composer. `main` uses the current API and retains its own validation tools. |
+| [DerCooleVonDem/EasyEdit](https://github.com/DerCooleVonDem/EasyEdit) | Geometric brushes are already on `main` and in upstream [#128](https://github.com/platz1de/EasyEdit/pull/128). |
+| [NhanAZ-Contributions/EasyEdit](https://github.com/NhanAZ-Contributions/EasyEdit) | Axis aliases and Vietnamese translations are already integrated. |
+| [SkyLake-git/EasyEdit](https://github.com/SkyLake-git/EasyEdit) | PHP 8.4, axis aliases and Bedrock updates were compared with `main`. |
+| [matsuyuki1231/EasyEdit](https://github.com/matsuyuki1231/EasyEdit) | `main` has equivalent replacements for `PacketSerializerContext` and older command suggestions. |
+| [altayofficial/EasyEdit](https://github.com/altayofficial/EasyEdit) | Altay support targets a separate platform and is outside the current scope. |
+| [PIXRA-Network/EasyEdit-NG](https://github.com/PIXRA-Network/EasyEdit-NG) | The NetherGames shim does not apply to the Axolotl-PM API. |
+| [Silentmussle913/EasyEdit-SRBWFork](https://github.com/Silentmussle913/EasyEdit-SRBWFork) | Older packet APIs and fixed IDs are superseded by the current API and the worker changes in M1. |
 
-## Nghiệm thu
+## Validation
 
-Đặt `AXOLOTL_PM_DIR` trỏ tới checkout server 5.53.0 có `vendor/` được cài bằng Composer. Chạy PHPStan bằng `php "$AXOLOTL_PM_DIR/vendor/bin/phpstan.phar" analyse -c phpstan.neon` và các test trong `tests/*.php`. Workflow `quality.yml` chạy cùng các test trên PHP 8.4. `tests/fixtures/ChunkPersistenceProbe` chỉ được chạy trên server và world dùng riêng cho kiểm thử vì nó sửa block và dừng server.
+Set `AXOLOTL_PM_DIR` to an Axolotl-PM 5.53.0 checkout with Composer dependencies installed. Run PHPStan with `php "$AXOLOTL_PM_DIR/vendor/bin/phpstan.phar" analyse -c phpstan.neon` and run the CLI tests in `tests/`. The `quality.yml` workflow runs these tests on PHP 8.4. Run `tests/fixtures/ChunkPersistenceProbe` only on a disposable server and world because it edits a block and shuts down the server.
 
-Đã kiểm tra trên PHP 8.4.28 và Axolotl-PM 5.53.0. PHPStan `max` không báo lỗi, 329 tệp PHP qua kiểm tra cú pháp và 7 test CLI qua. DevTools 4.3.0 kiểm tra cấu trúc và build PHAR thành công. Các tệp nguồn và metadata được đối chiếu với PHAR. Golem chạy set, undo, redo, gợi ý lệnh và iteminfo trên PHAR với `download-data: false`. Server thoát mã 0. Probe riêng xác nhận lưu và tải lại chunk.
+Local validation used PHP 8.4.28 and Axolotl-PM 5.53.0. PHPStan `max` reported no errors, 329 PHP files passed syntax checks, and seven CLI tests passed. DevTools 4.3.0 checked the project structure and built the PHAR. Selected source files and bundled metadata were compared with the PHAR. Golem exercised set, undo, redo, command completion and iteminfo on the PHAR with `download-data: false`. The server exited with code 0. A separate probe confirmed chunk save and reload.
 
-Các test hiện có xác nhận từng phần của luồng. Các mục chưa đánh dấu vẫn cần kiểm thử hoặc thiết kế như ghi ở từng mốc. Kết quả hiển thị trên client, plugin bên thứ ba và toàn bộ lịch sử undo chưa được xác nhận đầy đủ.
+These checks cover individual parts of the workflow. Unchecked items still need testing or design as described above. Client rendering, third-party plugins and all history operations have yet to be fully verified.
