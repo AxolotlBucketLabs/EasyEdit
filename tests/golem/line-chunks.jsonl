@@ -1,0 +1,64 @@
+{"op":"spawn","args":{"name":"EasyLine"}}
+{"op":"op","player":"EasyLine"}
+{"op":"wait","args":{"ticks":30}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[256,200,256],[258,200,256]],"action":"setup"}}}
+{"op":"teleport","player":"EasyLine","args":{"x":256.5,"y":200,"z":256.5}}
+{"op":"wait","args":{"ticks":15}}
+{"op":"chat","player":"EasyLine","args":{"message":"//line 258 200 256 stone"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[256,200,256],[258,200,256]],"action":"verify"}}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[258,204,256],[256,204,256]],"action":"setup"}}}
+{"op":"teleport","player":"EasyLine","args":{"x":258.5,"y":204,"z":256.5}}
+{"op":"wait","args":{"ticks":15}}
+{"op":"chat","player":"EasyLine","args":{"message":"//line 256 204 256 stone"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[258,204,256],[256,204,256]],"action":"verify"}}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[256,208,256],[256,212,256]],"action":"setup"}}}
+{"op":"teleport","player":"EasyLine","args":{"x":256.5,"y":208,"z":256.5}}
+{"op":"wait","args":{"ticks":15}}
+{"op":"chat","player":"EasyLine","args":{"message":"//line 256 212 256 stone"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[256,208,256],[256,212,256]],"action":"verify"}}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[12,220,5],[21,222,7]],"action":"setup"}}}
+{"op":"teleport","player":"EasyLine","args":{"x":12.5,"y":220,"z":5.5}}
+{"op":"wait","args":{"ticks":15}}
+{"op":"chat","player":"EasyLine","args":{"message":"//line 21 222 7 stone"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[12,220,5],[21,222,7]],"action":"verify"}}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[-12,225,-5],[-21,227,-7]],"action":"setup"}}}
+{"op":"teleport","player":"EasyLine","args":{"x":-11.5,"y":225,"z":-4.5}}
+{"op":"wait","args":{"ticks":15}}
+{"op":"chat","player":"EasyLine","args":{"message":"//line -21 227 -7 stone"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[-12,225,-5],[-21,227,-7]],"action":"verify"}}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[5,230,12],[7,232,21]],"action":"setup"}}}
+{"op":"teleport","player":"EasyLine","args":{"x":5.5,"y":230,"z":12.5}}
+{"op":"wait","args":{"ticks":15}}
+{"op":"chat","player":"EasyLine","args":{"message":"//line 7 232 21 stone"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[5,230,12],[7,232,21]],"action":"verify"}}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[5,235,-12],[7,237,-21]],"action":"setup"}}}
+{"op":"teleport","player":"EasyLine","args":{"x":5.5,"y":235,"z":-11.5}}
+{"op":"wait","args":{"ticks":15}}
+{"op":"chat","player":"EasyLine","args":{"message":"//line 7 237 -21 stone"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[5,235,-12],[7,237,-21]],"action":"verify"}}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[12,240,12],[21,240,21]],"action":"setup"}}}
+{"op":"teleport","player":"EasyLine","args":{"x":12.5,"y":240,"z":12.5}}
+{"op":"wait","args":{"ticks":15}}
+{"op":"chat","player":"EasyLine","args":{"message":"//line 21 240 21 stone"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[12,240,12],[21,240,21]],"action":"verify"}}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[-21,245,-21],[-12,245,-12]],"action":"setup"}}}
+{"op":"teleport","player":"EasyLine","args":{"x":-20.5,"y":245,"z":-20.5}}
+{"op":"wait","args":{"ticks":15}}
+{"op":"chat","player":"EasyLine","args":{"message":"//line -12 245 -12 stone"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[-21,245,-21],[-12,245,-12]],"action":"verify"}}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[13,250,-13],[21,252,-21]],"action":"setup"}}}
+{"op":"teleport","player":"EasyLine","args":{"x":13.5,"y":250,"z":-12.5}}
+{"op":"wait","args":{"ticks":15}}
+{"op":"chat","player":"EasyLine","args":{"message":"//line 21 252 -21 stone"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-line-chunks.php","params":{"points":[[13,250,-13],[21,252,-21]],"action":"verify"}}}
+{"op":"reset"}
