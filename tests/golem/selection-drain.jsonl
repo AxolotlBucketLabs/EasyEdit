@@ -1,0 +1,18 @@
+{"op":"spawn","args":{"name":"EasyDrain"}}
+{"op":"op","player":"EasyDrain"}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-drain.php","params":{"action":"prepare"}}}
+{"op":"wait","args":{"ticks":200}}
+{"op":"script","args":{"file":"easyedit-drain.php","params":{"action":"setup"}}}
+{"op":"chat","player":"EasyDrain","args":{"message":"//pos1 30 90 30"}}
+{"op":"chat","player":"EasyDrain","args":{"message":"//pos2 32 90 30"}}
+{"op":"chat","player":"EasyDrain","args":{"message":"//drain --selection"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-drain.php","params":{"action":"drained"}}}
+{"op":"chat","player":"EasyDrain","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-drain.php","params":{"action":"undone"}}}
+{"op":"chat","player":"EasyDrain","args":{"message":"//redo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-drain.php","params":{"action":"redone"}}}
+{"op":"reset"}
