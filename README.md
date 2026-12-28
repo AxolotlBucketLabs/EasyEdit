@@ -63,13 +63,11 @@ Edit `plugins/EasyEdit/config.yml` after the first start.
 
 ## Commands and permissions
 
-Select two corners with `//pos1` and `//pos2`, then run `//set stone` with an account that has `easyedit.select` and `easyedit.edit`.
+With an account that has `easyedit.select` and `easyedit.edit`, run these commands in order.
 
-```text
-//pos1
-//pos2
-//set stone
-```
+- `//pos1` selects the first corner.
+- `//pos2` selects the second corner.
+- `//set stone` fills the selection with stone.
 
 See the [command and permission reference](docs/COMMANDS.md) for the full command list, patterns, and schematic formats. Use `//commands` in game to browse available commands. For existing BuilderTools servers, see the [migration guide](docs/BUILDERTOOLS-MIGRATION.md).
 
