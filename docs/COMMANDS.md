@@ -6,10 +6,10 @@ Selection:
 
 | Command                                           | Description                                                  | Permission      | Aliases/Notice                                                                  |
 |---------------------------------------------------|--------------------------------------------------------------|-----------------|---------------------------------------------------------------------------------|
-| `//pos1 [x] [y] [z]` | Set the first position                                       | `easyedit.select` | //1<br>left click a block in creative with a wooden axe                         |
-| `//pos2 [x] [y] [z]` | Set the second position | `easyedit.select` | //2<br>break a block in creative with a wooden axe                              |
+| `//pos1 [x] [y] [z]` | Set the first position                                       | `easyedit.select` | `//1`<br>left click a block in creative with a wooden axe                         |
+| `//pos2 [x] [y] [z]` | Set the second position | `easyedit.select` | `//2`<br>break a block in creative with a wooden axe                              |
 | `//deselect` | Clear the current selection | `easyedit.select` | |
-| `//extend [direction] [count]`<br>`//extend vertical` | Extend the selected area                                     | `easyedit.select` | //expand<br>Look into the direction you want to extend to                       |
+| `//extend [direction] [count]`<br>`//extend vertical` | Extend the selected area                                     | `easyedit.select` | `//expand`<br>Look into the direction you want to extend to                       |
 | `//extend --min <x>,<y>,<z> --max <x>,<y>,<z>` | Modify the selected area by the given vectors                | `easyedit.select` | "Min" and "Max" refer to the corners of the selection                           |
 | `//set <pattern>` | Set blocks in the selected area                              | `easyedit.edit`   | |
 | `//replace <block> <pattern>` | Replace blocks in the selected area                          | `easyedit.edit`   | |
@@ -17,9 +17,9 @@ Selection:
 | `//overlay <pattern>` | Overlay blocks in the selected area                          | `easyedit.edit`   | Set blocks above existing blocks                                                |
 | `//naturalize [pattern] [pattern] [pattern]` | Naturalize the selected area                                 | `easyedit.edit`   | |
 | `//smooth` | Smooth the selected area                                     | `easyedit.edit`   | |
-| `//center [pattern]` | Set the center blocks of the selected area                   | `easyedit.edit`   | //middle                                                                        |
-| `//walls [pattern]` | Set the walls of the selected area                           | `easyedit.edit`   | //wall                                                                          |
-| `//sides [pattern]` | Set the sides of the selected area                           | `easyedit.edit`   | //side                                                                          |
+| `//center [pattern]` | Set the center blocks of the selected area                   | `easyedit.edit`   | `//middle`                                                                        |
+| `//walls [pattern]` | Set the walls of the selected area                           | `easyedit.edit`   | `//wall`                                                                          |
+| `//sides [pattern]` | Set the sides of the selected area                           | `easyedit.edit`   | `//side`                                                                          |
 | `//move [direction] [count]` | Move the selected area                                       | `easyedit.edit`   | Look into the direction you want the selected blocks to move into               |
 | `//stack [direction] [count]` | Stack the selected area                                      | `easyedit.edit`   | Look into the direction you want the selected blocks to stack into              |
 | `//istack [direction] [count]` | Stack the selected area without overwriting existing terrain | `easyedit.edit`   | |
@@ -27,8 +27,8 @@ Selection:
 | `//size [--count]` | Show selection bounds and world, optionally scan selected blocks | `easyedit.select` | |
 | `//biome <id>` | Set the biome within the selection using a registered biome ID | `easyedit.edit` | |
 | `//chunk [--selection]` | Select the current chunk or expand the selection to whole chunks | `easyedit.select` | |
-| `//extinguish [radius]` | Extinguish fire in the selected area                         | `easyedit.edit`   | //ext                                                                           |
-| `//view` | View the selected area                                       | `easyedit.select` | //show<br>also allows exporting as a 3d model (thank mojang for buggy textures) |
+| `//extinguish [radius]` | Extinguish fire in the selected area                         | `easyedit.edit`   | `//ext`                                                                           |
+| `//view` | View the selected area                                       | `easyedit.select` | `//show`<br>also allows exporting as a 3d model (thank mojang for buggy textures) |
 
 History:
 
@@ -51,38 +51,38 @@ Clipboard:
 | `//rpaste` | Replace current terrain with the clipboard          | `easyedit.clipboard` `easyedit.edit`      | Replace non-air blocks with non-air blocks from the selection     |
 | `//rotate` | Rotate the clipboard                                | `easyedit.clipboard`                    | Rotates by 90 Degrees                                             |
 | `//flip [direction]` | Flip the clipboard, mirroring at copied position    | `easyedit.clipboard`                    | Flips on axis you look on, always uses selected point as "mirror" |
-| `//load <schematicName>` | Load a saved schematic from disk                    | `easyedit.readdisk` `easyedit.clipboard`  | //loadschematic                                                   |
-| `//save <schematicName>` | Save your clipboard as a schematic to disk          | `easyedit.writedisk` `easyedit.clipboard` | //saveschematic                                                   |
+| `//load <schematicName>` | Load a saved schematic from disk                    | `easyedit.readdisk` `easyedit.clipboard`  | `//loadschematic`                                                   |
+| `//save <schematicName>` | Save your clipboard as a schematic to disk          | `easyedit.writedisk` `easyedit.clipboard` | `//saveschematic`                                                   |
 
 Generation:
 
 | Command                                                | Description                            | Permission                      | Aliases/Notice         |
 |--------------------------------------------------------|----------------------------------------|---------------------------------|------------------------|
-| `//cube <size> <pattern>` | Generate a cube                        | `easyedit.generate` `easyedit.edit` | //cb                   |
-| `//hcube <size> <pattern> [thickness]` | Generate a hollow cube                 | `easyedit.generate` `easyedit.edit` | //hcb //hollowcube     |
-| `//sphere <radius> <pattern>` | Generate a sphere                      | `easyedit.generate` `easyedit.edit` | //sph                  |
-| `//hsphere <radius> <pattern> [thickness]` | Generate a hollow sphere               | `easyedit.generate` `easyedit.edit` | //hsph //hollowsphere  |
-| `//cylinder <radius> <height> <pattern>` | Generate a cylinder                    | `easyedit.generate` `easyedit.edit` | //cy                   |
-| `//hcylinder <radius> <height> <pattern> [thickness]` | Generate a hollow cylinder             | `easyedit.generate` `easyedit.edit` | //hcy //hollowcylinder |
+| `//cube <size> <pattern>` | Generate a cube                        | `easyedit.generate` `easyedit.edit` | `//cb`                   |
+| `//hcube <size> <pattern> [thickness]` | Generate a hollow cube                 | `easyedit.generate` `easyedit.edit` | `//hcb` `//hollowcube`     |
+| `//sphere <radius> <pattern>` | Generate a sphere                      | `easyedit.generate` `easyedit.edit` | `//sph`                  |
+| `//hsphere <radius> <pattern> [thickness]` | Generate a hollow sphere               | `easyedit.generate` `easyedit.edit` | `//hsph` `//hollowsphere`  |
+| `//cylinder <radius> <height> <pattern>` | Generate a cylinder                    | `easyedit.generate` `easyedit.edit` | `//cy`                   |
+| `//hcylinder <radius> <height> <pattern> [thickness]` | Generate a hollow cylinder             | `easyedit.generate` `easyedit.edit` | `//hcy` `//hollowcylinder` |
 | `//noise` | Generate using a simple noise function | `easyedit.generate` `easyedit.edit` |                        |
 
 Utility:
 
 | Command                                                                | Description                                 | Permission                                      | Aliases/Notice                                                                            |
 |------------------------------------------------------------------------|---------------------------------------------|-------------------------------------------------|-------------------------------------------------------------------------------------------|
-| `//commands [page]` | List all EasyEdit commands                  | -                                               | //h //cmd                                                                                 |
-| `//brush sphere [radius] [pattern] [gravity]` | Create a spherical Brush                    | `easyedit.brush` <br> (To use: `easyedit.edit`)     | //br sph                                                                                  |
-| `//brush smooth [radius]` | Create a smoothing Brush                    | `easyedit.brush` <br> (To use: `easyedit.edit`)     | //br smooth                                                                               |
-| `//brush naturalize [radius] [topBlock] [middleBlock] [bottomBlock]` | Create a naturalize Brush                   | `easyedit.brush` <br> (To use: `easyedit.edit`)     | //br nat                                                                                  |
-| `//brush cylinder [radius] [height] [pattern] [gravity]` | Create a cylindrical Brush                  | `easyedit.brush` <br> (To use: `easyedit.edit`)     | //br cy                                                                                   |
+| `//commands [page]` | List all EasyEdit commands                  | -                                               | `//h` `//cmd`                                                                                 |
+| `//brush sphere [radius] [pattern] [gravity]` | Create a spherical Brush                    | `easyedit.brush` <br> (To use: `easyedit.edit`)     | `//br sph`                                                                                  |
+| `//brush smooth [radius]` | Create a smoothing Brush                    | `easyedit.brush` <br> (To use: `easyedit.edit`)     | `//br smooth`                                                                               |
+| `//brush naturalize [radius] [topBlock] [middleBlock] [bottomBlock]` | Create a naturalize Brush                   | `easyedit.brush` <br> (To use: `easyedit.edit`)     | `//br nat`                                                                                  |
+| `//brush cylinder [radius] [height] [pattern] [gravity]` | Create a cylindrical Brush                  | `easyedit.brush` <br> (To use: `easyedit.edit`)     | `//br cy`                                                                                   |
 | `//brush paste [insert]` | Create a pasting brush | `easyedit.brush` and `easyedit.edit` | `//br paste` |
 | `//fill <Block> [direction]` | Fill an area                                | `easyedit.edit` `easyedit.generate`                 | Fills into looking direction                                                              |
 | `//drain` | Drain an area                               | `easyedit.edit` `easyedit.generate`                 | |
 | `//line <x> <y> <z> [pattern]` | Draw a line                                 | `easyedit.edit` `easyedit.generate`                 |                                                                                           |
 | `//line find <x> <y> <z> [pattern]` | Find a path allowing diagonal steps | `easyedit.edit` `easyedit.generate` | Can be slow |
 | `//line solid <x> <y> <z> [pattern]` | Find a path without diagonal steps | `easyedit.edit` `easyedit.generate` | Can be slow |
-| `//blockinfo` | Get a blockinfo stick                       | `easyedit.util`                                   | //bi                                                                                      |
-| `//builderrod` | Get a builder rod                           | `easyedit.rod`                                    | //rod<br>Expands the clicked blockface                                                    |
+| `//blockinfo` | Get a blockinfo stick                       | `easyedit.util`                                   | `//bi`                                                                                      |
+| `//builderrod` | Get a builder rod                           | `easyedit.rod`                                    | `//rod`<br>Expands the clicked blockface                                                    |
 | `//status` | Check on the EditThread                     | `easyedit.manage`                                 |                                                                                           |
 | `//cancel` | Cancel the current task                     | `easyedit.manage`                                 |                                                                                           |
 | `//benchmark` | Start a benchmark                           | `easyedit.manage`                                 | This will create a temporary world and edit a few preset actions                          |
@@ -93,8 +93,8 @@ Movement:
 
 | Command   | Description                 | Permission                  | Aliases/Notice                                          |
 |-----------|-----------------------------|-----------------------------|---------------------------------------------------------|
-| `//thru` | Teleport through blocks     | `easyedit.util`               | //t                                                     |
-| `//unstuck` | Teleport to a safe location | `easyedit.util`               | //u                                                     |
+| `//thru` | Teleport through blocks     | `easyedit.util`               | `//t`                                                     |
+| `//unstuck` | Teleport to a safe location | `easyedit.util`               | `//u`                                                     |
 | `//up` | Teleport up                 | `easyedit.util` `easyedit.edit` | Places a glass block below you for simplified selecting |
 
 ## Additional tools
