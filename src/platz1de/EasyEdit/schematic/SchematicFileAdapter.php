@@ -20,8 +20,10 @@ class SchematicFileAdapter
 	/** Resolve an operator-supplied name inside the schematic directory. */
 	public static function resolveName(string $name, bool $write = false): ?string
 	{
-		if (preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}(?:\.(?:schem|schematic|mcstructure))?$/D', $name) !== 1
-			|| $write && str_contains($name, ".") && !str_ends_with($name, ".schem")) {
+		if (strlen($name) > 80 || $write && !str_ends_with($name, ".schem") && strlen($name) > 74
+			|| preg_match('/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/iD', $name) === 1
+			|| preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]*(?:\.[A-Za-z0-9][A-Za-z0-9_-]*)*$/D', $name) !== 1
+			|| $write && (str_ends_with($name, ".schematic") || str_ends_with($name, ".mcstructure"))) {
 			return null;
 		}
 		$root = realpath(EasyEdit::getSchematicPath());
@@ -29,8 +31,9 @@ class SchematicFileAdapter
 			return null;
 		}
 		$base = $root . DIRECTORY_SEPARATOR . $name;
+		$extension = "." . pathinfo($name, PATHINFO_EXTENSION);
 		$candidates = $write ? [str_ends_with($name, ".schem") ? $base : $base . ".schem"]
-			: (str_contains($name, ".") ? [$base] : array_map(static fn(string $extension): string => $base . $extension, array_keys(self::$knownExtensions)));
+			: (isset(self::$knownExtensions[$extension]) ? [$base] : array_map(static fn(string $extension): string => $base . $extension, array_keys(self::$knownExtensions)));
 		foreach ($candidates as $path) {
 			if (is_link($path)) {
 				return null;
