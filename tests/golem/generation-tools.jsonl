@@ -1,0 +1,25 @@
+{"op":"spawn","args":{"name":"EasyGen"}}
+{"op":"op","player":"EasyGen"}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"prepare"}}}
+{"op":"wait","args":{"ticks":200}}
+{"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"source"}}}
+{"op":"chat","player":"EasyGen","args":{"message":"//tree oak 123"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"tree"}}}
+{"op":"chat","player":"EasyGen","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"tree-undone"}}}
+{"op":"chat","player":"EasyGen","args":{"message":"//island 4 3 123"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"island"}}}
+{"op":"chat","player":"EasyGen","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"island-undone"}}}
+{"op":"chat","player":"EasyGen","args":{"message":"//decoration stone 3 100 123"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"decoration"}}}
+{"op":"chat","player":"EasyGen","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"decoration-undone"}}}
+{"op":"reset"}

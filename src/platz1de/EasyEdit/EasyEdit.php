@@ -12,6 +12,10 @@ use platz1de\EasyEdit\command\defaults\clipboard\PasteCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\RotateCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\SaveSchematicCommand;
 use platz1de\EasyEdit\command\defaults\generation\CubeCommand;
+use platz1de\EasyEdit\command\defaults\generation\TreeCommand;
+use platz1de\EasyEdit\command\defaults\generation\IslandCommand;
+use platz1de\EasyEdit\command\defaults\generation\DecorationCommand;
+use platz1de\EasyEdit\command\defaults\generation\PyramidCommand;
 use platz1de\EasyEdit\command\defaults\generation\CylinderCommand;
 use platz1de\EasyEdit\command\defaults\generation\NoiseCommand;
 use platz1de\EasyEdit\command\defaults\generation\SphereCommand;
@@ -139,6 +143,11 @@ class EasyEdit extends PluginBase
 			new SaveSchematicCommand(),
 
 			//Generation
+			new TreeCommand(),
+			new IslandCommand(),
+			new DecorationCommand(),
+			$pyramid = new PyramidCommand(),
+			new FlagRemapAlias($pyramid, new SingularCommandFlag("hollow"), "/hpyramid"),
 			$sphere = new SphereCommand(),
 			new FlagRemapAlias($sphere, new SingularCommandFlag("hollow"), "/hsphere", ["/hsph", "/hollowsphere"]),
 			$cylinder = new CylinderCommand(),

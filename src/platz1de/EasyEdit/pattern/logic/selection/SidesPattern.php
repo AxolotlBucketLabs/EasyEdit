@@ -5,6 +5,7 @@ namespace platz1de\EasyEdit\pattern\logic\selection;
 use platz1de\EasyEdit\pattern\parser\ParseError;
 use platz1de\EasyEdit\pattern\Pattern;
 use platz1de\EasyEdit\selection\Cube;
+use platz1de\EasyEdit\selection\Pyramid;
 use platz1de\EasyEdit\selection\Cylinder;
 use platz1de\EasyEdit\selection\Selection;
 use platz1de\EasyEdit\selection\SelectionContext;
@@ -33,6 +34,15 @@ class SidesPattern extends Pattern
 	 */
 	public function isValidAt(int $x, int $y, int $z, ChunkController $iterator, Selection $selection): bool
 	{
+		if ($selection instanceof Pyramid) {
+			$point = $selection->getPoint();
+			$height = $selection->getHeight();
+			$level = $y - $point->y;
+			$size = $selection->getBaseSize();
+			$levelSize = $height <= 1 ? $size : $size - (int) (($level / ($height - 1)) * $size);
+			return $level < $this->thickness || $height - $level <= $this->thickness
+				|| $levelSize - max(abs($x - $point->x), abs($z - $point->z)) < $this->thickness;
+		}
 		if ($selection instanceof Cube) {
 			$min = $selection->getPos1();
 			$max = $selection->getPos2();

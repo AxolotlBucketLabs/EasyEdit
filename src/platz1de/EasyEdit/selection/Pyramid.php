@@ -41,8 +41,8 @@ class Pyramid extends Selection
 		if ($context->isFull()) {
 			yield new PyramidConstructor($closure, $this->getPoint(), $this->getBaseSize(), $this->getHeight());
 		} else {
-			if ($context->includesFilling()) {
-				yield new PyramidConstructor($closure, $this->getPoint(), $this->getBaseSize() - 1, $this->getHeight());
+			if ($context->includesFilling() || $context->includesWalls()) {
+				yield new PyramidConstructor($closure, $this->getPoint(), $this->getBaseSize(), $this->getHeight());
 			}
 
 			if ($context->includesCenter() && $this->getPoint()->isInGrid()) {

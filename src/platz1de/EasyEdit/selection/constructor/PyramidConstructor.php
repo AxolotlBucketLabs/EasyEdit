@@ -47,7 +47,7 @@ class PyramidConstructor extends ShapeConstructor
 		$closure = $this->closure;
 		for ($y = $minY; $y <= $maxY; $y++) {
 			$yLevel = $y - $posY;
-			$levelSize = $size - (int) (($yLevel / ($height - 1)) * $size);
+			$levelSize = $height <= 1 ? $size : $size - (int) (($yLevel / ($height - 1)) * $size);
 			
 			for ($x = $minX; $x <= $maxX; $x++) {
 				$xDist = abs($x - $posX);
