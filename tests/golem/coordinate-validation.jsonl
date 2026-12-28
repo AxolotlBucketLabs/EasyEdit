@@ -17,6 +17,22 @@
 {"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"selection"}}}
 {"op":"chat","player":"EasyCoords","args":{"message":"//pos1 1e999 200 256"}}
 {"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"selection"}}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//pos1 2147483648 200 256"}}
+{"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"selection"}}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//pos1 1e100 200 256"}}
+{"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"selection"}}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//extend nonsense 2"}}
+{"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"selection"}}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//extend north 1e999"}}
+{"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"selection"}}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//sphere -1 stone"}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//sphere 1e999 stone"}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//sphere --radius 2 --rad 3 --pattern stone"}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//cylinder 2 0 stone"}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//cube -1 stone"}}
+{"op":"chat","player":"EasyCoords","args":{"message":"//pyramid 0 stone"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"selection"}}}
 {"op":"chat","player":"EasyCoords","args":{"message":"//line nonsense 258 200 256 stone"}}
 {"op":"wait","args":{"ticks":40}}
 {"op":"script","args":{"file":"easyedit-coordinate-validation.php","params":{"action":"line-empty"}}}

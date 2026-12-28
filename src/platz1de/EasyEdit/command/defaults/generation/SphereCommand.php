@@ -15,6 +15,7 @@ use platz1de\EasyEdit\pattern\logic\selection\SidesPattern;
 use platz1de\EasyEdit\selection\Sphere;
 use platz1de\EasyEdit\session\Session;
 use platz1de\EasyEdit\task\editing\SetTask;
+use platz1de\EasyEdit\utils\ShapeDimensions;
 
 class SphereCommand extends EasyEditCommand
 {
@@ -32,8 +33,10 @@ class SphereCommand extends EasyEditCommand
 	 */
 	public function process(Session $session, CommandFlagCollection $flags): void
 	{
+		$center = OffGridBlockVector::fromVector($session->asPlayer()->getPosition());
+		ShapeDimensions::checkRadius($center, $flags->getFloatFlag("radius"));
 		$pattern = $flags->hasFlag("hollow") ? new SidesPattern($flags->getFloatFlag("thickness"), [$flags->getPatternFlag("pattern")]) : $flags->getPatternFlag("pattern");
-		$session->runSettingTask(new SetTask(new Sphere($session->asPlayer()->getWorld()->getFolderName(), OffGridBlockVector::fromVector($session->asPlayer()->getPosition()), $flags->getFloatFlag("radius")), $pattern));
+		$session->runSettingTask(new SetTask(new Sphere($session->asPlayer()->getWorld()->getFolderName(), $center, $flags->getFloatFlag("radius")), $pattern));
 	}
 
 	/**

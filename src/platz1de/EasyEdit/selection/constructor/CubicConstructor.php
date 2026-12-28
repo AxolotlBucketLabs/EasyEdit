@@ -82,15 +82,27 @@ class CubicConstructor extends ShapeConstructor
 	public static function forSides(BlockVector $min, BlockVector $max, array $sides, int $thickness, Closure $closure): Generator
 	{
 		$sides = array_unique($sides); //TODO: removing this can lead to interesting results as positions are shifted around (add this as a feature?)
+		if ($thickness <= 0) {
+			return;
+		}
 
 		foreach ($sides as $side) {
-			yield self::forSide($min, $max, $side, $thickness, $closure);
+			$axis = Facing::axis($side);
+			$length = $max->getComponent($axis) - $min->getComponent($axis) + 1;
+			if ($length <= 0) {
+				return;
+			}
+			$amount = min($thickness, $length);
+			yield self::forSide($min, $max, $side, $amount, $closure);
+			if ($amount === $length) {
+				return;
+			}
 
 			//These blocks are now already done, so we can remove them from the selection
 			if (Facing::isPositive($side)) {
-				$max = $max->addComponent(Facing::axis($side), -$thickness);
+				$max = $max->addComponent($axis, -$amount);
 			} else {
-				$min = $min->addComponent(Facing::axis($side), $thickness);
+				$min = $min->addComponent($axis, $amount);
 			}
 		}
 	}

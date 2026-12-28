@@ -13,6 +13,7 @@ use platz1de\EasyEdit\math\BlockVector;
 use platz1de\EasyEdit\math\OffGridBlockVector;
 use platz1de\EasyEdit\session\Session;
 use platz1de\EasyEdit\utils\ArgumentParser;
+use platz1de\EasyEdit\utils\WorldBounds;
 use pocketmine\world\World;
 
 class ExtendCommand extends EasyEditCommand
@@ -39,8 +40,12 @@ class ExtendCommand extends EasyEditCommand
 			return;
 		}
 
-		$selection->setPos1($pos1->offset($flags->getVectorFlag("min")->diff(OffGridBlockVector::zero())));
-		$selection->setPos2($pos2->offset($flags->getVectorFlag("max")->diff(OffGridBlockVector::zero())));
+		$min = $flags->getVectorFlag("min")->diff(OffGridBlockVector::zero());
+		$max = $flags->getVectorFlag("max")->diff(OffGridBlockVector::zero());
+		WorldBounds::checkHorizontalOffset($pos1, $pos1, $min);
+		WorldBounds::checkHorizontalOffset($pos2, $pos2, $max);
+		$selection->setPos1($pos1->offset($min));
+		$selection->setPos2($pos2->offset($max));
 		$session->updateSelectionHighlight();
 	}
 

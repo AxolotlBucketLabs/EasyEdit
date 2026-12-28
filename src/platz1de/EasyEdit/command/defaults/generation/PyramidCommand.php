@@ -19,6 +19,8 @@ use platz1de\EasyEdit\pattern\logic\selection\SidesPattern;
 use platz1de\EasyEdit\selection\Pyramid;
 use platz1de\EasyEdit\session\Session;
 use platz1de\EasyEdit\task\editing\SetTask;
+use platz1de\EasyEdit\utils\ShapeDimensions;
+use pocketmine\utils\Limits;
 
 class PyramidCommand extends EasyEditCommand
 {
@@ -37,16 +39,19 @@ class PyramidCommand extends EasyEditCommand
 			return;
 		}
 		$size = $flags->getIntFlag("size");
-		$height = $flags->hasFlag("height") ? $flags->getIntFlag("height") : $size + 1;
-		if ($size < 1 || $size > 64 || $height < 1 || $height > 128) {
+		if ($size < 1 || $size >= Limits::INT32_MAX) {
 			throw new InvalidUsageException();
 		}
+		$height = $flags->hasFlag("height") ? $flags->getIntFlag("height") : $size + 1;
+		$player = $session->asPlayer();
+		$center = OffGridBlockVector::fromVector($player->getPosition());
+		ShapeDimensions::checkRadius($center, $size);
+		ShapeDimensions::checkHeight($height);
 		$pattern = $flags->getPatternFlag("pattern");
 		if ($flags->hasFlag("hollow")) {
 			$pattern = new SidesPattern($flags->getFloatFlag("thickness"), [$pattern]);
 		}
-		$player = $session->asPlayer();
-		$selection = new Pyramid($player->getWorld()->getFolderName(), OffGridBlockVector::fromVector($player->getPosition()), $size, $height);
+		$selection = new Pyramid($player->getWorld()->getFolderName(), $center, $size, $height);
 		$session->runSettingTask(new SetTask($selection, $pattern));
 	}
 

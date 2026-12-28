@@ -40,10 +40,12 @@ class CylindricalConstructor extends ShapeConstructor
 		$maxX = min($max->x - $posX, $radius);
 		$minZ = max($min->z - $posZ, -$radius);
 		$maxZ = min($max->z - $posZ, $radius);
+		$minY = max(0, World::Y_MIN - $posY);
+		$maxY = min($this->height - 1, World::Y_MAX - 1 - $posY);
 		$closure = $this->closure;
 		for ($x = $minX; $x <= $maxX; $x++) {
 			for ($z = $minZ; $z <= $maxZ; $z++) {
-				for ($y = $this->height - 1; $y >= 0; $y--) {
+				for ($y = $maxY; $y >= $minY; $y--) {
 					if (($x ** 2) + ($z ** 2) <= $radiusSquared) {
 						$closure($posX + $x, $posY + $y, $posZ + $z);
 					}
@@ -69,9 +71,14 @@ class CylindricalConstructor extends ShapeConstructor
 	 */
 	public static function hollowAround(OffGridBlockVector $position, float $radius, float $thickness, int $height, Closure $closure): Generator
 	{
-		yield new TubeConstructor($closure, $position->up(), $radius, $height - 2, $thickness);
-		yield new self($closure, $position, $radius, (int) $thickness);
-		yield new self($closure, $position->up($height - 1), $radius, (int) $thickness);
+		if ($thickness >= $radius || $thickness * 2 >= $height) {
+			yield new self($closure, $position, $radius, $height);
+			return;
+		}
+		$capHeight = max(1, (int) ceil($thickness));
+		yield new TubeConstructor($closure, $position->up($capHeight), $radius, $height - 2 * $capHeight, $thickness);
+		yield new self($closure, $position, $radius, $capHeight);
+		yield new self($closure, $position->up($height - $capHeight), $radius, $capHeight);
 	}
 
 	public function offset(BlockOffsetVector $offset): ShapeConstructor

@@ -29,14 +29,17 @@ class CommandFlagParser
 		$flags = new CommandFlagCollection();
 		$legacy = [];
 		foreach ($args as $i => $arg) {
+			if ($skip) {
+				if (str_starts_with($arg, "-") && !self::isNegativeNumberOrVector($arg)) {
+					throw new InvalidUsageException();
+				}
+				$skip = false;
+				continue;
+			}
 			if (str_starts_with($arg, "-")) {
-				if (is_numeric(substr($arg, 1)) || preg_match("/-\d+,-?\d+,-?\d+/", $arg) === 1) {
-					$skip = false;
+				if (self::isNegativeNumberOrVector($arg)) {
 					$legacy[] = $arg;
 					continue; //Negative numbers are not flags
-				}
-				if ($skip) {
-					throw new InvalidUsageException();
 				}
 				if (str_starts_with($arg, "--")) {
 					$name = strtolower(substr($arg, 2));
@@ -44,6 +47,9 @@ class CommandFlagParser
 						throw new UnknownFlagException(substr($arg, 2));
 					}
 					$flag = $known[$name];
+					if ($flags->hasFlag($flag->getName())) {
+						throw new InvalidUsageException();
+					}
 					if (self::checkFlagArgument($flag, $args, $i)) {
 						$flag->parseArgument($session, $args[$i + 1]);
 						$skip = true;
@@ -59,6 +65,9 @@ class CommandFlagParser
 							throw new UnknownFlagException(substr($arg, 2));
 						}
 						$flag = $ids[$f];
+						if ($flags->hasFlag($flag->getName())) {
+							throw new InvalidUsageException();
+						}
 						if (self::checkFlagArgument($flag, $args, $i)) {
 							if ($key !== array_key_last($list)) {
 								throw new InvalidUsageException();
@@ -69,8 +78,6 @@ class CommandFlagParser
 						$flags->addFlag($flag);
 					}
 				}
-			} else if ($skip) {
-				$skip = false;
 			} else {
 				$legacy[] = $arg;
 			}
@@ -79,6 +86,15 @@ class CommandFlagParser
 			$flags->addFlag($flag);
 		}
 		return $flags;
+	}
+
+	private static function isNegativeNumberOrVector(string $argument): bool
+	{
+		if (is_numeric($argument)) {
+			return true;
+		}
+		$parts = explode(",", $argument);
+		return count($parts) === 3 && is_numeric($parts[0]) && is_numeric($parts[1]) && is_numeric($parts[2]);
 	}
 
 	/**

@@ -3,6 +3,8 @@
 namespace platz1de\EasyEdit\pattern\parser;
 
 use platz1de\EasyEdit\convert\BlockTagManager;
+use platz1de\EasyEdit\command\exception\InvalidUsageException;
+use platz1de\EasyEdit\command\flags\NumericArgument;
 use platz1de\EasyEdit\pattern\block\BlockType;
 use platz1de\EasyEdit\pattern\block\MaskedBlockGroup;
 use platz1de\EasyEdit\pattern\block\StaticBlock;
@@ -71,7 +73,9 @@ class PatternParser
 			throw new ParseError("Pattern contains incomplete square brackets");
 		}
 		//basically magic (splitting at every comma that is not inside any type of brackets)
-		preg_match_all("/(?:\((?:[^()]+|(?R))+\)|\[(?:[^\[\]]+|(?R))+]|[^\[\](),\s]+)+/", $pattern, $matches);
+		if (preg_match_all("/(?:\((?:[^()]+|(?R))+\)|\[(?:[^\[\]]+|(?R))+]|[^\[\](),\s]+)+/", $pattern, $matches) === false || $matches[0] === []) {
+			throw new ParseError("Invalid or empty pattern");
+		}
 		$pieces = [];
 		foreach ($matches[0] as $piece) {
 			$pieces[] = self::parseLogical(trim($piece));
@@ -86,7 +90,9 @@ class PatternParser
 	private static function parseLogical(string $pattern): Pattern
 	{
 		//more magic
-		preg_match_all("/(?:\((?:[^()]+|(?R))+\)|[^().\s]+)+/", $pattern, $matches);
+		if (preg_match_all("/(?:\((?:[^()]+|(?R))+\)|[^().\s]+)+/", $pattern, $matches) === false || $matches[0] === []) {
+			throw new ParseError("Invalid or empty pattern piece");
+		}
 		$pieces = [];
 		try {
 			foreach ($matches[0] as $piece) {
@@ -115,8 +121,19 @@ class PatternParser
 
 		if ($weight === null) {
 			$weight = 100;
-		} else if (!is_numeric($weight)) {
-			throw new ParseError("Invalid pattern weight");
+		} else {
+			try {
+				// Preserve the existing truncation of fractional percentages.
+				$number = NumericArgument::parseFloat($weight);
+				if ($number < 0) {
+					throw new InvalidUsageException();
+				}
+				$weight = floor($number) === $number
+					? NumericArgument::parseInt($weight)
+					: (int) $number;
+			} catch (InvalidUsageException) {
+				throw new ParseError("Invalid pattern weight");
+			}
 		}
 
 		//blocks have priority
@@ -165,13 +182,26 @@ class PatternParser
 			"above" => new AbovePattern(self::getBlockType($args[0] ?? "", true), $children),
 			"below" => new BelowPattern(self::getBlockType($args[0] ?? "", true), $children),
 			"nat", "naturalized" => new NaturalizePattern($children[0] ?? null, $children[1] ?? null, $children[2] ?? null),
-			"walls", "wall" => new WallPattern((float) ($args[0] ?? 1.0), $children),
-			"sides", "side" => new SidesPattern((float) ($args[0] ?? 1.0), $children),
+			"walls", "wall" => new WallPattern(self::parseThickness($args[0] ?? "1"), $children),
+			"sides", "side" => new SidesPattern(self::parseThickness($args[0] ?? "1"), $children),
 			"center", "middle" => new CenterPattern($children),
 			"gravity" => new GravityPattern($children),
 			"solid" => new BlockPattern(MaskedBlockGroup::inverted(HeightMapCache::getIgnore()), $children),
 			default => throw new ParseError("Unknown Pattern " . $pattern, true)
 		};
+	}
+
+	private static function parseThickness(string $value): float
+	{
+		try {
+			$thickness = NumericArgument::parseFloat($value);
+			if ($thickness < 0) {
+				throw new InvalidUsageException();
+			}
+			return $thickness;
+		} catch (InvalidUsageException) {
+			throw new ParseError("Invalid thickness");
+		}
 	}
 
 	/**

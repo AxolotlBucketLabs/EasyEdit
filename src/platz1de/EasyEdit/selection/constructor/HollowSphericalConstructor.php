@@ -31,7 +31,7 @@ class HollowSphericalConstructor extends SphericalConstructor
 		$min = VectorUtils::getChunkPosition($chunk);
 		$max = $min->add(15, World::Y_MAX - World::Y_MIN - 1, 15);
 		$radiusSquared = $this->radius ** 2;
-		$thicknessSquared = ($this->radius - $this->thickness) ** 2;
+		$thicknessSquared = max(0.0, $this->radius - $this->thickness) ** 2;
 		$radius = ceil($this->radius);
 		$cenX = $this->center->x;
 		$cenY = $this->center->y;
@@ -46,7 +46,7 @@ class HollowSphericalConstructor extends SphericalConstructor
 		for ($x = $minX; $x <= $maxX; $x++) {
 			for ($z = $minZ; $z <= $maxZ; $z++) {
 				for ($y = $minY; $y <= $maxY; $y++) {
-					if (($x ** 2) + ($y ** 2) + ($z ** 2) <= $radiusSquared && ($y === $minY || $y === $maxY || ($x ** 2) + ($y ** 2) + ($z ** 2) > $thicknessSquared)) {
+					if (($x ** 2) + ($y ** 2) + ($z ** 2) <= $radiusSquared && ($this->thickness >= $this->radius || $y === $minY || $y === $maxY || ($x ** 2) + ($y ** 2) + ($z ** 2) > $thicknessSquared)) {
 						$closure($cenX + $x, $cenY + $y, $cenZ + $z);
 					}
 				}

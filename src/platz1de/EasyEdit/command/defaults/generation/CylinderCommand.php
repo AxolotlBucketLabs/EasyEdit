@@ -17,6 +17,7 @@ use platz1de\EasyEdit\selection\Cylinder;
 use platz1de\EasyEdit\session\Session;
 use platz1de\EasyEdit\task\editing\SetTask;
 use platz1de\EasyEdit\utils\ConfigManager;
+use platz1de\EasyEdit\utils\ShapeDimensions;
 
 class CylinderCommand extends EasyEditCommand
 {
@@ -34,8 +35,11 @@ class CylinderCommand extends EasyEditCommand
 	 */
 	public function process(Session $session, CommandFlagCollection $flags): void
 	{
+		$center = OffGridBlockVector::fromVector($session->asPlayer()->getPosition());
+		ShapeDimensions::checkRadius($center, $flags->getFloatFlag("radius"));
+		ShapeDimensions::checkHeight($flags->getIntFlag("height"));
 		$pattern = $flags->hasFlag("hollow") ? new SidesPattern($flags->getFloatFlag("thickness"), [$flags->getPatternFlag("pattern")]) : $flags->getPatternFlag("pattern");
-		$session->runSettingTask(new SetTask(new Cylinder($session->asPlayer()->getWorld()->getFolderName(), OffGridBlockVector::fromVector($session->asPlayer()->getPosition()), $flags->getFloatFlag("radius"), $flags->getIntFlag("height")), $pattern));
+		$session->runSettingTask(new SetTask(new Cylinder($session->asPlayer()->getWorld()->getFolderName(), $center, $flags->getFloatFlag("radius"), $flags->getIntFlag("height")), $pattern));
 	}
 
 	/**

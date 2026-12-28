@@ -5,6 +5,8 @@ declare(strict_types=1);
 use platz1de\EasyEdit\math\BlockVector;
 use platz1de\EasyEdit\pattern\Pattern;
 use platz1de\EasyEdit\pattern\PatternWrapper;
+use platz1de\EasyEdit\pattern\parser\ParseError;
+use platz1de\EasyEdit\pattern\parser\PatternParser;
 use platz1de\EasyEdit\pattern\type\EmptyPatternData;
 use platz1de\EasyEdit\selection\Cube;
 use platz1de\EasyEdit\selection\Selection;
@@ -41,6 +43,22 @@ for ($i = 0; $i < 10000; ++$i) {
 	$y = 0;
 	if ($pattern->getFor(0, $y, 0, $controller, $selection) !== 2) {
 		throw new RuntimeException('A zero-weight pattern was selected');
+	}
+}
+$full->setWeight(PHP_INT_MAX);
+$zero->setWeight(PHP_INT_MAX);
+$pattern = PatternWrapper::wrap([$zero, $full]);
+for ($i = 0; $i < 100; ++$i) {
+	$y = 0;
+	if (!in_array($pattern->getFor(0, $y, 0, $controller, $selection), [1, 2], true)) {
+		throw new RuntimeException('Large weights were not selected');
+	}
+}
+foreach (['1e999%stone', '-1%stone', '9223372036854775808%stone'] as $input) {
+	try {
+		PatternParser::parseInternal($input);
+		throw new RuntimeException("Invalid weight accepted: $input");
+	} catch (ParseError) {
 	}
 }
 echo "Pattern weights passed\n";

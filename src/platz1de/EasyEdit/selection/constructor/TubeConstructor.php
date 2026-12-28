@@ -32,7 +32,8 @@ class TubeConstructor extends CylindricalConstructor
 		$min = VectorUtils::getChunkPosition($chunk);
 		$max = $min->add(15, World::Y_MAX - World::Y_MIN - 1, 15);
 		$radiusSquared = $this->radius ** 2;
-		$thicknessSquared = ($this->radius - $this->thickness) ** 2;
+		$innerRadius = max(0.0, $this->radius - $this->thickness);
+		$thicknessSquared = $innerRadius ** 2;
 		$radius = ceil($this->radius);
 		$posX = $this->position->x;
 		$posY = $this->position->y;
@@ -41,11 +42,14 @@ class TubeConstructor extends CylindricalConstructor
 		$maxX = min($max->x - $posX, $radius);
 		$minZ = max($min->z - $posZ, -$radius);
 		$maxZ = min($max->z - $posZ, $radius);
+		$minY = max(0, World::Y_MIN - $posY);
+		$maxY = min($this->height - 1, World::Y_MAX - 1 - $posY);
 		$closure = $this->closure;
 		for ($x = $minX; $x <= $maxX; $x++) {
 			for ($z = $minZ; $z <= $maxZ; $z++) {
-				for ($y = $this->height - 1; $y >= 0; $y--) {
-					if (($x ** 2) + ($z ** 2) <= $radiusSquared && ($x ** 2) + ($z ** 2) > $thicknessSquared) {
+				for ($y = $maxY; $y >= $minY; $y--) {
+					$distance = ($x ** 2) + ($z ** 2);
+					if ($distance <= $radiusSquared && ($this->thickness >= $this->radius || $distance > $thicknessSquared)) {
 						$closure($posX + $x, $posY + $y, $posZ + $z);
 					}
 				}
@@ -62,6 +66,9 @@ class TubeConstructor extends CylindricalConstructor
 		}
 		$posX = $this->position->x;
 		$posZ = $this->position->z;
+		if ($this->thickness >= $this->radius) {
+			return true;
+		}
 		$inner = ($this->radius - $this->thickness) ** 2;
 		return !(($posX - $min->x) ** 2 + ($posZ - $min->z) ** 2 <= $inner && ($posX - $min->x) ** 2 + ($posZ - $max->z) ** 2 <= $inner && ($posX - $max->x) ** 2 + ($posZ - $min->z) ** 2 <= $inner && ($posX - $max->x) ** 2 + ($posZ - $max->z) ** 2 <= $inner);
 	}

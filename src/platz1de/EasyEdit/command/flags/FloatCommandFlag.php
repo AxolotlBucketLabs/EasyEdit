@@ -2,7 +2,6 @@
 
 namespace platz1de\EasyEdit\command\flags;
 
-use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\session\Session;
 
 /**
@@ -17,10 +16,7 @@ class FloatCommandFlag extends ValuedCommandFlag
 	 */
 	public function parseArgument(Session $session, string $argument): self
 	{
-		if (!is_numeric($argument)) {
-			throw new InvalidUsageException();
-		}
-		$this->setArgument((float) $argument);
+		$this->setArgument(NumericArgument::parseFloat($argument));
 		return $this;
 	}
 }

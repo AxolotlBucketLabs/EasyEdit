@@ -13,12 +13,33 @@ class BlockOffsetVector extends BaseVector
 
 	public function cubicVolume(): int
 	{
-		return (abs($this->x) + 1) * (abs($this->y) + 1) * (abs($this->z) + 1);
+		$size = static fn(int $value): int => $value === PHP_INT_MIN || $value === PHP_INT_MAX ? PHP_INT_MAX : abs($value) + 1;
+		return self::multiplySaturated($size($this->x), $size($this->y), $size($this->z));
 	}
 
 	public function volume(): int
 	{
-		return abs($this->x) * abs($this->y) * abs($this->z);
+		$magnitude = static fn(int $value): int => $value === PHP_INT_MIN ? PHP_INT_MAX : abs($value);
+		return self::multiplySaturated($magnitude($this->x), $magnitude($this->y), $magnitude($this->z));
+	}
+
+	/** Multiply non-negative sizes without overflowing into a float. */
+	public static function multiplySaturated(int ...$factors): int
+	{
+		if (in_array(0, $factors, true)) {
+			return 0;
+		}
+		$result = 1;
+		foreach ($factors as $factor) {
+			if ($factor < 0) {
+				throw new \InvalidArgumentException("Expected a non-negative size");
+			}
+			if ($result > intdiv(PHP_INT_MAX, $factor)) {
+				return PHP_INT_MAX;
+			}
+			$result *= $factor;
+		}
+		return $result;
 	}
 
 	public function cubicSize(): BlockOffsetVector

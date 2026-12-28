@@ -10,6 +10,7 @@ use platz1de\EasyEdit\selection\Selection;
 use platz1de\EasyEdit\selection\SelectionContext;
 use platz1de\EasyEdit\selection\Sphere;
 use platz1de\EasyEdit\utils\ExtendedBinaryStream;
+use platz1de\EasyEdit\utils\ShapeDimensions;
 use platz1de\EasyEdit\world\ChunkController;
 
 class WallPattern extends Pattern
@@ -21,6 +22,7 @@ class WallPattern extends Pattern
 	public function __construct(private float $thickness, array $pieces)
 	{
 		parent::__construct($pieces);
+		$this->thickness = ShapeDimensions::normalizeThickness($thickness);
 	}
 
 	/**
@@ -40,7 +42,7 @@ class WallPattern extends Pattern
 			return ($x - $min->x + 1) <= $this->thickness || ($max->x - $x + 1) <= $this->thickness || ($z - $min->z + 1) <= $this->thickness || ($max->z - $z + 1) <= $this->thickness;
 		}
 		if ($selection instanceof Cylinder || $selection instanceof Sphere) {
-			return (($x - $selection->getPoint()->x) ** 2) + (($z - $selection->getPoint()->z) ** 2) > (($selection->getRadius() - $this->thickness) ** 2);
+			return $this->thickness >= $selection->getRadius() || (($x - $selection->getPoint()->x) ** 2) + (($z - $selection->getPoint()->z) ** 2) > (($selection->getRadius() - $this->thickness) ** 2);
 		}
 		throw new ParseError("Walls pattern does not support selection of type " . get_class($selection));
 	}

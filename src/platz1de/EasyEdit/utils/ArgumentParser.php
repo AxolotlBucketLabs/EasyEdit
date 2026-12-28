@@ -4,10 +4,13 @@ namespace platz1de\EasyEdit\utils;
 
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\exception\InvalidUsageException;
+use platz1de\EasyEdit\command\flags\NumericArgument;
 use platz1de\EasyEdit\math\OffGridBlockVector;
 use platz1de\EasyEdit\session\Session;
 use pocketmine\math\Facing;
 use pocketmine\math\Vector3;
+use pocketmine\utils\Limits;
+use pocketmine\world\World;
 
 class ArgumentParser
 {
@@ -37,15 +40,27 @@ class ArgumentParser
 				throw new InvalidUsageException();
 			}
 			$d = $player->getDirectionVector();
-			return $player->getEyePos()
+			$coordinates = $player->getEyePos()
 				->addVector((new Vector3(-$d->getZ(), 0, $d->getX()))->normalize()->multiply((float) substr($x, 1)))
 				->addVector($player->getDirectionVector()->cross(new Vector3($d->getZ(), 0, -$d->getX()))->normalize()->multiply((float) substr($y, 1)))
 				->addVector($player->getDirectionVector()->multiply((float) substr($z, 1)));
+			return self::validateCoordinates($coordinates);
 		}
 		if (str_starts_with($y, "^") || str_starts_with($z, "^")) {
 			throw new InvalidUsageException();
 		}
-		return new Vector3(self::parseCoordinate($player->getPosition()->getX(), $x), self::parseCoordinate($player->getPosition()->getY(), $y), self::parseCoordinate($player->getPosition()->getZ(), $z));
+		return self::validateCoordinates(new Vector3(self::parseCoordinate($player->getPosition()->getX(), $x), self::parseCoordinate($player->getPosition()->getY(), $y), self::parseCoordinate($player->getPosition()->getZ(), $z)));
+	}
+
+	private static function validateCoordinates(Vector3 $coordinates): Vector3
+	{
+		if (!is_finite($coordinates->x) || !is_finite($coordinates->y) || !is_finite($coordinates->z)
+			|| $coordinates->x < Limits::INT32_MIN || $coordinates->x >= Limits::INT32_MAX + 1.0
+			|| $coordinates->z < Limits::INT32_MIN || $coordinates->z >= Limits::INT32_MAX + 1.0
+			|| $coordinates->y < (float) PHP_INT_MIN || $coordinates->y >= (float) PHP_INT_MAX) {
+			throw new InvalidUsageException();
+		}
+		return $coordinates;
 	}
 
 	private static function parseCoordinate(float $player, string $coordinate): float
@@ -71,15 +86,22 @@ class ArgumentParser
 	{
 		$amount = 1;
 		if (is_numeric($args1)) {
-			$amount = (int) $args1;
+			$amount = NumericArgument::parseInt($args1);
 			$direction = $args2;
 		} else {
 			$direction = $args1;
-			if (is_numeric($args2)) {
-				$amount = (int) $args2;
+			if ($args2 !== null) {
+				$amount = NumericArgument::parseInt($args2);
 			}
 		}
-		return OffGridBlockVector::zero()->getSide(self::parseFacing($session, $direction), $amount);
+		$facing = self::parseFacing($session, $direction);
+		$max = $facing === Facing::UP || $facing === Facing::DOWN
+			? World::Y_MAX - 1 - World::Y_MIN
+			: Limits::INT32_MAX - Limits::INT32_MIN;
+		if ($amount < -$max || $amount > $max) {
+			throw new InvalidUsageException();
+		}
+		return OffGridBlockVector::zero()->getSide($facing, $amount);
 	}
 
 	/**
@@ -96,7 +118,8 @@ class ArgumentParser
 			"west", "w", "-x" => Facing::WEST,
 			"up", "u", "y", "+y" => Facing::UP,
 			"down", "d", "-y" => Facing::DOWN,
-			default => VectorUtils::getFacing($session->asPlayer()->getLocation())
+			"" => VectorUtils::getFacing($session->asPlayer()->getLocation()),
+			default => throw new InvalidUsageException()
 		};
 	}
 }

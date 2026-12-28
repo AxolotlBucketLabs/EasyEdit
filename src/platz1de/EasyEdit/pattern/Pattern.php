@@ -45,10 +45,17 @@ abstract class Pattern
 			}
 			return -1;
 		}
-		$sum = array_sum(array_map(static function (Pattern $pattern): int {
-			return $pattern->getWeight();
-		}, $this->pieces));
-		$rand = random_int(1, max($sum, 100));
+		$sum = 0;
+		foreach ($this->pieces as $piece) {
+			$weight = $piece->getWeight();
+			if (is_int($sum) && $weight > PHP_INT_MAX - $sum) {
+				$sum = (float) $sum + $weight;
+			} else {
+				$sum += $weight;
+			}
+		}
+		// A sum of valid integer weights can exceed PHP_INT_MAX.
+		$rand = is_int($sum) ? random_int(1, max($sum, 100)) : random_int(1, PHP_INT_MAX) / PHP_INT_MAX * $sum;
 
 		foreach ($this->pieces as $piece) {
 			$rand -= $piece->getWeight();
