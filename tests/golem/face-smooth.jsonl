@@ -1,0 +1,25 @@
+{"op":"spawn","args":{"name":"EasySmooth"}}
+{"op":"op","player":"EasySmooth"}
+{"op":"wait","args":{"ticks":100}}
+{"op":"script","args":{"file":"easyedit-face-smooth.php","params":{"action":"setup","face":"top"}}}
+{"op":"chat","player":"EasySmooth","args":{"message":"//brush smooth-top 5"}}
+{"op":"script","args":{"file":"easyedit-face-smooth.php","params":{"action":"use","face":"top"}}}
+{"op":"wait","args":{"ticks":80}}
+{"op":"script","args":{"file":"easyedit-face-smooth.php","params":{"action":"changed","face":"top"}}}
+{"op":"chat","player":"EasySmooth","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-face-smooth.php","params":{"action":"undone","face":"top"}}}
+{"op":"chat","player":"EasySmooth","args":{"message":"//redo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-face-smooth.php","params":{"action":"redone","face":"top"}}}
+{"op":"script","args":{"file":"easyedit-face-smooth.php","params":{"action":"setup","face":"bottom"}}}
+{"op":"chat","player":"EasySmooth","args":{"message":"//brush smooth-bottom 5"}}
+{"op":"script","args":{"file":"easyedit-face-smooth.php","params":{"action":"use","face":"bottom"}}}
+{"op":"wait","args":{"ticks":80}}
+{"op":"script","args":{"file":"easyedit-face-smooth.php","params":{"action":"changed","face":"bottom"}}}
+{"op":"chat","player":"EasySmooth","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-face-smooth.php","params":{"action":"undone","face":"bottom"}}}
+{"op":"chat","player":"EasySmooth","args":{"message":"//redo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-face-smooth.php","params":{"action":"redone","face":"bottom"}}}

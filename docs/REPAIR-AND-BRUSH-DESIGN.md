@@ -12,6 +12,6 @@ The builder rod already extends a connected block face with `ExtendBlockFaceTask
 
 `//brush expand 2` extends the clicked block's top face and `//brush expand-down 2` extends its bottom face. The size is a horizontal distance in block steps, limited to 1–64 and capped by `fill-distance`. The brush follows connected matching blocks, replaces only air and skips source tiles. A Golem test covers both faces, a chunk boundary and undo.
 
-For smoothing, a proposed `//brush smooth` face option should sample an immutable one-block halo, restrict changes to the chosen surface and radius, and skip tiles and liquids until their behavior is defined. The worker must load the halo chunks and record all changed blocks for undo.
+`//brush smooth-top 5` and `//brush smooth-bottom 5` smooth the selected surface within a horizontal radius of 1–16 blocks. The worker samples the original 3×3 neighborhood and moves a matching surface by at most one layer toward its median height. It requires all nine matching surface samples, skips tiles and occupied destinations, and leaves the existing terrain smooth brush unchanged. The vertical search is bounded by the radius around the clicked block. Undo and redo record the affected blocks.
 
-Verify top and bottom surfaces, cliffs, holes, chunk boundaries, occupied destinations and undo/redo before enabling face smoothing. The existing terrain smooth brush remains available. Face smoothing has not been implemented.
+The Golem test checks both faces across a chunk boundary, a protected chest inventory, and undo/redo. This conservative operation does not fill holes or infer surfaces across different materials. More complex cliff and liquid behavior remains outside its scope.

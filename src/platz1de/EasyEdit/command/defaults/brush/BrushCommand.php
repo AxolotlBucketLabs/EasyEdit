@@ -26,6 +26,8 @@ class BrushCommand extends OverloadedCommand
 	public function __construct()
 	{
 		parent::__construct("/brush", [
+			new FaceSmoothBrushSubCommand(),
+			new FaceSmoothBrushSubCommand(true),
 			new ExpandBrushSubCommand(),
 			new ExpandBrushSubCommand(true),
 			new SphericalBrushSubCommand(),

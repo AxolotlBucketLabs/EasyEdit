@@ -43,6 +43,8 @@ See the [plugin API](docs/PLUGIN-API.md), [Axolotl-PM roadmap](docs/ROADMAP.md) 
 
 Use `//brush expand 2` or `//brush expand-down 2` to bind a brush that extends a connected top or bottom face into air. The size is the maximum number of horizontal block steps, from 1 to 64, subject to `fill-distance`.
 
+Use `//brush smooth-top 5` or `//brush smooth-bottom 5` to smooth a matching surface by up to one layer within a horizontal radius of 1–16 blocks. Tiles and occupied destinations are preserved. See [face brush behavior](docs/REPAIR-AND-BRUSH-DESIGN.md).
+
 ## Features
 
 - large variety of commands

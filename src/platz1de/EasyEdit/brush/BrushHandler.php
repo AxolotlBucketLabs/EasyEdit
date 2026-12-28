@@ -19,6 +19,7 @@ use platz1de\EasyEdit\selection\Sphere;
 use platz1de\EasyEdit\selection\Torus;
 use platz1de\EasyEdit\session\SessionManager;
 use platz1de\EasyEdit\task\editing\DynamicPasteTask;
+use platz1de\EasyEdit\task\editing\FaceSmoothTask;
 use platz1de\EasyEdit\task\editing\SetTask;
 use platz1de\EasyEdit\task\editing\SmoothTask;
 use platz1de\EasyEdit\task\expanding\ExtendBlockFaceTask;
@@ -42,6 +43,8 @@ class BrushHandler
 	public const BRUSH_ELLIPSOID = 9;
 	public const BRUSH_EXPAND_UP = 10;
 	public const BRUSH_EXPAND_DOWN = 11;
+	public const BRUSH_SMOOTH_TOP = 12;
+	public const BRUSH_SMOOTH_BOTTOM = 13;
 
 	/**
 	 * @param CompoundTag $brush
@@ -62,6 +65,14 @@ class BrushHandler
 			$world = $player->getWorld()->getFolderName();
 			try {
 				switch (self::nameToIdentifier($brush->getString("brushType", ""))) {
+					case self::BRUSH_SMOOTH_TOP:
+					case self::BRUSH_SMOOTH_BOTTOM:
+						$size = $brush->getInt("brushSize", 5);
+						if ($size < 1 || $size > 16 || !$target->isSolid() || $player->getWorld()->getTileAt($target->getPosition()->getFloorX(), $target->getPosition()->getFloorY(), $target->getPosition()->getFloorZ()) !== null) {
+							return;
+						}
+						$session->runSettingTask(new FaceSmoothTask($world, BlockVector::fromVector($target->getPosition()), self::nameToIdentifier($brush->getString("brushType", "")) === self::BRUSH_SMOOTH_BOTTOM, $size));
+						break;
 					case self::BRUSH_EXPAND_UP:
 					case self::BRUSH_EXPAND_DOWN:
 						$size = $brush->getInt("brushSize", 5);
@@ -124,6 +135,8 @@ class BrushHandler
 			default => self::BRUSH_SPHERE,
 			"expand" => self::BRUSH_EXPAND_UP,
 			"expand-down" => self::BRUSH_EXPAND_DOWN,
+			"smooth-top" => self::BRUSH_SMOOTH_TOP,
+			"smooth-bottom" => self::BRUSH_SMOOTH_BOTTOM,
 			"smooth", "smoothing" => self::BRUSH_SMOOTH,
 			"naturalize", "nat", "naturalized" => self::BRUSH_NATURALIZE,
 			"cylinder", "cyl", "cy" => self::BRUSH_CYLINDER,
@@ -146,6 +159,8 @@ class BrushHandler
 			default => "sphere",
 			self::BRUSH_EXPAND_UP => "expand",
 			self::BRUSH_EXPAND_DOWN => "expand-down",
+			self::BRUSH_SMOOTH_TOP => "smooth-top",
+			self::BRUSH_SMOOTH_BOTTOM => "smooth-bottom",
 			self::BRUSH_SMOOTH => "smooth",
 			self::BRUSH_NATURALIZE => "naturalize",
 			self::BRUSH_CYLINDER => "cylinder",
