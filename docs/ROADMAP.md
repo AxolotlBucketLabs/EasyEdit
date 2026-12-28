@@ -79,3 +79,95 @@ Set `AXOLOTL_PM_DIR` to an Axolotl-PM 5.53.0 checkout with Composer dependencies
 Local validation used PHP 8.4.28 and Axolotl-PM 5.53.0. PHPStan `max` reported no errors. PHP syntax checks and 15 CLI regression tests passed, including translation checks for eight languages. DevTools 4.3.0 checked the project structure and built the PHAR. Sixteen Golem scenarios passed together, the permission scenario passed separately, and the shutdown-during-edit probe passed. The servers exited with code 0. The locale set later expanded to 16 languages. See [local verification](TESTING.md) for scope and instructions.
 
 The [protocol validation](NETWORK-VALIDATION.md) records the substitute client tests and their limits. Original issue worlds and logs, graphical rendering and the reported anti-cheat environment remain external evidence. Polygon, convex and multiple-region selections remain design proposals under the [selection contracts](SELECTION-DESIGN.md).
+
+## BuilderTools replacement roadmap
+
+### Goal and reference
+
+Make EasyEdit a practical replacement for BuilderTools on Axolotl-PM 5.53.0 and PHP 8.4. Keep PHPStan at `max`. Existing EasyEdit commands, permissions, data and plugin API must continue to work. Provide equivalent workflows for the registered BuilderTools commands, with explicit migration guidance where behavior or formats differ.
+
+The primary reference is [BuilderTools 2.0.0](https://github.com/CzechPMDevs/BuilderTools/tree/1f950f8428c7762a2e76c43629b30d3e17dd8141), commit `1f950f8` from June 9, 2023. The default [1.4.0 branch](https://github.com/CzechPMDevs/BuilderTools/tree/b7b3f247c8cb8c5bb5bdda9d4f000a5c000d854d) targets PocketMine 4. Its world fixer is a separate legacy migration concern. The [2.0 command registration](https://github.com/CzechPMDevs/BuilderTools/blob/1f950f8428c7762a2e76c43629b30d3e17dd8141/src/czechpmdevs/buildertools/BuilderTools.php) defines the primary command scope. The branch declares `2.0.0-beta1` and targets PocketMine 5.0, so its source is a behavior reference rather than an Axolotl-PM compatibility guarantee.
+
+### Coverage and acceptance
+
+| BuilderTools workflow | EasyEdit coverage and remaining work |
+| --- | --- |
+| `//pos1`, `//pos2`, `//hpos1`, `//hpos2`, `//wand`, `//chunk` | Corner selection, wand and chunk exist. Add targeted positions and verify ray distance, world boundaries and permissions. |
+| `//sel cuboid\|extend\|poly` | Cuboid and `//extend` exist. Add persistent selection modes and polygon selection with exact membership. Define how extend mode changes wand behavior. |
+| `//fill`, `//set`, `//change`, `//replace`, `//walls`, `//outline`, `//center`, `//line`, `//naturalize` | Core edits exist. Verify aliases, hollow boundary semantics and selection support. Map BuilderTools outline to the equivalent EasyEdit operation and document differences. |
+| `//mask` | Add a per-session mask with inspect, set and clear operations. Existing pattern filters remain available. |
+| `//copy`, `//cut`, `//paste`, `//merge`, `//rotate`, `//flip`, `//clearclipboard` | Clipboard transforms and paste modes exist. Add explicit clipboard clearing and compatible aliases. Test empty cells, tiles and irregular selections. |
+| `//undo`, `//redo` | History exists. Verify all new edits use the same history, cancellation and redo invalidation rules. |
+| `//cube`, `//cylinder`, `//sphere`, `//pyramid` and hollow variants | Shape commands exist. Check dimensions, defaults, aliases and boundary inclusion against the reference. |
+| `//draw` | Brushes and builder rod cover much of the workflow. Add a compatible adapter for shape, size, off and falling behavior where feasible. |
+| `//drain` | EasyEdit drains connected liquid from the player position within a limit. Add an explicit selection-based mode and document the different defaults. |
+| `//biome` | Setting registered biome IDs exists. Add a discoverable biome list and names supported by the target server. |
+| `//tree`, `//island`, `//decoration` | Add bounded generation for the supported tree types, islands and decoration patterns. Include history and permissions. |
+| `//blockinfo`, `//id`, `//clearinventory` | Block inspection exists. Check held-item information against `//iteminfo`. Add an explicitly authorized inventory-clearing utility with clear scope. |
+| `//schem load\|unload\|list\|create\|paste` | EasyEdit loads MCEdit, Sponge and MCStructure and saves Sponge. Add a migration workflow for named schematics and selection-based creation. Evaluate the BuilderTools native format separately. |
+| `//commands`, `/buildertools` | Provide help and optional compatibility aliases without taking over another plugin's commands. |
+
+### M8. Establish the compatibility contract
+
+- [ ] Record registered commands, aliases, permissions, defaults, limits and error behavior from the pinned BuilderTools source. Separate 1.4-only behavior from the 2.0 scope.
+- [ ] Build a command mapping with each entry marked equivalent, adapted or missing. Include examples for operators migrating existing workflows.
+- [ ] Define an opt-in compatibility mode for BuilderTools aliases and permission mapping. Never grant access merely because a legacy permission exists. Document command conflicts and precedence.
+- [ ] Capture reference behavior on a disposable PocketMine 5 environment where the branch runs. Record any environment failures and use source evidence for behavior that cannot be executed.
+
+**Exit criteria** Every registered command has an owner, a planned behavior and a test or a documented reason it cannot be matched.
+
+### M9. Selection and mask foundation
+
+- [ ] Add cuboid, extend and polygon selection modes with explicit session state and targeted position commands.
+- [ ] Define polygon vertices in X/Z, inclusive height bounds, boundary rules, limits and rejection of invalid shapes. Support concave polygons and negative coordinates.
+- [ ] Extend selection serialization, outlines and editing traversal to preserve exact membership. Commands without defined polygon semantics must reject it before writing.
+- [ ] Add a session mask with inspect, set and clear. Combine it predictably with command filters, copy exclusion and paste modes. Reset it on session disposal.
+- [ ] Test overlapping boundaries, chunk edges, empty selections, mask inversion, copy holes, transforms, tiles, undo and redo.
+
+**Exit criteria** Polygon edits never modify cells outside the selection. Masks cannot silently widen an edit. Existing cuboid scenarios still pass.
+
+### M10. Command and brush compatibility
+
+- [ ] Add targeted positions, clipboard clearing, biome discovery and help aliases. Map `//outline` and `//hset` to the correct hollow operation.
+- [ ] Adapt `//draw` to existing brushes, including shape, radius, off and falling behavior. Preserve existing brush commands and permission checks.
+- [ ] Add selection-based draining while retaining the existing bounded connected drain. Test water and lava, disconnected regions and undo.
+- [ ] Add inventory clearing and held-item inspection only where equivalent behavior is missing. Require dedicated permissions for destructive utilities.
+- [ ] Test aliases, command completion, permission denial and command conflicts through the Bedrock network client.
+
+**Exit criteria** Common BuilderTools command sequences work in compatibility mode with documented differences and no loss of existing EasyEdit behavior.
+
+### M11. Generation tools
+
+- [ ] Add `//tree` for oak, birch, jungle and spruce using supported server APIs. Record changes in history and handle placement failures.
+- [ ] Specify island geometry and decoration density, bounds, random seeds and replacement rules before implementing `//island` and `//decoration`.
+- [ ] Reuse the edit worker and cancellation paths where applicable. Enforce limits before allocating or changing blocks.
+- [ ] Test deterministic samples, negative chunk boundaries, protected tiles, cancellation and undo/redo.
+
+**Exit criteria** Generation produces bounded edits with predictable results and recoverable history.
+
+### M12. Schematic migration
+
+- [ ] Add named schematic discovery and loading with a clear ownership and memory policy. Support selection-based creation and named paste through the existing clipboard and task paths.
+- [ ] Verify MCEdit, Sponge and MCStructure imports with fixtures covering orientation, block entities, air and version fallbacks. Document which formats can be written.
+- [ ] Evaluate `.btschematics` import as a separate migration tool. The reference uses PHP serialization, so do not deserialize untrusted files. Prefer a constrained converter with explicit trust boundaries and size limits.
+- [ ] Reject traversal outside the schematic directory and handle malformed or oversized input without changing the world.
+
+**Exit criteria** Operators can migrate supported files and reproduce named paste workflows. Any unsupported native file or data loss is reported before import.
+
+### M13. Legacy operations and migration
+
+- [ ] Review the 1.4 world fixer against the existing [repair design](REPAIR-AND-BRUSH-DESIGN.md). Define explicit source and destination mappings, dry-run counts, backups and tile handling before offering a repair command.
+- [ ] If a safe world-wide repair cannot be supported, provide a documented offline migration procedure and state the remaining limitation. Do not infer original Java block states from placed blocks.
+- [ ] Document permission, configuration, command and schematic migration. Explain how to disable BuilderTools before enabling overlapping aliases.
+- [ ] Verify uninstall and restart behavior, session cleanup and recovery of partial edits on a disposable world.
+
+**Exit criteria** A server operator can follow the migration guide and identify any unsupported legacy operation before switching plugins.
+
+### M14. Release validation
+
+- [ ] Run PHP 8.4 syntax checks, PHPStan `max`, CLI regressions, DevTools validation and a clean PHAR build on the pinned Axolotl-PM target.
+- [ ] Add Golem scenarios for each new behavior and BedrockEngineeringSuite network checks for command delivery, permissions and block updates. Follow [protocol validation](NETWORK-VALIDATION.md) for test limits.
+- [ ] Compare equivalent workloads on the same server and world. Record elapsed time, tick impact, memory, block counts and undo correctness before making performance claims.
+- [ ] Review all coverage rows, documentation and migration examples. Keep any unresolved difference visible in the release notes.
+
+**Exit criteria** All primary 2.0 workflows have passing evidence or an explicitly accepted limitation. Report legacy 1.4 coverage separately. Commit each independent change locally.
