@@ -163,6 +163,13 @@ class TileConvertor
 					self::$convertors[$identifier] = $convertor;
 				}
 			}
+			self::$convertors["minecraft:standing_banner"] = self::$convertors["Banner"];
+			self::$convertors["minecraft:wall_banner"] = self::$convertors["Banner"];
+			self::$convertors["minecraft:undyed_shulker_box"] = self::$convertors["minecraft:shulker_box"];
+			foreach (["white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
+				"light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"] as $color) {
+				self::$convertors["minecraft:" . $color . "_shulker_box"] = self::$convertors["minecraft:shulker_box"];
+			}
 		} else {
 			EditThread::getInstance()->getLogger()->debug("Extra tile data not supported");
 		}
