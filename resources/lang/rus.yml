@@ -236,3 +236,16 @@ command-unstuck-description: "Телепортироваться в безопа
 command-unstuck-usage: "//unstuck"
 command-up-description: "Телепортироваться вверх"
 command-up-usage: "//up <количество>"
+
+command-biome-description: "Установить биом в выделенной области"
+command-biome-usage: "//biome <ID биома>"
+
+command-chunk-description: "Выделить текущий чанк"
+command-chunk-usage:
+  - "//chunk - Выделить чанк в вашем местоположении"
+  - "//chunk --selection - Расширить выделение до целых чанков"
+
+command-size-description: "Показать размеры выделенной области"
+command-size-usage:
+  - "//size - Показать размеры выделения"
+  - "//size --count - Подсчитать блоки в выделении"

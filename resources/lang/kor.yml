@@ -185,3 +185,16 @@ command-unstuck-description: "안전한 위치로 순간이동"
 command-unstuck-usage: "//unstuck"
 command-up-description: "위로 순간이동"
 command-up-usage: "//up <amount>"
+
+command-biome-description: "선택 영역의 생물 군계를 설정합니다"
+command-biome-usage: "//biome <생물 군계 ID>"
+
+command-chunk-description: "현재 청크를 선택합니다"
+command-chunk-usage:
+  - "//chunk - 현재 위치의 청크를 선택합니다"
+  - "//chunk --selection - 선택 영역을 청크 전체로 확장합니다"
+
+command-size-description: "선택 영역의 크기를 표시합니다"
+command-size-usage:
+  - "//size - 선택 영역의 치수를 표시합니다"
+  - "//size --count - 선택 영역의 블록 수를 셉니다"

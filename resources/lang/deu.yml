@@ -238,3 +238,16 @@ command-unstuck-description: "Teleportiere zu einer sicheren Position"
 command-unstuck-usage: "//unstuck"
 command-up-description: "Teleportiere nach oben"
 command-up-usage: "//up <anzahl>"
+
+command-biome-description: "Das Biom im ausgewählten Bereich festlegen"
+command-biome-usage: "//biome <Biom-ID>"
+
+command-chunk-description: "Den aktuellen Chunk auswählen"
+command-chunk-usage:
+  - "//chunk - Den Chunk an deiner Position auswählen"
+  - "//chunk --selection - Die Auswahl auf ganze Chunks erweitern"
+
+command-size-description: "Die Größe des ausgewählten Bereichs anzeigen"
+command-size-usage:
+  - "//size - Die Abmessungen der Auswahl anzeigen"
+  - "//size --count - Die Blöcke in der Auswahl zählen"

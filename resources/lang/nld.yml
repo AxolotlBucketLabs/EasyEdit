@@ -185,3 +185,16 @@ command-unstuck-description: "Teleporteer naar een veilige plek"
 command-unstuck-usage: "//unstuck"
 command-up-description: "Teleporteer omhoog"
 command-up-usage: "//up <amount>"
+
+command-biome-description: "Stel het bioom in het geselecteerde gebied in"
+command-biome-usage: "//biome <bioom-ID>"
+
+command-chunk-description: "Selecteer de huidige chunk"
+command-chunk-usage:
+  - "//chunk - Selecteer de chunk op je positie"
+  - "//chunk --selection - Breid de selectie uit tot hele chunks"
+
+command-size-description: "Toon de grootte van het geselecteerde gebied"
+command-size-usage:
+  - "//size - Toon de afmetingen van de selectie"
+  - "//size --count - Tel de blokken in de selectie"

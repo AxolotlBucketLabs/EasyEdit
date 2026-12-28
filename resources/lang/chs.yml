@@ -185,3 +185,16 @@ command-unstuck-description: "传送到安全位置"
 command-unstuck-usage: "//unstuck"
 command-up-description: "向上传送"
 command-up-usage: "//up <amount>"
+
+command-biome-description: "设置选中区域的生物群系"
+command-biome-usage: "//biome <生物群系 ID>"
+
+command-chunk-description: "选择当前区块"
+command-chunk-usage:
+  - "//chunk - 选择你所在的区块"
+  - "//chunk --selection - 将选区扩展至完整区块"
+
+command-size-description: "显示选中区域的大小"
+command-size-usage:
+  - "//size - 显示选区尺寸"
+  - "//size --count - 统计选区内的方块数"

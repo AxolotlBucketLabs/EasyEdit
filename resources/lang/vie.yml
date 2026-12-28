@@ -238,3 +238,16 @@ command-unstuck-description: "Dịch chuyển đến vị trí an toàn"
 command-unstuck-usage: "//unstuck"
 command-up-description: "Dịch chuyển lên trên"
 command-up-usage: "//up <số lượng>"
+
+command-biome-description: "Đặt quần xã sinh vật trong vùng đã chọn"
+command-biome-usage: "//biome <ID quần xã sinh vật>"
+
+command-chunk-description: "Chọn chunk hiện tại"
+command-chunk-usage:
+  - "//chunk - Chọn chunk tại vị trí của bạn"
+  - "//chunk --selection - Mở rộng vùng chọn đến hết các chunk"
+
+command-size-description: "Hiển thị kích thước vùng đã chọn"
+command-size-usage:
+  - "//size - Hiển thị kích thước vùng chọn"
+  - "//size --count - Đếm số khối trong vùng chọn"

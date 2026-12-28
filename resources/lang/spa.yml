@@ -238,3 +238,16 @@ command-unstuck-description: "Teletransportarse a un lugar seguro"
 command-unstuck-usage: "//unstuck"
 command-up-description: "Teletransportarse hacia arriba"
 command-up-usage: "//up <distancia>"
+
+command-biome-description: "Establecer el bioma de la zona seleccionada"
+command-biome-usage: "//biome <ID del bioma>"
+
+command-chunk-description: "Seleccionar el chunk actual"
+command-chunk-usage:
+  - "//chunk - Seleccionar el chunk donde estás"
+  - "//chunk --selection - Ampliar la selección a chunks completos"
+
+command-size-description: "Mostrar el tamaño de la zona seleccionada"
+command-size-usage:
+  - "//size - Mostrar las dimensiones de la selección"
+  - "//size --count - Contar los bloques de la selección"

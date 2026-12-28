@@ -185,3 +185,16 @@ command-unstuck-description: "Телепортира до безопасно м�
 command-unstuck-usage: "//unstuck"
 command-up-description: "Телепортира нагоре"
 command-up-usage: "//up <amount>"
+
+command-biome-description: "Задава биома в избраната област"
+command-biome-usage: "//biome <ID на биома>"
+
+command-chunk-description: "Избира текущия чънк"
+command-chunk-usage:
+  - "//chunk - Избира чънка на вашата позиция"
+  - "//chunk --selection - Разширява избора до цели чънкове"
+
+command-size-description: "Показва размера на избраната област"
+command-size-usage:
+  - "//size - Показва размерите на избраната област"
+  - "//size --count - Преброява блоковете в избраната област"

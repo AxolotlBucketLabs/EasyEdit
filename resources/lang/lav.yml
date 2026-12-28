@@ -185,3 +185,16 @@ command-unstuck-description: "Teleportēties uz drošu vietu"
 command-unstuck-usage: "//unstuck"
 command-up-description: "Teleportēties augšup"
 command-up-usage: "//up <amount>"
+
+command-biome-description: "Iestata biomu atlasītajā apgabalā"
+command-biome-usage: "//biome <bioma ID>"
+
+command-chunk-description: "Atlasa pašreizējo gabalu"
+command-chunk-usage:
+  - "//chunk - Atlasa gabalu jūsu atrašanās vietā"
+  - "//chunk --selection - Paplašina atlasi līdz veseliem gabaliem"
+
+command-size-description: "Parāda atlasītā apgabala izmērus"
+command-size-usage:
+  - "//size - Parāda atlases izmērus"
+  - "//size --count - Saskaita blokus atlasē"

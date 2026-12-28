@@ -238,3 +238,16 @@ command-unstuck-description: "安全な場所にテレポートする"
 command-unstuck-usage: "//unstuck"
 command-up-description: "上方向にテレポートする"
 command-up-usage: "//up <ブロック数>"
+
+command-biome-description: "選択範囲のバイオームを設定する"
+command-biome-usage: "//biome <バイオームID>"
+
+command-chunk-description: "現在のチャンクを選択する"
+command-chunk-usage:
+  - "//chunk - 現在地のチャンクを選択する"
+  - "//chunk --selection - 選択範囲をチャンク全体に広げる"
+
+command-size-description: "選択範囲の大きさを表示する"
+command-size-usage:
+  - "//size - 選択範囲の寸法を表示する"
+  - "//size --count - 選択範囲内のブロック数を数える"

@@ -238,3 +238,16 @@ command-unstuck-description: "Телепортуватися до безпечн
 command-unstuck-usage: "//unstuck"
 command-up-description: "Телепортуватися вгору"
 command-up-usage: "//up <кількість>"
+
+command-biome-description: "Установити біом у виділеній області"
+command-biome-usage: "//biome <ID біому>"
+
+command-chunk-description: "Виділити поточний чанк"
+command-chunk-usage:
+  - "//chunk - Виділити чанк у вашому місці"
+  - "//chunk --selection - Розширити виділення до цілих чанків"
+
+command-size-description: "Показати розміри виділеної області"
+command-size-usage:
+  - "//size - Показати розміри виділення"
+  - "//size --count - Підрахувати блоки у виділенні"

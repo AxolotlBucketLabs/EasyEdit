@@ -239,3 +239,16 @@ command-unstuck-description: "Teleport to a safe location"
 command-unstuck-usage: "//unstuck"
 command-up-description: "Teleport up"
 command-up-usage: "//up <amount>"
+
+command-biome-description: "Set the biome in the selected area"
+command-biome-usage: "//biome <biome ID>"
+
+command-chunk-description: "Select the current chunk"
+command-chunk-usage:
+  - "//chunk - Select the chunk at your position"
+  - "//chunk --selection - Expand the selection to whole chunks"
+
+command-size-description: "Show the size of the selected area"
+command-size-usage:
+  - "//size - Show selection dimensions"
+  - "//size --count - Count blocks in the selection"

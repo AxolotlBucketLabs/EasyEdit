@@ -238,3 +238,16 @@ command-unstuck-description: "Teleportasi ke lokasi yang aman"
 command-unstuck-usage: "//unstuck"
 command-up-description: "Teleportasi ke atas"
 command-up-usage: "//up <jarak>"
+
+command-biome-description: "Atur bioma di area yang dipilih"
+command-biome-usage: "//biome <ID bioma>"
+
+command-chunk-description: "Pilih chunk saat ini"
+command-chunk-usage:
+  - "//chunk - Pilih chunk di posisimu"
+  - "//chunk --selection - Perluas pilihan hingga mencakup seluruh chunk"
+
+command-size-description: "Tampilkan ukuran area yang dipilih"
+command-size-usage:
+  - "//size - Tampilkan dimensi pilihan"
+  - "//size --count - Hitung blok dalam pilihan"

@@ -185,3 +185,16 @@ command-unstuck-description: "Güvenli bir konuma ışınlan"
 command-unstuck-usage: "//unstuck"
 command-up-description: "Yukarı ışınlan"
 command-up-usage: "//up <amount>"
+
+command-biome-description: "Seçili alandaki biyomu ayarla"
+command-biome-usage: "//biome <biyom ID>"
+
+command-chunk-description: "Geçerli chunk’ı seç"
+command-chunk-usage:
+  - "//chunk - Bulunduğun konumdaki chunk’ı seç"
+  - "//chunk --selection - Seçimi tam chunk’ları kapsayacak şekilde genişlet"
+
+command-size-description: "Seçili alanın boyutlarını göster"
+command-size-usage:
+  - "//size - Seçimin boyutlarını göster"
+  - "//size --count - Seçimdeki blokları say"
