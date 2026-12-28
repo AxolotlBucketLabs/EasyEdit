@@ -21,13 +21,26 @@ class RepoManager
 
 	public static function init(string $repo): void
 	{
+		// Bundled conversion files have their own version even when downloads are disabled or fail.
+		self::$available = false;
+		self::$repoData = [];
+		self::$cacheVersion = "";
+		$bundled = self::getJson("dataRepo", 4);
+		$current = BlockStateData::current("dummy", [])->getVersionAsString();
+		$latest = $bundled["latest"] ?? null;
+		$bundledVersion = is_array($latest) ? ($latest["state-version"] ?? null) : null;
+		if (!is_int($bundledVersion)) {
+			throw new UnexpectedValueException("Bundled dataRepo is missing its state version");
+		}
+		self::$version = isset($bundled[$current]) ? BlockStateData::CURRENT_VERSION : $bundledVersion;
+
 		if ($repo !== "") {
 			try {
 				/** @var array<string, array<string, string>> $repoData */
 				$repoData = MixedUtils::decodeJson(MixedUtils::downloadData($repo), 4); //leave room for more complex structures later on
-				self::$available = true;
-
-				$current = BlockStateData::current("dummy", [])->getVersionAsString();
+				if (!isset($repoData[$current]) && (!isset($repoData["latest"]) || !isset($repoData["latest"]["state-version"]))) {
+					throw new InternetException("Downloaded dataRepo has no compatible version or latest state version");
+				}
 				if (isset($repoData[$current])) {
 					self::$repoData = $repoData[$current];
 					self::$version = BlockStateData::CURRENT_VERSION;
@@ -36,6 +49,7 @@ class RepoManager
 					self::$version = (int) self::$repoData["state-version"];
 					EditThread::getInstance()->getLogger()->notice("Couldn't find data for this pocketmine version, using latest (" . (new BlockStateData("dummy", [], self::$version))->getVersionAsString() . ")");
 				}
+				self::$available = true;
 
 				if (ConfigManager::useCache()) {
 					/** @var string $ver */
@@ -93,7 +107,11 @@ class RepoManager
 			}
 		}
 
-		$data = file_get_contents(ConfigManager::getResourcePath() . "/repo/$file.json");
+		$path = ConfigManager::getResourcePath() . "/repo/$file.json";
+		if (!is_file($path)) {
+			throw new UnexpectedValueException("Missing bundled EasyEdit data file: $path. Initialize resources/repo or use a complete PHAR.");
+		}
+		$data = file_get_contents($path);
 		if ($data === false) {
 			throw new UnexpectedValueException("Couldn't read fallback datafile " . $file);
 		}
