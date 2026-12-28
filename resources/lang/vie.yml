@@ -1,6 +1,6 @@
 #Vietnamese language file
-#Author: NhanAZ
-#Last updated at: 2025-05-25
+#Author: NhanAZ, AxolotlBucketLabs
+#Last updated at: 2026-12-28
 
 #If you want to include double quotes (") in your messages please escape them with a backslash (\")
 
@@ -15,10 +15,10 @@ selection-size-counted: "Thế giới: {world}\nKích thước: {x} × {y} × {z
 deselected: "Đã hủy chọn khu vực hiện tại"
 
 no-selection: "Bạn không có khu vực đang được chọn"
-no-clipboard: "Bạn không có khay nhớ tạm đang hoạt động"
+no-clipboard: "Bộ nhớ tạm của bạn đang trống"
 
 #Args: {given} {expected}
-wrong-selection: "Lựa chọn của bạn thuộc loại {given}, nhưng {expected} là bắt buộc"
+wrong-selection: "Khu vực đã chọn có loại {given}, nhưng lệnh yêu cầu loại {expected}"
 
 no-history: "Không có gì để hoàn tác"
 no-future: "Không có gì để làm lại"
@@ -37,12 +37,12 @@ unknown-flag: "Cờ không xác định {flag}\n{usage}"
 command-list: "Danh sách các lệnh (đang hiển thị từ {start} đến {end} trong tổng số {total}):\n{commands}"
 
 #Args: {message}
-task-crash: "§cTác vụ của bạn gặp sự cố, vui lòng báo cáo điều này!\n{message}"
+task-crash: "§cTác vụ gặp lỗi. Vui lòng báo cáo sự cố này!\n{message}"
 pattern-invalid: "§cMẫu bạn đã nhập không hợp lệ:\n{message}"
 
 #Args: {time} {changed}
 blocks-set: "{changed} khối đã được đặt trong {time}s"
-biomes-set: "Đã cập nhật {changed} vị trí quần xã trong {time}s"
+biomes-set: "Đã cập nhật quần xã tại {changed} vị trí trong {time}s"
 blocks-copied: "{changed} khối đã được sao chép trong {time}s"
 blocks-pasted: "{changed} khối đã được dán trong {time}s"
 blocks-rotated: "{changed} khối đã được xoay trong {time}s"
@@ -56,16 +56,16 @@ blocks-counted: "{changed} khối đã được đếm trong {time}s:\n{blocks}"
 schematic-created: "{changed} khối đã được lưu dưới dạng \"{name}\" trong {time}s"
 
 #Args: {task} {queue} {status} {progress} {storage} {mem_current} {mem_max}
-thread-stats: "Trạng thái của Luồng Chỉnh Sửa:\nTrạng thái: {status}\nTác vụ hiện tại: {task}\nTiến độ: {progress}\nCác tác vụ đã xếp hàng đợi: {queue}\nCác khu vực đã lưu trữ: {storage}\nBộ nhớ luồng: {mem_current}MB ({mem_max}MB)"
+thread-stats: "Trạng thái EditThread:\nTrạng thái: {status}\nTác vụ hiện tại: {task}\nTiến độ: {progress}\nTác vụ đang chờ: {queue}\nKhu vực đã lưu: {storage}\nBộ nhớ luồng: {mem_current}MB ({mem_max}MB)"
 
-benchmark-start: "Đã bắt đầu benchmark, quá trình này có thể mất vài phút..."
-benchmark-running: "Đã có một benchmark đang chạy"
+benchmark-start: "Đã bắt đầu kiểm tra hiệu năng. Quá trình này có thể mất vài phút..."
+benchmark-running: "Đang có một lượt kiểm tra hiệu năng"
 
 #Args: {done} {total}
-benchmark-progress: "Tiến trình benchmark: {done}/{total}"
+benchmark-progress: "Tiến độ kiểm tra hiệu năng: {done}/{total}"
 
 #Args: {tps_avg} {tps_min} {load_avg} {load_max} {tasks} {time} {results}
-benchmark-finished: "Kết quả benchmark của bạn:\nTPS trung bình: {tps_avg} ({load_avg}%)\nTPS thấp nhất: {tps_min} ({load_max}%)\nĐã thực hiện {tasks} tác vụ trong {time}s:\n{results}"
+benchmark-finished: "Kết quả kiểm tra hiệu năng:\nTPS trung bình: {tps_avg} ({load_avg}%)\nTPS thấp nhất: {tps_min} ({load_max}%)\nĐã thực hiện {tasks} tác vụ trong {time}s:\n{results}"
 
 #Args: {task} {name} {time} {blocks}
 benchmark-result: "#{task}: {name} - {blocks} trong {time}s"
@@ -104,7 +104,7 @@ command-replace-usage:
   - "//replace <mẫu> - Thay thế tất cả các khối rắn trong khu vực đã chọn"
 command-overlay-description: "Phủ khối lên khu vực đã chọn"
 command-overlay-usage: "//overlay <mẫu>"
-command-naturalize-description: "Tự nhiên hóa khu vực đã chọn"
+command-naturalize-description: "Chỉnh địa hình đã chọn cho tự nhiên"
 command-naturalize-usage: "//naturalize [mẫu] [mẫu] [mẫu]"
 command-smooth-description: "Làm mịn khu vực đã chọn"
 command-smooth-usage: "//smooth"
@@ -112,7 +112,7 @@ command-center-description: "Đặt khối ở trung tâm của khu vực đã c
 command-center-usage: "//center [mẫu]"
 command-walls-description: "Đặt tường cho khu vực đã chọn"
 command-walls-usage: "//walls [mẫu]"
-command-sides-description: "Đặt các mặt của khu vực đã chọn"
+command-sides-description: "Đặt khối trên các mặt bên của khu vực đã chọn"
 command-sides-usage: "//sides [mẫu]"
 command-move-description: "Di chuyển khu vực đã chọn"
 command-move-usage:
@@ -154,27 +154,27 @@ command-copy-description: "Sao chép khu vực đã chọn"
 command-copy-usage:
   - "//copy - Sao chép theo vị trí của người chơi"
   - "//copy -c - Sao chép theo tâm của khu vực đã chọn"
-command-cut-description: "Cắt khu vực đã chọn và sao chép nó vào khay nhớ tạm của bạn"
+command-cut-description: "Cắt khu vực đã chọn vào bộ nhớ tạm"
 command-cut-usage:
   - "//cut - Cắt theo vị trí của người chơi"
   - "//cut -c - Cắt theo tâm của khu vực đã chọn"
-command-paste-description: "Dán khay nhớ tạm"
+command-paste-description: "Dán nội dung bộ nhớ tạm"
 command-paste-usage: "//paste"
-command-insert-description: "Chèn khay nhớ tạm"
+command-insert-description: "Chèn nội dung bộ nhớ tạm mà không ghi đè các khối hiện có"
 command-insert-usage: "//insert"
-command-merge-description: "Kết hợp địa hình hiện tại với khay nhớ tạm"
+command-merge-description: "Hợp nhất địa hình hiện tại với nội dung bộ nhớ tạm"
 command-merge-usage: "//merge"
-command-rpaste-description: "Thay thế địa hình hiện tại bằng khay nhớ tạm"
+command-rpaste-description: "Thay thế địa hình hiện tại bằng nội dung bộ nhớ tạm"
 command-rpaste-usage: "//rpaste"
-command-rotate-description: "Xoay khay nhớ tạm"
+command-rotate-description: "Xoay nội dung bộ nhớ tạm"
 command-rotate-usage: "//rotate"
-command-flip-description: "Lật khay nhớ tạm, phản chiếu tại vị trí đã sao chép"
+command-flip-description: "Lật đối xứng nội dung bộ nhớ tạm quanh vị trí sao chép"
 command-flip-usage:
   - "//flip [hướng]"
-  - "//flip - Lật khay nhớ tạm theo hướng nhìn của bạn"
+  - "//flip - Lật đối xứng nội dung bộ nhớ tạm theo hướng nhìn của bạn"
 command-loadschematic-description: "Tải sơ đồ đã lưu từ đĩa"
 command-loadschematic-usage: "//loadschematic <tênSơĐồ>"
-command-saveschematic-description: "Lưu khay nhớ tạm của bạn dưới dạng sơ đồ vào đĩa"
+command-saveschematic-description: "Lưu nội dung bộ nhớ tạm thành tệp sơ đồ"
 command-saveschematic-usage: "//saveschematic <tênSơĐồ>"
 
 
@@ -186,7 +186,7 @@ command-cylinder-description: "Tạo một hình trụ"
 command-cylinder-usage: "//cylinder <bán kính> <chiều cao> <mẫu>"
 command-hcylinder-description: "Tạo một hình trụ rỗng"
 command-hcylinder-usage: "//hcylinder <bán kính> <chiều cao> <mẫu> [độ dày]"
-command-noise-description: "Tạo bằng cách sử dụng một hàm nhiễu đơn giản"
+command-noise-description: "Tạo hình bằng hàm nhiễu đơn giản"
 command-noise-usage: "//noise"
 command-cube-description: "Tạo một khối lập phương"
 command-cube-usage: "//cube <kích thước> <mẫu>"
@@ -198,11 +198,11 @@ command-commands-description: "Liệt kê tất cả các lệnh của EasyEdit"
 command-commands-usage: "//commands [trang]"
 command-brush-description: "Tạo một cọ vẽ mới"
 command-brush-usage:
-  - "//brush sphere [bán kính] [mẫu] [trọng lực] - Tạo một cọ vẽ hình cầu"
-  - "//brush smooth [bán kính] - Tạo một cọ vẽ làm mịn"
-  - "//brush naturalize [bán kính] [khối trên cùng] [khối giữa] [khối dưới cùng] - Tạo cọ vẽ tự nhiên"
+  - "//brush sphere [bán kính] [mẫu] [trọng lực] - Tạo cọ hình cầu"
+  - "//brush smooth [bán kính] - Tạo cọ làm mịn"
+  - "//brush naturalize [bán kính] [khối trên cùng] [khối giữa] [khối dưới cùng] - Tạo cọ chỉnh địa hình tự nhiên"
   - "//brush cylinder [bán kính] [chiều cao] [mẫu] [trọng lực] - Tạo cọ hình trụ"
-  - "//brush paste [chèn] - Tạo một cọ dán"
+  - "//brush paste [chèn] - Tạo cọ dán"
 command-fill-description: "Lấp đầy một khu vực"
 command-fill-usage:
   - "//fill <khối> [hướng]"
@@ -211,9 +211,9 @@ command-drain-description: "Thoát nước trong một khu vực"
 command-drain-usage: "//drain"
 command-line-description: "Tạo một đường thẳng"
 command-line-usage:
-  - "//line <x> <y> <z> [mẫu] - Vẽ một đường thẳng đến vị trí đã cho"
-  - "//line find <x> <y> <z> [mẫu] - Tìm một đường đi hợp lệ đến đích (chậm)"
-  - "//line solid <x> <y> <z> [mẫu] - Tìm một đường đi vững chắc đến đích (chậm)"
+  - "//line <x> <y> <z> [mẫu] - Vẽ đường thẳng đến vị trí đã cho"
+  - "//line find <x> <y> <z> [mẫu] - Tìm đường đi hợp lệ đến đích (chậm)"
+  - "//line solid <x> <y> <z> [mẫu] - Tìm đường đến đích không đi chéo (chậm)"
 command-blockinfo-description: "Nhận một que lấy thông tin khối"
 command-blockinfo-usage: "//blockinfo"
 command-builderrod-description: "Tạo một que xây dựng"
@@ -222,7 +222,7 @@ command-status-description: "Xem trạng thái của luồng chỉnh sửa"
 command-status-usage: "//status"
 command-cancel-description: "Hủy tác vụ hiện tại"
 command-cancel-usage: "//cancel"
-command-benchmark-description: "Bắt đầu một benchmark"
+command-benchmark-description: "Chạy kiểm tra hiệu năng"
 command-benchmark-usage: "//benchmark"
 command-pastestates-description: "Dán tất cả các trạng thái khối đã biết"
 command-pastestates-usage: "//pastestates"

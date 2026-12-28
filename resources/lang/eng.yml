@@ -213,7 +213,7 @@ command-line-description: "Generate a line"
 command-line-usage:
   - "//line <x> <y> <z> [pattern] - Draw a direct line to given position"
   - "//line find <x> <y> <z> [pattern] - Find a valid path to the destination (slow)"
-  - "//line solid <x> <y> <z> [pattern] - Find a solid path to the destination (slow)"
+  - "//line solid <x> <y> <z> [pattern] - Find a path without diagonal steps to the destination (slow)"
 command-blockinfo-description: "Get a blockinfo stick"
 command-blockinfo-usage: "//blockinfo"
 command-builderrod-description: "Create a builder rod"

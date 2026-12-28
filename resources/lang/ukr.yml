@@ -1,6 +1,6 @@
 #Ukrainian language file
-#Author: ChernegaSergiy
-#Last updated at: 2025-08-14
+#Author: ChernegaSergiy, AxolotlBucketLabs
+#Last updated at: 2026-12-28
 
 #If you want to include double quotes (") in your messages please escape them with a backslash (\")
 
@@ -15,7 +15,7 @@ selection-size-counted: "Світ: {world}\nМежі: {x} × {y} × {z} ({volume
 deselected: "Поточне виділення скасовано"
 
 no-selection: "У вас немає активного виділення"
-no-clipboard: "У вас немає активного буфера"
+no-clipboard: "Буфер обміну порожній"
 
 #Args: {given} {expected}
 wrong-selection: "Невідповідність типу виділення: {given} замість {expected}"
@@ -79,7 +79,7 @@ item-info-unavailable: "Цей предмет неможливо серіалі�
 item-info: "{count}x {name}§r ({id}:{meta})\nДані предмета: {nbt}\nДані Java: {java_nbt}"
 
 #Args: {schematic} {known}
-unknown-schematic: "Схематику \"{schematic}\" не знайдено\nДоступні схематики: {known}"
+unknown-schematic: "Невідома схема \"{schematic}\"\nВідомі схеми: {known}"
 
 #Commands
 #Note: If command usages contains a short description, it should be spilt with a "-" (e.g. "help - Show this help")
@@ -102,9 +102,9 @@ command-replace-description: "Замінити блоки у виділеній 
 command-replace-usage:
   - "//replace <блок> <шаблон>"
   - "//replace <шаблон> - Замінити всі суцільні блоки у виділеній області"
-command-overlay-description: "Накласти блоки на виділену область"
+command-overlay-description: "Вкрити поверхню вибраної області блоками"
 command-overlay-usage: "//overlay <шаблон>"
-command-naturalize-description: "Натуралізувати виділену область"
+command-naturalize-description: "Надати вибраній області природного вигляду"
 command-naturalize-usage: "//naturalize [шаблон] [шаблон] [шаблон]"
 command-smooth-description: "Згладити виділену область"
 command-smooth-usage: "//smooth"
@@ -112,18 +112,18 @@ command-center-description: "Встановити центральні блок�
 command-center-usage: "//center [шаблон]"
 command-walls-description: "Встановити стіни виділеної області"
 command-walls-usage: "//walls [шаблон]"
-command-sides-description: "Встановити сторони виділеної області"
+command-sides-description: "Розмістити блоки на бічних гранях вибраної області"
 command-sides-usage: "//sides [шаблон]"
 command-move-description: "Перемістити виділену область"
 command-move-usage:
   - "//move [напрямок] [кількість]"
   - "//move [кількість] - Перемістити виділену область у напрямку вашого погляду"
   - "//move -v <x>,<y>,<z> - Перемістити виділену область за заданим вектором"
-command-stack-description: "Скласти виділену область"
+command-stack-description: "Розмістити копії вибраної області одна за одною"
 command-stack-usage:
   - "//stack [напрямок] [кількість]"
   - "//stack [кількість] - Скласти виділену область у напрямку вашого погляду"
-command-istack-description: "Скласти виділену область без перезапису існуючого ландшафту"
+command-istack-description: "Розмістити копії без перезапису наявного рельєфу"
 command-istack-usage:
   - "//istack [напрямок] [кількість]"
   - "//istack [кількість] - Скласти виділену область у напрямку вашого погляду"
@@ -211,10 +211,10 @@ command-drain-description: "Осушити область"
 command-drain-usage: "//drain"
 command-line-description: "Згенерувати лінію"
 command-line-usage:
-  - "//line <x> <y> <z> [шаблон] - Намалювати пряму лінію до заданої позиції"
-  - "//line find <x> <y> <z> [шаблон] - Знайти дійсний шлях до пункту призначення (повільно)"
-  - "//line solid <x> <y> <z> [шаблон] - Знайти суцільний шлях до пункту призначення (повільно)"
-command-blockinfo-description: "Отримати палицю для перевірки блоків"
+  - "//line <x> <y> <z> [шаблон] - Провести пряму лінію до вказаної позиції"
+  - "//line find <x> <y> <z> [шаблон] - Знайти допустимий шлях до цілі (повільно)"
+  - "//line solid <x> <y> <z> [шаблон] - Знайти шлях до цілі без діагональних кроків (повільно)"
+command-blockinfo-description: "Отримати інструмент для перегляду відомостей про блоки"
 command-blockinfo-usage: "//blockinfo"
 command-builderrod-description: "Створити будівельний стрижень"
 command-builderrod-usage: "//builderrod"

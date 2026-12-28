@@ -1,6 +1,6 @@
 #Russian language file
-#Author: BlusteryS, ChernegaSergiy
-#Last updated at: 2025-08-14
+#Author: BlusteryS, ChernegaSergiy, AxolotlBucketLabs
+#Last updated at: 2026-12-28
 
 #If you want to include double quotes (") in your messages please escape them with a backslash (\")
 
@@ -102,9 +102,9 @@ command-replace-description: "Заменить блоки в выбранной 
 command-replace-usage:
 - "//replace <блок> <шаблон>"
 - "//replace <шаблон> - Заменить все твердые блоки в выбранной области"
-command-overlay-description: "Наложить блоки на выбранную область"
+command-overlay-description: "Покрыть поверхность выбранной области блоками"
 command-overlay-usage: "//overlay <шаблон>"
-command-naturalize-description: "Естественное преобразование выбранной области"
+command-naturalize-description: "Придать выбранной области естественный вид"
 command-naturalize-usage: "//naturalize [шаблон] [шаблон] [шаблон]"
 command-smooth-description: "Сгладить выбранную область"
 command-smooth-usage: "//smooth"
@@ -112,18 +112,18 @@ command-center-description: "Установить центральные бло�
 command-center-usage: "//center [шаблон]"
 command-walls-description: "Установить стены выбранной области"
 command-walls-usage: "//walls [шаблон]"
-command-sides-description: "Установить боковые стороны выбранной области"
+command-sides-description: "Установить блоки на боковых гранях выбранной области"
 command-sides-usage: "//sides [шаблон]"
 command-move-description: "Переместить выбранную область"
 command-move-usage:
 - "//move [направление] [количество]"
 - "//move [количество] - Переместить выбранную область в направлении, в котором вы смотрите"
 - "//move -v <x>,<y>,<z> - Переместить выбранную область с помощью заданного вектора"
-command-stack-description: "Сложить выбранную область"
+command-stack-description: "Разместить копии выбранной области друг за другом"
 command-stack-usage:
 - "//stack [направление] [количество]"
 - "//stack [количество] - Сложить выбранную область в направлении, в котором вы смотрите"
-command-istack-description: "Сложить выбранную область без перезаписи существующего рельефа"
+command-istack-description: "Разместить копии без перезаписи существующего рельефа"
 command-istack-usage:
 - "//istack [направление] [количество]"
 - "//istack [количество] - Сложить выбранную область в направлении, в котором вы смотрите"
@@ -209,12 +209,12 @@ command-drain-description: "Осушить область"
 command-drain-usage: "//drain"
 command-line-description: "Создать линию"
 command-line-usage:
-- "//line <x> <y> <z> [шаблон] - Нарисовать прямую линию к указанной позиции"
-- "//line find <x> <y> <z> [шаблон] - Найти допустимый путь до места назначения (медленно)"
-- "//line solid <x> <y> <z> [шаблон] - Найти прочный путь до места назначения (медленно)"
-command-blockinfo-description: "Получить блокинфо-палку"
+  - "//line <x> <y> <z> [шаблон] - Провести прямую линию до указанной позиции"
+  - "//line find <x> <y> <z> [шаблон] - Найти допустимый путь до цели (медленно)"
+  - "//line solid <x> <y> <z> [шаблон] - Найти путь до цели без диагональных шагов (медленно)"
+command-blockinfo-description: "Получить палочку для просмотра сведений о блоках"
 command-blockinfo-usage: "//blockinfo"
-command-builderrod-description: "Создать строительную палку"
+command-builderrod-description: "Создать строительный жезл"
 command-builderrod-usage: "//builderrod"
 command-status-description: "Получить статус потока редактирования"
 command-status-usage: "//status"

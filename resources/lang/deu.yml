@@ -1,6 +1,6 @@
 #German language file
-#Author: platz1de
-#Last updated at: 2024-05-24
+#Author: platz1de, AxolotlBucketLabs
+#Last updated at: 2026-12-28
 
 #If you want to include double quotes (") in your messages please escape them with a backslash (\")
 
@@ -56,7 +56,7 @@ blocks-counted: "{changed} Blöcke wurden in {time}s gezählt:\n{blocks}"
 schematic-created: "{changed} Blöcke wurden als \"{name}\" in {time}s gespeichert"
 
 #Args: {task} {queue} {status} {progress} {storage} {mem_current} {mem_max}
-thread-stats: "Status des EditThreads:\nStatus: {status}\nMomentaner Auftrag: {task}\nFortschritt: {progress}\nWartende Aufträge: {queue}\nGespeicherte Auswahlen: {storage}\nThread Arbeitsspeicher: {mem_current}MB ({mem_max}MB)"
+thread-stats: "Status von EditThread:\nStatus: {status}\nAktueller Auftrag: {task}\nFortschritt: {progress}\nAufträge in der Warteschlange: {queue}\nGespeicherte Auswahlen: {storage}\nThread-Speicher: {mem_current}MB ({mem_max}MB)"
 
 benchmark-start: "Benchmark wurde gestartet, dies kann ein paar Minuten dauern..."
 benchmark-running: "Es läuft bereits ein Benchmark"
@@ -71,15 +71,15 @@ benchmark-finished: "Resultate des Benchmarks:\nDurchschnittliche TPS: {tps_avg}
 benchmark-result: "#{task}: {name} - {blocks} in {time}s"
 
 #Args: {state} {id} {meta} {name} {x} {y} {z} {java_state}
-block-info: "{name} ({id}:{meta}) at {x} {y} {z}\nWelt: {world}, Biom: {biome} ({biome_id})\nBlockzustand: {state}\nJava Blockzustand: {java_state}"
+block-info: "{name} ({id}:{meta}) bei {x} {y} {z}\nWelt: {world}, Biom: {biome} ({biome_id})\nBlockzustand: {state}\nJava-Blockzustand: {java_state}"
 
 #Args: {count} {name} {id} {meta} {nbt} {java_nbt}
 item-info-empty: "Deine Hand ist leer."
 item-info-unavailable: "Dieser Gegenstand kann nicht serialisiert werden."
-item-info: "{count}x {name}§r ({id}:{meta})\nItem data: {nbt}\nJava data: {java_nbt}"
+item-info: "{count}x {name}§r ({id}:{meta})\nGegenstandsdaten: {nbt}\nJava-Daten: {java_nbt}"
 
 #Args: {schematic} {known}
-unknown-schematic: "Unbekannte Struktur \"{schematic}\"\nBekannte Strukturen:{known}"
+unknown-schematic: "Unbekannte Strukturdatei \"{schematic}\"\nBekannte Strukturen: {known}"
 
 #Commands
 #Note: If command usages contains a short description, it should be spilt with a "-" (e.g. "help - Show this help")
@@ -118,6 +118,7 @@ command-move-description: "Verschiebe den ausgewählten Bereich"
 command-move-usage:
   - "//move [richtung] [anzahl]"
   - "//move [anzahl] - Verschiebe den ausgewählten Bereich in Sichtrichtung"
+  - "//move -v <x>,<y>,<z> - Verschiebe den ausgewählten Bereich um den angegebenen Vektor"
 command-stack-description: "Staple den ausgewählten Bereich"
 command-stack-usage:
   - "//stack [richtung] [anzahl]"
@@ -129,13 +130,13 @@ command-istack-usage:
 command-count-description: "Zähle Blöcke im ausgewählten Bereich"
 command-count-usage:
   - "//count"
-  - "//count -d - Zähle Blöcke und zeige genaue State-Informationen"
-  - "//count [radius] - Zähle Blöcke in der Umgebung"
+  - "//count -d - Zähle Blöcke und zeige ihre Zustandsdetails an"
+  - "//count [radius] - Zähle die Blöcke in deiner Umgebung"
 command-extinguish-description: "Lösche Feuer im ausgewählten Bereich"
 command-extinguish-usage:
   - "//extinguish"
   - "//extinguish [radius] - Lösche Feuer in der Umgebung"
-command-view-description: "Sehe den ausgewählten Bereich"
+command-view-description: "Zeige den ausgewählten Bereich an"
 command-view-usage: "//view"
 
 
@@ -185,7 +186,7 @@ command-cylinder-description: "Erzeuge einen Zylinder"
 command-cylinder-usage: "//cylinder <radius> <höhe> <muster>"
 command-hcylinder-description: "Erzeuge einen hohlen Zylinder"
 command-hcylinder-usage: "//hcylinder <radius> <höhe> <muster> [dicke]"
-command-noise-description: "Erzeuge mit einer simplen Rauschfunktion"
+command-noise-description: "Erzeuge eine Form mit einer einfachen Rauschfunktion"
 command-noise-usage: "//noise"
 command-cube-description: "Erzeuge einen Würfel"
 command-cube-usage: "//cube <größe> <muster>"
@@ -193,7 +194,7 @@ command-hcube-description: "Erzeuge einen hohlen Würfel"
 command-hcube-usage: "//hcube <größe> <muster> [dicke]"
 
 
-command-commands-description: "Liste alle EasyEdit Befehle auf"
+command-commands-description: "Liste alle EasyEdit-Befehle auf"
 command-commands-usage: "//commands [seite]"
 command-brush-description: "Erstelle einen neuen Pinsel"
 command-brush-usage:
@@ -212,16 +213,16 @@ command-line-description: "Erzeuge eine Linie"
 command-line-usage:
   - "//line <x> <y> <z> [muster] - Erzeuge eine Linie zum Zielpunkt"
   - "//line find <x> <y> <z> [muster] - Finde einen möglichen Pfad zum Zielpunkt (langsam)"
-  - "//line solid <x> <y> <z> [muster] - Finde einen möglichen soliden Pfad zum Zielpunkt (langsam)"
+  - "//line solid <x> <y> <z> [muster] - Suche einen Weg ohne diagonale Schritte zum Ziel (langsam)"
 command-blockinfo-description: "Erstelle einen Informationsstab"
 command-blockinfo-usage: "//blockinfo"
 command-builderrod-description: "Erstelle einen Erweiterungsstab"
 command-builderrod-usage: "//builderrod"
 command-status-description: "Frage den Status des edit threads ab"
 command-status-usage: "//status"
-command-cancel-description: "Breche den aktuelle Auftrag ab"
+command-cancel-description: "Brich den aktuellen Auftrag ab"
 command-cancel-usage: "//cancel"
-command-benchmark-description: "Starte ein Benchmark"
+command-benchmark-description: "Starte einen Leistungstest"
 command-benchmark-usage: "//benchmark"
 command-pastestates-description: "Füge alle bekannten Blockzustände in die Welt ein"
 command-pastestates-usage: "//pastestates"
@@ -231,7 +232,7 @@ command-iteminfo-description: "Erhalte Informationen über den gehaltenen Gegens
 command-iteminfo-usage: "//iteminfo"
 
 
-command-thru-description: "Teleportiere durch blöcke hindurch"
+command-thru-description: "Teleportiere dich durch Blöcke"
 command-thru-usage: "//thru"
 command-unstuck-description: "Teleportiere zu einer sicheren Position"
 command-unstuck-usage: "//unstuck"

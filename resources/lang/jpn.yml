@@ -1,14 +1,14 @@
 #Japanese language file
-#Author: yuko fuyutsuki, SkyLake
-#Last updated at: 2025-10-10
+#Author: yuko fuyutsuki, SkyLake, AxolotlBucketLabs
+#Last updated at: 2026-12-28
 
 #If you want to include double quotes (") in your messages please escape them with a backslash (\")
 
 prefix: "§l§aEasy§bEdit §r> "
 
 #Args: {x} {y} {z}
-selected-pos1: "始点を指定しました: {x} {y} {z}"
-selected-pos2: "終点を指定しました: {x} {y} {z}"
+selected-pos1: "1 番目の位置を {x} {y} {z} に設定しました"
+selected-pos2: "2 番目の位置を {x} {y} {z} に設定しました"
 selection-size: "ワールド: {world}\n範囲: {x} × {y} × {z} ({volume} ブロック)"
 selection-size-counted: "ワールド: {world}\n範囲: {x} × {y} × {z} ({volume} ブロック)\n選択ブロック数: {count}"
 
@@ -31,13 +31,13 @@ task-cancelled-self: "タスクがキャンセルされました"
 wrong-usage: "コマンドの使用方法が間違っています:\n{usage}"
 
 #Args: {usage} {flag}
-unknown-flag: "コマンドフラグの使用方法が間違っています {flag}:\n{usage}"
+unknown-flag: "不明なオプションです: {flag}\n{usage}"
 
 #Args: {commands} {start} {end} {total}
 command-list: "コマンド一覧 ( {total} つのうち {start} から {end} を表示):\n{commands}"
 
 #Args: {message}
-task-crash: "§cタスクがクラッシュしました。開発者に報告してください！\n{message}"
+task-crash: "§cタスクの実行中にエラーが発生しました。問題を報告してください。\n{message}"
 pattern-invalid: "§cパターンが無効です:\n{message}"
 
 #Args: {time} {changed}
@@ -79,7 +79,7 @@ item-info-unavailable: "このアイテムはシリアライズできません�
 item-info: "{count}x {name}§r ({id}:{meta})\nアイテムデータ: {nbt}\nJava データ: {java_nbt}"
 
 #Args: {schematic} {known}
-unknown-schematic: "不明なschematic: \"{schematic}\"\n既知のschematic: {known}"
+unknown-schematic: "不明な構造ファイル: \"{schematic}\"\n既知の構造ファイル: {known}"
 
 #Commands
 #Note: If command usages contains a short description, it should be spilt with a "-" (e.g. "help - Show this help")
@@ -102,9 +102,9 @@ command-replace-description: "選択した領域のブロックを置換する"
 command-replace-usage:
   - "//replace <ブロック> <パターン>"
   - "//replace <パターン> - 選択した領域の全ての固体ブロックを置換する"
-command-overlay-description: "選択した領域にブロックをオーバーレイする"
+command-overlay-description: "選択した領域の表面にブロックを敷く"
 command-overlay-usage: "//overlay <パターン>"
-command-naturalize-description: "選択した領域を自然にする"
+command-naturalize-description: "選択した領域の地形を自然な状態にする"
 command-naturalize-usage: "//naturalize [パターン] [パターン] [パターン]"
 command-smooth-description: "選択した領域を滑らかにする"
 command-smooth-usage: "//smooth"
@@ -112,18 +112,18 @@ command-center-description: "選択した領域の中心にブロックを設置
 command-center-usage: "//center [パターン]"
 command-walls-description: "選択した領域に壁を設置する"
 command-walls-usage: "//walls [パターン]"
-command-sides-description: "選択した領域の脇にブロックを設置する"
+command-sides-description: "選択した領域の側面にブロックを設置する"
 command-sides-usage: "//sides [パターン]"
 command-move-description: "選択した領域を移動する"
 command-move-usage:
   - "//move [移動する方角] [移動ブロック数]"
   - "//move [移動ブロック数] - 今向いている方角に指定したブロック数選択した領域を移動する"
   - "//move -v <x>,<y>,<z> - 指定したベクトル分選択した領域を移動する"
-command-stack-description: "選択した領域にブロックを積み重ねる"
+command-stack-description: "選択した領域のコピーを並べる"
 command-stack-usage:
   - "//stack [積み重ねる方角] [積み重ねるブロック数]"
   - "//stack [積み重ねるブロック数] - 今向いている方角に指定したブロック数選択した領域を積み重ねる"
-command-istack-description: "選択した領域を既存の地形を上書きせずに積み重ねる"
+command-istack-description: "既存の地形を上書きせずに選択した領域のコピーを並べる"
 command-istack-usage:
   - "//istack [積み重ねる方角] [積み重ねるブロック数]"
   - "//istack [積み重ねるブロック数] - 今向いている方角に指定したブロック数選択した領域を積み重ねる"
@@ -194,7 +194,7 @@ command-hcube-description: "中空の立方体を生成します"
 command-hcube-usage: "//hcube <大きさ> <パターン> [厚さ]"
 
 
-command-commands-description: "全てのEasyEditのコマンド"
+command-commands-description: "EasyEdit のコマンドを一覧表示する"
 command-commands-usage: "//commands [ページ数]"
 command-brush-description: "新しいブラシを作成する"
 command-brush-usage:
@@ -207,20 +207,20 @@ command-fill-description: "領域を埋める"
 command-fill-usage:
   - "//fill <ブロック> [方角]"
   - "//fill <ブロック> - 今向いている方角に領域を埋める"
-command-drain-description: "指定した領域に溝を作る"
+command-drain-description: "領域内の水や溶岩を取り除く"
 command-drain-usage: "//drain"
 command-line-description: "線を生成する"
 command-line-usage:
-  - "//line <x> <y> <z> [パターン] - 指定した座標への直線を描く"
-  - "//line find <x> <y> <z> [パターン] - 指定した座標への有効なルートを探索する (低速)"
-  - "//line solid <x> <y> <z> [パターン] - 指定した座標への着実なルートを探索する (低速)"
+  - "//line <x> <y> <z> [パターン] - 指定位置まで直線を引く"
+  - "//line find <x> <y> <z> [パターン] - 目的地までの経路を探す（低速）"
+  - "//line solid <x> <y> <z> [パターン] - 斜めに進まずに目的地までの経路を探す（低速）"
 command-blockinfo-description: "ブロックの情報を見れる棒を手に入れる"
 command-blockinfo-usage: "//blockinfo"
 command-builderrod-description: "ビルダーの杖を授ける"
 command-builderrod-usage: "//builderrod"
 command-status-description: "変更を行っているスレッドの状況を確認する"
 command-status-usage: "//status"
-command-cancel-description: "現在実行中のスレッドを中断する"
+command-cancel-description: "現在のタスクをキャンセルする"
 command-cancel-usage: "//cancel"
 command-benchmark-description: "ベンチマークを開始する"
 command-benchmark-usage: "//benchmark"

@@ -1,6 +1,6 @@
 #Indonesian language file
-#Author: Kylan1940
-#Last updated at: 2023-5-27 (OUTDATED)
+#Author: Kylan1940, AxolotlBucketLabs
+#Last updated at: 2026-12-28
 
 #If you want to include double quotes (") in your messages please escape them with a backslash (\")
 
@@ -12,10 +12,10 @@ selected-pos2: "Terpilih posisi kedua pada {x} {y} {z}"
 selection-size: "Dunia: {world}\nBatas: {x} × {y} × {z} ({volume} blok)"
 selection-size-counted: "Dunia: {world}\nBatas: {x} × {y} × {z} ({volume} blok)\nBlok terpilih: {count}"
 
-deselected: "Deselected the current selection"
+deselected: "Pilihan area saat ini dibatalkan"
 
 no-selection: "Anda tidak memiliki pilihan aktif"
-no-clipboard: "Anda tidak memiliki salinan aktif"
+no-clipboard: "Papan klip Anda kosong"
 
 #Args: {given} {expected}
 wrong-selection: "Pilihan Anda adalah jenis {given}, tetapi {expected} diperlukan"
@@ -25,7 +25,7 @@ no-future: "Tidak ada yang perlu diulang"
 
 no-task: "Tidak ada tugas yang sedang berjalan"
 task-cancelled: "Tugas saat ini dibatalkan"
-task-cancelled-self: "Tugas anda dibatalkan"
+task-cancelled-self: "Tugas Anda dibatalkan"
 
 #Args: {usage}
 wrong-usage: "Penggunaan perintah yang salah:\n{usage}"
@@ -41,22 +41,22 @@ task-crash: "§cTugas anda mengalami masalah, harap laporkan ini!\n{message}"
 pattern-invalid: "§cPola yang anda masukkan tidak valid:\n{message}"
 
 #Args: {time} {changed}
-blocks-set: "{changed} block ditetapkan dalam {time} detik"
-biomes-set: "{changed} posisi bioma diperbarui dalam {time} detik"
-blocks-copied: "{changed} block disalin dalam {time} detik"
-blocks-pasted: "{changed} block ditempel dalam {time} detik"
-blocks-rotated: "{changed} block dirotasi dalam {time} detik "
-blocks-flipped: "{changed} block dibalik dalam {time} detik"
-blocks-cut: "{changed} block dipotong dalam {time} detik"
+blocks-set: "{changed} blok ditempatkan dalam {time} detik"
+biomes-set: "{changed} lokasi bioma diperbarui dalam {time} detik"
+blocks-copied: "{changed} blok disalin dalam {time} detik"
+blocks-pasted: "{changed} blok ditempel dalam {time} detik"
+blocks-rotated: "{changed} blok diputar dalam {time} detik"
+blocks-flipped: "{changed} blok dicerminkan dalam {time} detik"
+blocks-cut: "{changed} blok dipotong dalam {time} detik"
 
 #Args: {time} {changed} {blocks}
-blocks-counted: "{changed} block dihitung dalam {time} detik:\n{blocks}"
+blocks-counted: "{changed} blok dihitung dalam {time} detik:\n{blocks}"
 
 #Args: {time} {changed} {name}
-schematic-created: "{changed} block telah disimpan sebagai \"{name}\" dalam {time} detik"
+schematic-created: "{changed} blok disimpan sebagai \"{name}\" dalam {time} detik"
 
 #Args: {task} {queue} {status} {progress} {storage} {mem_current} {mem_max}
-thread-stats: "Status EditThread:\nStatus: {status}\nTugas sekarang: {task}\nKemajuan: {progress}\nTugas antrian: {queue}\nPilihan yang disimpan: {storage}\nThread memory: {mem_current}MB ({mem_max}MB)"
+thread-stats: "Status EditThread:\nStatus: {status}\nTugas saat ini: {task}\nKemajuan: {progress}\nTugas dalam antrean: {queue}\nPilihan tersimpan: {storage}\nMemori utas: {mem_current}MB ({mem_max}MB)"
 
 benchmark-start: "Memulai benchmark, ini bisa memakan waktu beberapa menit..."
 benchmark-running: "Sudah ada benchmark yang berjalan"
@@ -65,21 +65,21 @@ benchmark-running: "Sudah ada benchmark yang berjalan"
 benchmark-progress: "Kemajuan benchmark: {done}/{total}"
 
 #Args: {tps_avg} {tps_min} {load_avg} {load_max} {tasks} {time} {results}
-benchmark-finished: "Hasil benchmark anda:\nAverage TPS: {tps_avg} ({load_avg}%)\nMinimal TPS: {tps_min} ({load_max}%)\nExecuted {tasks} tasks dalam {time} detik:\n{results}"
+benchmark-finished: "Hasil uji kinerja:\nTPS rata-rata: {tps_avg} ({load_avg}%)\nTPS terendah: {tps_min} ({load_max}%)\n{tasks} tugas dijalankan dalam {time} detik:\n{results}"
 
 #Args: {task} {name} {time} {blocks}
 benchmark-result: "#{task}: {name} - {blocks} dalam {time} detik"
 
 #Args: {state} {id} {meta} {name} {x} {y} {z} {java_state}
-block-info: "{name} ({id}:{meta}) at {x} {y} {z}\nDunia: {world}, bioma: {biome} ({biome_id})\nBlock state: {state}\nJava state: {java_state}"
+block-info: "{name} ({id}:{meta}) di {x} {y} {z}\nDunia: {world}, bioma: {biome} ({biome_id})\nStatus blok: {state}\nStatus Java: {java_state}"
 
 #Args: {count} {name} {id} {meta} {nbt} {java_nbt}
 item-info-empty: "Tanganmu kosong."
 item-info-unavailable: "Item ini tidak dapat diserialisasi."
-item-info: "{count}x {name}§r ({id}:{meta})\nItem data: {nbt}\nJava data: {java_nbt}"
+item-info: "{count}x {name}§r ({id}:{meta})\nData item: {nbt}\nData Java: {java_nbt}"
 
 #Args: {schematic} {known}
-unknown-schematic: "Unknown schematic \"{schematic}\"\nKnown schematics: {known}"
+unknown-schematic: "Skema \"{schematic}\" tidak dikenal\nSkema yang dikenal: {known}"
 
 #Commands
 #Note: If command usages contains a short description, it should be spilt with a "-" (e.g. "help - Show this help")
@@ -88,45 +88,45 @@ command-pos1-description: "Atur posisi pertama"
 command-pos1-usage: "//pos1 [x] [y] [z]"
 command-pos2-description: "Atur posisi kedua"
 command-pos2-usage: "//pos2 [x] [y] [z]"
-command-deselect-description: "Deselect the current selection"
+command-deselect-description: "Batalkan pilihan area saat ini"
 command-deselect-usage: "//deselect"
 command-extend-description: "Perluas area yang dipilih"
 command-extend-usage:
-  - "//extend [direction] [count]"
-  - "//extend [count] - Perluas area yang dipilih ke arah pandangan anda"
+  - "//extend [arah] [jumlah]"
+  - "//extend [jumlah] - Perluas area yang dipilih ke arah pandangan anda"
   - "//extend vertical - Perluas sepenuhnya area yang dipilih secara vertikal"
   - "//extend --min <x>,<y>,<z> --max <x>,<y>,<z> - Ubah area yang dipilih dengan vektor yang diberikan"
 command-set-description: "Tetapkan blok di area yang dipilih"
-command-set-usage: "//set <pattern>"
+command-set-usage: "//set <pola>"
 command-replace-description: "Ganti blok di area yang dipilih"
 command-replace-usage:
-  - "//replace <block> <pattern>"
-  - "//replace <pattern> - Ganti semua blok padat di area yang dipilih"
+  - "//replace <blok> <pola>"
+  - "//replace <pola> - Ganti semua blok padat di area yang dipilih"
 command-overlay-description: "Hamparkan blok di area yang dipilih"
-command-overlay-usage: "//overlay <pattern>"
+command-overlay-usage: "//overlay <pola>"
 command-naturalize-description: "Naturalisasi area yang dipilih"
-command-naturalize-usage: "//naturalize [pattern] [pattern] [pattern]"
+command-naturalize-usage: "//naturalize [pola] [pola] [pola]"
 command-smooth-description: "Menghaluskan area yang dipilih"
 command-smooth-usage: "//smooth"
 command-center-description: "Atur blok tengah dari area yang dipilih"
-command-center-usage: "//center [pattern]"
-command-walls-description: "Atur findingdari area yang dipilih"
-command-walls-usage: "//walls [pattern]"
+command-center-usage: "//center [pola]"
+command-walls-description: "Pasang blok pada dinding area yang dipilih"
+command-walls-usage: "//walls [pola]"
 command-sides-description: "Atur sisi area yang dipilih"
-command-sides-usage: "//sides [pattern]"
+command-sides-usage: "//sides [pola]"
 command-move-description: "Pindahkan area yang dipilih"
 command-move-usage:
-  - "//move [direction] [count]"
-  - "//move [count] - Pindahkan area yang dipilih ke arah pandangan anda"
+  - "//move [arah] [jumlah]"
+  - "//move [jumlah] - Pindahkan area yang dipilih ke arah pandangan anda"
   - "//move -v <x>,<y>,<z> - Pindahkan area yang dipilih dengan vektor yang diberikan"
 command-stack-description: "Tumpuk area yang dipilih"
 command-stack-usage:
-  - "//stack [direction] [count]"
-  - "//stack [count] - Tumpuk area yang dipilih ke arah pandangan anda"
+  - "//stack [arah] [jumlah]"
+  - "//stack [jumlah] - Tumpuk area yang dipilih ke arah pandangan anda"
 command-istack-description: "Tumpuk area yang dipilih tanpa menimpa medan yang ada"
 command-istack-usage:
-  - "//istack [direction] [count]"
-  - "//istack [count] - Tumpuk area yang dipilih ke arah pandangan anda"
+  - "//istack [arah] [jumlah]"
+  - "//istack [jumlah] - Tumpuk area yang dipilih ke arah pandangan anda"
 command-count-description: "Hitung blok di area yang dipilih"
 command-count-usage:
   - "//count"
@@ -142,12 +142,12 @@ command-view-usage: "//view"
 
 command-undo-description: "Kembalikan perubahan terbaru anda"
 command-undo-usage:
-  - "//undo [count]"
-  - "//undo <target> [count] - Kembalikan perubahan terbaru dari target"
+  - "//undo [jumlah]"
+  - "//undo <pemain> [jumlah] - Kembalikan perubahan terbaru dari target"
 command-redo-description: "Ulangi perubahan terbaru anda"
 command-redo-usage:
-  - "//redo [count]"
-  - "//redo <target> [count] - Ulangi perubahan terakhir dari target"
+  - "//redo [jumlah]"
+  - "//redo <pemain> [jumlah] - Ulangi perubahan terakhir dari target"
 
 
 command-copy-description: "Salin area yang dipilih"
@@ -170,53 +170,53 @@ command-rotate-description: "Putar papan klip"
 command-rotate-usage: "//rotate"
 command-flip-description: "Balik papan klip, pencerminan pada posisi yang disalin"
 command-flip-usage:
-  - "//flip [direction]"
+  - "//flip [arah]"
   - "//flip - Balikkan papan klip ke arah pandangan Anda"
 command-loadschematic-description: "Muat skema tersimpan dari disk"
-command-loadschematic-usage: "//loadschematic <schematicName>"
+command-loadschematic-usage: "//loadschematic <namaSkema>"
 command-saveschematic-description: "Simpan clipboard Anda sebagai skema ke disk"
-command-saveschematic-usage: "//saveschematic <schematicName>"
+command-saveschematic-usage: "//saveschematic <namaSkema>"
 
 
 command-sphere-description: "Menghasilkan sebuah bola"
-command-sphere-usage: "//sphere <radius> <pattern>"
+command-sphere-usage: "//sphere <radius> <pola>"
 command-hsphere-description: "Menghasilkan bola berongga"
-command-hsphere-usage: "//hsphere <radius> <pattern> [thickness]"
+command-hsphere-usage: "//hsphere <radius> <pola> [ketebalan]"
 command-cylinder-description: "Menghasilkan sebuah silinder"
-command-cylinder-usage: "//cylinder <radius> <height> <pattern>"
+command-cylinder-usage: "//cylinder <radius> <tinggi> <pola>"
 command-hcylinder-description: "Menghasilkan silinder berongga"
-command-hcylinder-usage: "//hcylinder <radius> <height> <pattern> [thickness]"
-command-noise-description: "Menghasilkan menggunakan fungsi kebisingan sederhana"
+command-hcylinder-usage: "//hcylinder <radius> <tinggi> <pola> [ketebalan]"
+command-noise-description: "Buat bentuk dengan fungsi derau sederhana"
 command-noise-usage: "//noise"
 command-cube-description: "Menghasilkan kubus"
-command-cube-usage: "//cube <size> <pattern>"
+command-cube-usage: "//cube <ukuran> <pola>"
 command-hcube-description: "Menghasilkan kubus berongga"
-command-hcube-usage: "//hcube <size> <pattern> [thickness]"
+command-hcube-usage: "//hcube <ukuran> <pola> [ketebalan]"
 
 
 command-commands-description: "Daftar semua perintah EasyEdit"
-command-commands-usage: "//commands [page]"
+command-commands-usage: "//commands [halaman]"
 command-brush-description: "Buat kuas baru"
 command-brush-usage:
-  - "//brush sphere [radius] [pattern] [gravity] - Buat sikat bulat"
+  - "//brush sphere [radius] [pola] [gravitasi] - Buat sikat bulat"
   - "//brush smooth [radius] - Buat kuas penghalus"
-  - "//brush naturalize [radius] [topBlock] [middleBlock] [bottomBlock] - Buat kuas naturalisasi"
-  - "//brush cylinder [radius] [height] [pattern] [gravity] - Buat sikat silinder"
-  - "//brush paste [insert] - Buat kuas tempel"
+  - "//brush naturalize [radius] [blokAtas] [blokTengah] [blokBawah] - Buat kuas naturalisasi"
+  - "//brush cylinder [radius] [tinggi] [pola] [gravitasi] - Buat sikat silinder"
+  - "//brush paste [sisipkan] - Buat kuas tempel"
 command-fill-description: "Isi suatu Area"
 command-fill-usage:
-  - "//fill <block> [direction]"
-  - "//fill <block> - Isi ke arah pandangan anda"
+  - "//fill <blok> [arah]"
+  - "//fill <blok> - Isi ke arah pandangan anda"
 command-drain-description: "Tiriskan Area"
 command-drain-usage: "//drain"
 command-line-description: "Menghasilkan garis"
 command-line-usage:
-  - "//line <x> <y> <z> [pattern] - Gambar garis lurus ke posisi tertentu"
-  - "//line find <x> <y> <z> [pattern] - Temukan jalur yang valid ke tujuan (lambat)"
-  - "//line solid <x> <y> <z> [pattern] - Temukan jalur yang solid ke tujuan (lambat)"
-command-blockinfo-description: "Dapatkan blockinfo stick"
+  - "//line <x> <y> <z> [pola] - Gambar garis lurus ke posisi tertentu"
+  - "//line find <x> <y> <z> [pola] - Temukan jalur yang valid ke tujuan (lambat)"
+  - "//line solid <x> <y> <z> [pola] - Cari jalur tanpa langkah diagonal ke tujuan (lambat)"
+command-blockinfo-description: "Dapatkan tongkat informasi blok"
 command-blockinfo-usage: "//blockinfo"
-command-builderrod-description: "Buat builder rod"
+command-builderrod-description: "Buat tongkat pembangun"
 command-builderrod-usage: "//builderrod"
 command-status-description: "Dapatkan status utas pengeditan"
 command-status-usage: "//status"
@@ -226,9 +226,9 @@ command-benchmark-description: "Mulai benchmark"
 command-benchmark-usage: "//benchmark"
 command-pastestates-description: "Rekatkan semua status blok yang diketahui"
 command-pastestates-usage: "//pastestates"
-command-wand-description: "Dapatkan wooden axe"
+command-wand-description: "Dapatkan kapak kayu untuk memilih area"
 command-wand-usage: "//wand"
-command-iteminfo-description: "Get information about the item in your hand"
+command-iteminfo-description: "Tampilkan informasi tentang item di tangan Anda"
 command-iteminfo-usage: "//iteminfo"
 
 
@@ -236,5 +236,5 @@ command-thru-description: "Teleportasi melalui blok"
 command-thru-usage: "//thru"
 command-unstuck-description: "Teleportasi ke lokasi yang aman"
 command-unstuck-usage: "//unstuck"
-command-up-description: "Teleportasi"
-command-up-usage: "//up <amount>"
+command-up-description: "Teleportasi ke atas"
+command-up-usage: "//up <jarak>"
