@@ -13,7 +13,7 @@ GitHub states reflect the audit snapshot. Decisions describe the proposed handli
 | [#6](https://github.com/platz1de/EasyEdit/issues/6) | Closed | Requested percentage weights and structure rotation. | M4 · Compare current command syntax, block data and behavior. |
 | [#7](https://github.com/platz1de/EasyEdit/issues/7) | Closed | Asked about ExtendedBlocks on API 3. The maintainer had ended support for that API. | M3 · Check against the target Axolotl-PM and PHP versions. |
 | [#8](https://github.com/platz1de/EasyEdit/issues/8) | Closed | A world unloaded by AutoDisableWorlds caused a Position error. | M2 · Test editing, history and recovery in a disposable world. |
-| [#9](https://github.com/platz1de/EasyEdit/pull/9) | Merged | PR to check data before the EditThread waits. | M1 · The older wait-loop change was reviewed. Shutdown was fixed in e47cf7f3. |
+| [#9](https://github.com/platz1de/EasyEdit/pull/9) | Merged | PR to check data before the EditThread waits. | M1 · The older wait-loop change was reviewed. Shutdown was fixed in 6fb8908f. |
 | [#10](https://github.com/platz1de/EasyEdit/issues/10) | Closed | Unclear request for an entity cleanup command. | M7 · The scope is unclear or outside the current target. |
 | [#11](https://github.com/platz1de/EasyEdit/issues/11) | Closed | Tile and chest data was reportedly lost intermittently when setting blocks in a chunk. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
 | [#12](https://github.com/platz1de/EasyEdit/issues/12) | Closed | Requested separate translation files. | M3 · Compare translation keys and current locale content. |
@@ -34,7 +34,7 @@ GitHub states reflect the audit snapshot. Decisions describe the proposed handli
 | [#29](https://github.com/platz1de/EasyEdit/pull/29) | Merged | PR adding a Vietnamese translation. | M3 · Compare translation keys and current locale content. |
 | [#30](https://github.com/platz1de/EasyEdit/issues/30) | Open | Requested item IDs and durability in iteminfo. | M4 · Iteminfo is present on main. Maximum durability was outside PR #115’s scope. |
 | [#31](https://github.com/platz1de/EasyEdit/issues/31) | Closed | Negative subchunk Y was outside the valid range. | M2 · Test editing, history and recovery in a disposable world. |
-| [#32](https://github.com/platz1de/EasyEdit/issues/32) | Closed | Percentage weights in patterns did not behave as expected. | M4 · Commit b018f0ea fixes selection of a 0% pattern. A regression test covers it. |
+| [#32](https://github.com/platz1de/EasyEdit/issues/32) | Closed | Percentage weights in patterns did not behave as expected. | M4 · Commit a791dada fixes selection of a 0% pattern. A regression test covers it. |
 | [#33](https://github.com/platz1de/EasyEdit/issues/33) | Closed | Requested PM 4.10. The maintainer confirmed compatibility at the time. | M3 · Check against the target Axolotl-PM and PHP versions. |
 | [#34](https://github.com/platz1de/EasyEdit/issues/34) | Closed | Confusion between //fill and //set in a selection. | M4 · Compare current command syntax, block data and behavior. |
 | [#35](https://github.com/platz1de/EasyEdit/issues/35) | Closed | Asked for paid customization. The maintainer declined. | M7 · The scope is unclear or outside the current target. |
@@ -124,7 +124,7 @@ GitHub states reflect the audit snapshot. Decisions describe the proposed handli
 | [#119](https://github.com/platz1de/EasyEdit/issues/119) | Open | Requested a //biome command. | M6 · Implemented `//biome <id>`, with vertical biome history and save/reload tests. |
 | [#120](https://github.com/platz1de/EasyEdit/issues/120) | Closed | Saving .schem damaged slab and grass states. The maintainer linked a 1.21 data update. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
 | [#121](https://github.com/platz1de/EasyEdit/issues/121) | Closed | Using /fill outside a selection flooded the map. The reporter misunderstood the command. | M4 · Compare current command syntax, block data and behavior. |
-| [#122](https://github.com/platz1de/EasyEdit/pull/122) | Merged | PR clearing collision-box cache when injecting chunks so entities move correctly. | M2 · Full chunks use World::setChunk and the injection path clears collision cache. See c53c4bfd. |
+| [#122](https://github.com/platz1de/EasyEdit/pull/122) | Merged | PR clearing collision-box cache when injecting chunks so entities move correctly. | M2 · Full chunks use World::setChunk and the injection path clears collision cache. See 2944c07d. |
 | [#123](https://github.com/platz1de/EasyEdit/issues/123) | Closed | Requested brush replace. Duplicate of #71, with checkblock suggested. | M4 · Compare existing brushes and patterns before extending them. |
 | [#124](https://github.com/platz1de/EasyEdit/pull/124) | Merged | PR synchronizing Vietnamese translations. | M3 · The Vietnamese translation is present on main. |
 | [#125](https://github.com/platz1de/EasyEdit/issues/125) | Closed | Schematic lacked the Width tag. It may have been invalid or unsupported. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
@@ -134,7 +134,7 @@ GitHub states reflect the audit snapshot. Decisions describe the proposed handli
 | [#129](https://github.com/platz1de/EasyEdit/issues/129) | Open | The server crashed when a player disconnected after cut/paste. | M2 · Main checks isConnected() in the teleport callback. Test disconnection at the relevant time. |
 | [#130](https://github.com/platz1de/EasyEdit/issues/130) | Open | KaraiAntiCheat did not handle an injector, causing display problems during edits. | M7 · Reproduce with KaraiAntiCheat to establish the injector interaction. |
 | [#131](https://github.com/platz1de/EasyEdit/pull/131) | Merged | PR adding Ukrainian and updating Russian translations. | M3 · Compare Ukrainian and Russian translations with current keys. |
-| [#132](https://github.com/platz1de/EasyEdit/issues/132) | Open | Flip lacked data. The maintainer suspected resources/repo was incomplete. | M3 · Commit 842fa356 fixes offline data versioning and clarifies missing-file errors. The original report still needs verification. |
+| [#132](https://github.com/platz1de/EasyEdit/issues/132) | Open | Flip lacked data. The maintainer suspected resources/repo was incomplete. | M3 · Commit 3b2290a5 fixes offline data versioning and clarifies missing-file errors. The original report still needs verification. |
 | [#133](https://github.com/platz1de/EasyEdit/issues/133) | Open | Vanilla commands reportedly disappeared on Bedrock Dedicated Server. The platform was unconfirmed. | M7 · Identify the server version and obtain logs before drawing conclusions. |
 | [#134](https://github.com/platz1de/EasyEdit/issues/134) | Open | Setting blocks failed after PM 5.34.1. PR #135 was superseded by #136. | M3 · Main uses the current encoder. Retain packet tests and test set on the server. |
 | [#135](https://github.com/platz1de/EasyEdit/pull/135) | Closed, unmerged | PR updating ext-encoding closed in favor of #136. | M3 · Check against the target Axolotl-PM and PHP versions. |

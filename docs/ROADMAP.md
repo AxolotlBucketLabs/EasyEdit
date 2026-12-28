@@ -2,7 +2,7 @@
 
 ## Scope
 
-The goal is to keep editing operations safe on Axolotl-PM 5.53.0 and PHP 8.4, with PHPStan at `max`. The starting revision was `68570bc5`. Tests used server revision [`6f76778a`](https://github.com/axolotl-pm/PocketMine-MP/tree/6f76778a7bed75ca75046d2f0c185bef1ed59ae9), part of release 5.53.0. `plugin.yml` declares API 5.53.0. Bedrock protocol support follows that server.
+The goal is to keep editing operations safe on Axolotl-PM 5.53.0 and PHP 8.4, with PHPStan at `max`. The starting revision was `80629394`. Tests used server revision [`6f76778a`](https://github.com/axolotl-pm/PocketMine-MP/tree/6f76778a7bed75ca75046d2f0c185bef1ed59ae9), part of release 5.53.0. `plugin.yml` declares API 5.53.0. Bedrock protocol support follows that server.
 
 The [upstream issue and PR triage](UPSTREAM-TRIAGE.md) covers 144 items from the December 27, 2026 snapshot. The fork review covered 11 forks, 30 branches and 1,493 accessible commits on December 28, 2026. Git was used to inventory shared history, with code review focused on 60 differing commits. A closed or merged status alone does not establish correct behavior on Axolotl-PM.
 
@@ -10,29 +10,29 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 ## M1 — Lifecycle and task failures
 
-- [x] `e47cf7f3` handles cancellation while waiting for block states during shutdown. The baseline hung in three runs, and the patch passed three runs on a disposable server.
-- [x] `f2a022fe` sends success messages only for successful tasks while retaining undo data for partial edits. Tests cover direct and serialized success, failure and cancellation callbacks.
-- [x] `4087274b` separates serializer registration from runtime ID registration in workers. A test simulates an occupied ID. Test with a custom-block plugin on a server as well.
+- [x] `6fb8908f` handles cancellation while waiting for block states during shutdown. The baseline hung in three runs, and the patch passed three runs on a disposable server.
+- [x] `30402faa` sends success messages only for successful tasks while retaining undo data for partial edits. Tests cover direct and serialized success, failure and cancellation callbacks.
+- [x] `77a99bc8` separates serializer registration from runtime ID registration in workers. A test simulates an occupied ID. Test with a custom-block plugin on a server as well.
 - [x] A disposable-server probe stops with a large edit pending and exits normally. Golem disconnects a player during a worker edit and undoes the completed blocks through the retained session. A separate live test cancels after partial progress and verifies that undo restores sampled blocks and creates redo history.
 
 ## M2 — World data and history
 
-- [x] `c53c4bfd` uses `World::setChunk()` for full chunk replacements and retains the subchunk update path for small edits. A disposable-server probe verified that a block survives save, unload and reload.
-- [x] `cba99a6e` resends virtual window and outline blocks after a client receives a chunk. Visual behavior still needs verification with a Bedrock client.
+- [x] `2944c07d` uses `World::setChunk()` for full chunk replacements and retains the subchunk update path for small edits. A disposable-server probe verified that a block survives save, unload and reload.
+- [x] `5ae51403` resends virtual window and outline blocks after a client receives a chunk. Visual behavior still needs verification with a Bedrock client.
 - [x] Test #118, #122 and older undo reports with blocks, tiles, entities and collision across chunks, negative coordinates, undo/redo and save/reload. Golem covers sphere-brush undo with a chest across a chunk boundary and a live player near a negative-coordinate edit. Collision queries are checked before and after undo, redo and save/reload. The original #118 world and the original reports remain unverified.
 - [x] Test #116 and the rotate/flip reports on all three axes with large selections and negative offsets. Golem checks four rotations and paired flips on each axis over 1,054 blocks at negative coordinates, including a directional stair, an inventory tile and undo/redo. A separate test covers excluded blocks. Vertical tile flips use the sum of both Y bounds. The original schematic remains unavailable.
 - [x] Golem scenarios cover `history-depth`, cut/paste with a chest inventory, multi-step undo/redo and world unload. A new edit clears redo history, while replaying a redo preserves remaining redo entries. Unloading removes that world's selection and undo entries, preserves another world's history and retains the independent clipboard. Client rendering remains unverified.
 
 ## M3 — Compatibility and automated checks
 
-- [x] `719f69c3` adds PHP 8.4 CI, PHPStan `max` and regression tests using a pinned Axolotl-PM source revision. Equivalent commands passed locally. The GitHub Actions workflow has yet to run.
-- [x] `842fa356` uses bundled block-state metadata when offline and reports missing bundled files clearly. The regression test detected a zero version before the fix.
+- [x] `c875c955` adds PHP 8.4 CI, PHPStan `max` and regression tests using a pinned Axolotl-PM source revision. Equivalent commands passed locally. The GitHub Actions workflow has yet to run.
+- [x] `3b2290a5` uses bundled block-state metadata when offline and reports missing bundled files clearly. The regression test detected a zero version before the fix.
 - [x] A clean local clone initialized the pinned data submodule and passed DevTools folder validation and PHAR build. Axolotl-PM 5.53.0 ran the PHAR with bundled data and with a failed loopback download. Manifest tests cover exact and fallback versions and reject malformed metadata. No Bedrock client was connected.
 - [ ] Verify client rendering and third-party integrations with a Bedrock client. Golem covers selected commands, permission denial and operator access, and packet paths. CI checks keys and placeholders in all eight translations. #126 and #130 require the corresponding proxy or anti-cheat environment.
 
 ## M4 — Commands, patterns and usability
 
-- [x] `b018f0ea` removes the extra zero endpoint from weighted random selection so a 0% pattern cannot be selected. A regression test covers this case.
+- [x] `a791dada` removes the extra zero endpoint from weighted random selection so a 0% pattern cannot be selected. A regression test covers this case.
 - [x] `//iteminfo`, geometric brushes, axis aliases and command completion are present on `main`. These were compared with #30, #115, #128 and related protocol changes.
 - [x] #71 and #123 have a filtering option through checkblock. `//brush expand`, `//brush expand-down`, `//brush smooth-top` and `//brush smooth-bottom` implement bounded face operations. See the [behavior and tests](REPAIR-AND-BRUSH-DESIGN.md).
 - [x] `//copy --exclude <block>` omits matching blocks and their tiles. A Golem scenario verifies paste, undo and redo. The flag cannot be combined with `--remove`.
@@ -60,9 +60,9 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 | Source | Decision |
 |---|---|
-| [axolotl-plugin-orphanage/EasyEdit](https://github.com/axolotl-plugin-orphanage/EasyEdit) | Highest priority. `63dc5bd` ports to 5.45 and adds Composer, PHPStan and CI. `main` already targets 5.53 and PHPStan `max`; the new CI pins the server source. `9e3b1fa` fixes shutdown, `9c910a0` fixes its static analysis warning, and `075ede1` merges the fix through [PR #1](https://github.com/axolotl-plugin-orphanage/EasyEdit/pull/1). Both behavior and analysis fixes are in `e47cf7f3`. |
-| [xEditedNewt/EasyEdit](https://github.com/xEditedNewt/EasyEdit) | `c4fd43f` and `e58009a` were adapted in `f2a022fe` and `4087274b`. Equivalent packet and fallback handling is already present. |
-| [Iridia-Bedrock/FastAsyncWorldEdit](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit) | Parts of `8c5fd64` were adapted in `c53c4bfd` and `cba99a6e`. [PR #1](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/1), [#2](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/2) and [#3](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/3) belong to M5. [#4](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/4) needs benchmarking. Keep the EasyEdit name and translations. |
+| [axolotl-plugin-orphanage/EasyEdit](https://github.com/axolotl-plugin-orphanage/EasyEdit) | Highest priority. `63dc5bd` ports to 5.45 and adds Composer, PHPStan and CI. `main` already targets 5.53 and PHPStan `max`; the new CI pins the server source. `9e3b1fa` fixes shutdown, `9c910a0` fixes its static analysis warning, and `075ede1` merges the fix through [PR #1](https://github.com/axolotl-plugin-orphanage/EasyEdit/pull/1). Both behavior and analysis fixes are in `6fb8908f`. |
+| [xEditedNewt/EasyEdit](https://github.com/xEditedNewt/EasyEdit) | `c4fd43f` and `e58009a` were adapted in `30402faa` and `77a99bc8`. Equivalent packet and fallback handling is already present. |
+| [Iridia-Bedrock/FastAsyncWorldEdit](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit) | Parts of `8c5fd64` were adapted in `2944c07d` and `5ae51403`. [PR #1](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/1), [#2](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/2) and [#3](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/3) belong to M5. [#4](https://github.com/Iridia-Bedrock/FastAsyncWorldEdit/pull/4) needs benchmarking. Keep the EasyEdit name and translations. |
 | [Pikotyan484/EasyEdit](https://github.com/Pikotyan484/EasyEdit) | [PR #1](https://github.com/Pikotyan484/EasyEdit/pull/1), [#2](https://github.com/Pikotyan484/EasyEdit/pull/2) and [#3](https://github.com/Pikotyan484/EasyEdit/pull/3) update packet APIs and add Composer. `main` uses the current API and retains its own validation tools. |
 | [DerCooleVonDem/EasyEdit](https://github.com/DerCooleVonDem/EasyEdit) | Geometric brushes are already on `main` and in upstream [#128](https://github.com/platz1de/EasyEdit/pull/128). |
 | [NhanAZ-Contributions/EasyEdit](https://github.com/NhanAZ-Contributions/EasyEdit) | Axis aliases and Vietnamese translations are already integrated. |
