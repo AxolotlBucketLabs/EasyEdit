@@ -239,3 +239,7 @@ command-hpyramid-description: "Izveidot dobu piramīdu"
 command-hpyramid-usage: "//hpyramid <size> <pattern> [height]"
 tree-list: "Koku veidi: {types}"
 generation-unavailable: "Šeit ģenerēšana nav pieejama. Pārbaudiet ielādētos gabalus, pasaules robežas un aizsargātos blokus."
+
+command-schem-description: "Pārvaldīt nosauktās shēmas"
+command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
+schematic-list: "Shēmas: {names}"

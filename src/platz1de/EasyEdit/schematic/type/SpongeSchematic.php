@@ -65,6 +65,7 @@ class SpongeSchematic extends SchematicType
 		if ($nbt->getCompoundTag(self::ROOT_SCHEMATIC) !== null) {
 			$nbt = $nbt->getCompoundTag(self::ROOT_SCHEMATIC);
 		}
+		self::rejectUnsupportedList($nbt, "Entities");
 		$version = $nbt->getInt(self::FORMAT_VERSION, 1);
 		$offset = BlockOffsetVector::zero();
 		$metaData = $nbt->getCompoundTag(self::METADATA);
@@ -82,6 +83,7 @@ class SpongeSchematic extends SchematicType
 		$xSize = $nbt->getShort(self::TAG_WIDTH);
 		$ySize = $nbt->getShort(self::TAG_HEIGHT);
 		$zSize = $nbt->getShort(self::TAG_LENGTH);
+		self::validateDimensions($xSize, $ySize, $zSize);
 		$target->setPoint($offset->down(World::Y_MIN));
 		$target->setPos1(new BlockVector(0, World::Y_MIN, 0));
 		$target->setPos2(new BlockVector($xSize - 1, World::Y_MIN + $ySize - 1, $zSize - 1));
@@ -111,7 +113,7 @@ class SpongeSchematic extends SchematicType
 			throw new UnexpectedValueException("Schematic is missing palette");
 		}
 
-		if (!$blockDataRaw instanceof AbstractByteArrayTag) {
+		if (!$blockDataRaw instanceof AbstractByteArrayTag || $blockDataRaw->getLength() < $xSize * $ySize * $zSize) {
 			throw new UnexpectedValueException("Invalid schematic");
 		}
 
@@ -121,16 +123,19 @@ class SpongeSchematic extends SchematicType
 		foreach ($paletteData->getValue() as $name => $id) {
 			//TODO: Use version of sponge to update states (java state upgrades needed)
 			try {
-				$javaPalette[$id->getValue()] = BlockStateConvertor::javaToBedrock(BlockParser::fromStateString($name, RepoManager::getVersion()), false, $compound);
+				$javaPalette[$id->getValue()] = BlockStateConvertor::javaToBedrock(BlockParser::fromStateString($name, RepoManager::getVersion()), true, $compound);
 				$tilePalette[$id->getValue()] = $compound;
 			} catch (Throwable $e) {
-				EditThread::getInstance()->debug("Failed to convert block state $name: " . $e->getMessage());
-				$javaPalette[$id->getValue()] = GlobalBlockStateHandlers::getUnknownBlockStateData();
-				$tilePalette[$id->getValue()] = null;
+				throw new UnexpectedValueException("Unsupported schematic block state $name", 0, $e);
 			}
 		}
 
 		$palette = BlockStateTranslationManager::requestRuntimeId($javaPalette);
+		foreach ($palette as $state) {
+			if ($state === BlockParser::getInvalidBlockId()) {
+				throw new UnexpectedValueException("Unsupported schematic block state");
+			}
+		}
 
 		if ($tiles instanceof AbstractListTag && $tiles->getTagType() === NBT::TAG_Compound) {
 			$tileData = self::loadTileData($tiles, $version);
@@ -147,7 +152,11 @@ class SpongeSchematic extends SchematicType
 						$i -= AbstractByteArrayTag::CHUNK_SIZE - 5;
 					}
 
-					$target->addBlock($x, $y, $z, $palette[$j = Binary::readUnsignedVarInt($blockData, $i)] ?? 0);
+					$j = Binary::readUnsignedVarInt($blockData, $i);
+					if (!isset($palette[$j])) {
+						throw new UnexpectedValueException("Invalid schematic palette index $j");
+					}
+					$target->addBlock($x, $y, $z, $palette[$j]);
 
 					if (isset($tileData[World::blockHash($x, $y, $z)])) {
 						$target->addTile(AbstractNBT::fromAbstractTile(TileConvertor::toBedrock($tileData[World::blockHash($x, $y, $z)], $tilePalette[$j] ?? null)));

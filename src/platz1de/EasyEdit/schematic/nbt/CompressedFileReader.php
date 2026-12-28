@@ -41,7 +41,7 @@ class CompressedFileReader
 
 		$r = gzread($this->stream, $len);
 
-		if ($r === false) {
+		if ($r === false || strlen($r) !== $len) {
 			throw new BinaryDataException("Failed to read $len bytes");
 		}
 

@@ -7,9 +7,9 @@ use platz1de\EasyEdit\schematic\type\McEditSchematic;
 use platz1de\EasyEdit\schematic\type\McStructureSchematic;
 use platz1de\EasyEdit\schematic\type\SchematicType;
 use platz1de\EasyEdit\schematic\type\SpongeSchematic;
+use platz1de\EasyEdit\schematic\nbt\CompressedFileStream;
 use platz1de\EasyEdit\selection\DynamicBlockListSelection;
 use platz1de\EasyEdit\task\CancelException;
-use platz1de\EasyEdit\thread\EditThread;
 use pocketmine\nbt\BigEndianNbtSerializer;
 use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\nbt\TreeRoot;
@@ -17,6 +17,34 @@ use UnexpectedValueException;
 
 class SchematicFileAdapter
 {
+	/** Resolve an operator-supplied name inside the schematic directory. */
+	public static function resolveName(string $name, bool $write = false): ?string
+	{
+		if (preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}(?:\.(?:schem|schematic|mcstructure))?$/D', $name) !== 1
+			|| $write && str_contains($name, ".") && !str_ends_with($name, ".schem")) {
+			return null;
+		}
+		$root = realpath(EasyEdit::getSchematicPath());
+		if ($root === false) {
+			return null;
+		}
+		$base = $root . DIRECTORY_SEPARATOR . $name;
+		$candidates = $write ? [str_ends_with($name, ".schem") ? $base : $base . ".schem"]
+			: (str_contains($name, ".") ? [$base] : array_map(static fn(string $extension): string => $base . $extension, array_keys(self::$knownExtensions)));
+		foreach ($candidates as $path) {
+			if (is_link($path)) {
+				return null;
+			}
+			if (is_file($path)) {
+				$real = realpath($path);
+				if ($real === false || dirname($real) !== $root || (!$write && filesize($real) > CompressedFileStream::MAX_BYTES)) {
+					return null;
+				}
+				return $real;
+			}
+		}
+		return $write ? $candidates[0] : null;
+	}
 	/**
 	 * @var class<SchematicType>[] yea phpstorm...
 	 * @phpstan-var class-string<SchematicType>[]
@@ -62,10 +90,15 @@ class SchematicFileAdapter
 			McStructureSchematic::class => [McStructureSchematic::getNbtSerializer(), McStructureSchematic::readIntoSelection(...)],
 			default => throw new UnexpectedValueException("Unknown schematic parser")
 		};
-		$nbt = $nbtParser->readFile($file)->mustGetCompoundTag();
-		$read($nbt, $target);
-
-		$nbtParser->close();
+		if (filesize($file) > CompressedFileStream::MAX_BYTES) {
+			throw new UnexpectedValueException("Schematic exceeds file size limit");
+		}
+		try {
+			$nbt = $nbtParser->readFile($file)->mustGetCompoundTag();
+			$read($nbt, $target);
+		} finally {
+			$nbtParser->close();
+		}
 	}
 
 	/**
@@ -79,11 +112,6 @@ class SchematicFileAdapter
 			$path .= ".schem";
 		}
 
-		if (is_file($path)) {
-			unlink($path);
-			EditThread::getInstance()->getLogger()->debug("Deleted old schematic file " . $path);
-		}
-
 		$nbt = new CompoundTag();
 		SpongeSchematic::writeFromSelection($nbt, $target);
 
@@ -92,7 +120,19 @@ class SchematicFileAdapter
 		if ($data === false) {
 			throw new UnexpectedValueException("Failed to compress schematic data");
 		}
-		file_put_contents($path, $data);
+		$temp = tempnam(dirname($path), ".easyedit-");
+		if ($temp === false) {
+			throw new UnexpectedValueException("Failed to create temporary schematic");
+		}
+		try {
+			if (file_put_contents($temp, $data, LOCK_EX) !== strlen($data) || !rename($temp, $path)) {
+				throw new UnexpectedValueException("Failed to save schematic");
+			}
+		} finally {
+			if (is_file($temp)) {
+				unlink($temp);
+			}
+		}
 	}
 
 	public static function schematicExists(string $path): bool
@@ -121,11 +161,12 @@ class SchematicFileAdapter
 		}
 		foreach ($fileList as $file) {
 			foreach (self::$knownExtensions as $extension => $parser) {
-				if (str_ends_with($file, $extension)) {
+				if (str_ends_with($file, $extension) && self::resolveName($file) !== null) {
 					$schematics[] = pathinfo($file, PATHINFO_FILENAME);
 				}
 			}
 		}
-		return $schematics;
+		sort($schematics, SORT_STRING);
+		return array_values(array_unique($schematics));
 	}
 }

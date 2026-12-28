@@ -1,0 +1,18 @@
+{"op":"spawn","args":{"name":"EasySchem"}}
+{"op":"op","player":"EasySchem"}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-schematic.php","params":{"action":"prepare"}}}
+{"op":"wait","args":{"ticks":200}}
+{"op":"script","args":{"file":"easyedit-schematic.php","params":{"action":"source"}}}
+{"op":"chat","player":"EasySchem","args":{"message":"//pos1 30 90 30"}}
+{"op":"chat","player":"EasySchem","args":{"message":"//pos2 32 90 30"}}
+{"op":"chat","player":"EasySchem","args":{"message":"//schem create roadmap-golem"}}
+{"op":"wait","args":{"ticks":80}}
+{"op":"script","args":{"file":"easyedit-schematic.php","params":{"action":"target"}}}
+{"op":"chat","player":"EasySchem","args":{"message":"//schem paste roadmap-golem"}}
+{"op":"wait","args":{"ticks":80}}
+{"op":"script","args":{"file":"easyedit-schematic.php","params":{"action":"pasted"}}}
+{"op":"chat","player":"EasySchem","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-schematic.php","params":{"action":"undone"}}}
+{"op":"reset"}

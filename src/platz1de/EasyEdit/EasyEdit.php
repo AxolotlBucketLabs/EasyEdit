@@ -5,6 +5,7 @@ namespace platz1de\EasyEdit;
 use platz1de\EasyEdit\command\CommandManager;
 use platz1de\EasyEdit\command\defaults\brush\BrushCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\CopyCommand;
+use platz1de\EasyEdit\command\defaults\clipboard\SchematicCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\ClearClipboardCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\FlipCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\LoadSchematicCommand;
@@ -139,6 +140,7 @@ class EasyEdit extends PluginBase
 			new RotateCommand(),
 			new FlipCommand(),
 			new ClearClipboardCommand(),
+			new SchematicCommand(),
 			new LoadSchematicCommand(),
 			new SaveSchematicCommand(),
 

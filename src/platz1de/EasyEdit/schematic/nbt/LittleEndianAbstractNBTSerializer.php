@@ -39,6 +39,9 @@ class LittleEndianAbstractNBTSerializer extends LittleEndianNbtSerializer implem
 
 	public function skip(int $count): void
 	{
+		if ($count < 0) {
+			throw new BinaryDataException("Invalid schematic length");
+		}
 		$this->buffer->setOffset($this->buffer->getOffset() + $count);
 	}
 

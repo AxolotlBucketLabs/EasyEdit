@@ -3,9 +3,11 @@
 namespace platz1de\EasyEdit\schematic\nbt;
 
 use pocketmine\utils\BinaryStream;
+use pocketmine\utils\BinaryDataException;
 
 class CompressedFileStream extends BinaryStream
 {
+	public const MAX_BYTES = 67108864;
 	private CompressedFileReader $file;
 
 	public function __construct(string $fileName)
@@ -17,6 +19,9 @@ class CompressedFileStream extends BinaryStream
 
 	public function get(int $len): string
 	{
+		if ($len < 0 || $this->offset < 0 || $len > self::MAX_BYTES - $this->offset) {
+			throw new BinaryDataException("Schematic exceeds the decompressed size limit");
+		}
 		$ret = $this->file->get($len, $this->offset);
 		$this->offset += $len;
 		return $ret;
@@ -24,6 +29,9 @@ class CompressedFileStream extends BinaryStream
 
 	public function setOffset(int $offset): void
 	{
+		if ($offset < 0 || $offset > self::MAX_BYTES) {
+			throw new BinaryDataException("Invalid schematic offset");
+		}
 		$this->offset = $offset;
 	}
 

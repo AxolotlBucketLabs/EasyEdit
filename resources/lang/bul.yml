@@ -239,3 +239,7 @@ command-hpyramid-description: "Създава куха пирамида"
 command-hpyramid-usage: "//hpyramid <size> <pattern> [height]"
 tree-list: "Видове дървета: {types}"
 generation-unavailable: "Генерирането тук е недостъпно. Проверете заредените чанкове, границите на света и защитените блокове."
+
+command-schem-description: "Управлява именувани схеми"
+command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
+schematic-list: "Схеми: {names}"

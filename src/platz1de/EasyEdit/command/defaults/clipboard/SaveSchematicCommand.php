@@ -12,6 +12,7 @@ use platz1de\EasyEdit\command\KnownPermissions;
 use platz1de\EasyEdit\EasyEdit;
 use platz1de\EasyEdit\result\SelectionManipulationResult;
 use platz1de\EasyEdit\session\Session;
+use platz1de\EasyEdit\schematic\SchematicFileAdapter;
 use platz1de\EasyEdit\task\schematic\SchematicSaveTask;
 use platz1de\EasyEdit\utils\MixedUtils;
 
@@ -31,12 +32,13 @@ class SaveSchematicCommand extends EasyEditCommand
 	 */
 	public function process(Session $session, CommandFlagCollection $flags): void
 	{
-		$schematicName = pathinfo($flags->getStringFlag("schematic"), PATHINFO_BASENAME);
-		if ($schematicName === "") {
+		$schematicName = $flags->getStringFlag("schematic");
+		$path = SchematicFileAdapter::resolveName($schematicName, true);
+		if ($path === null) {
 			throw new InvalidUsageException();
 		}
 
-		$session->runTask(new SchematicSaveTask($session->getClipboard(), EasyEdit::getSchematicPath() . $schematicName))->then(function (SelectionManipulationResult $result) use ($schematicName, $session): void {
+		$session->runTask(new SchematicSaveTask($session->getClipboard(), $path))->onSuccess(function (SelectionManipulationResult $result) use ($schematicName, $session): void {
 			if ($result->getChanged() === 0) {
 				return;
 			}

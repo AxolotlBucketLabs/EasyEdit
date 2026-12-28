@@ -24,6 +24,9 @@ class AbstractListTag extends Tag
 		$result = new self;
 		$result->type = $reader->readByte();
 		$result->length = $reader->readInt();
+		if ($result->length < 0 || $result->length > 1048576 || $result->type === NBT::TAG_End && $result->length !== 0) {
+			throw new NbtDataException("Invalid schematic list length");
+		}
 		$result->reader = clone $reader;
 		$result->tracker = $tracker;
 

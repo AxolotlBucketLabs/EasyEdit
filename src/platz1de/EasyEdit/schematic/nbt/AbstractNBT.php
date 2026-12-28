@@ -36,8 +36,11 @@ class AbstractNBT extends NBT
 		return parent::createTag($type, $reader, $tracker);
 	}
 
-	public static function skipTag(int $type, AbstractNBTSerializer $reader): void
+	public static function skipTag(int $type, AbstractNBTSerializer $reader, int $depth = 0): void
 	{
+		if ($depth > 64) {
+			throw new NbtDataException("Schematic NBT is too deeply nested");
+		}
 		switch ($type) {
 			case self::TAG_Byte:
 				$reader->skip(1);
@@ -62,14 +65,17 @@ class AbstractNBT extends NBT
 			case self::TAG_List:
 				$type = $reader->readByte();
 				$count = $reader->readInt();
+				if ($count < 0 || $count > 1048576) {
+					throw new NbtDataException("Invalid schematic list length");
+				}
 				for ($i = 0; $i < $count; $i++) {
-					self::skipTag($type, $reader);
+					self::skipTag($type, $reader, $depth + 1);
 				}
 				return;
 			case self::TAG_Compound:
 				for ($t = $reader->readByte(); $t !== NBT::TAG_End; $t = $reader->readByte()) {
 					$reader->skip($reader->readShort()); //tag name
-					self::skipTag($t, $reader);
+					self::skipTag($t, $reader, $depth + 1);
 				}
 				return;
 			case self::TAG_IntArray:

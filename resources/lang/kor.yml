@@ -239,3 +239,7 @@ command-hpyramid-description: "속이 빈 피라미드 생성"
 command-hpyramid-usage: "//hpyramid <size> <pattern> [height]"
 tree-list: "나무 종류: {types}"
 generation-unavailable: "여기서는 생성할 수 없습니다. 로드된 청크, 월드 경계, 보호된 블록을 확인하세요."
+
+command-schem-description: "이름이 지정된 설계도 관리"
+command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
+schematic-list: "설계도: {names}"

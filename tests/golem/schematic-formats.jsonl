@@ -1,0 +1,22 @@
+{"op":"spawn","args":{"name":"EasyFmt"}}
+{"op":"op","player":"EasyFmt"}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-formats.php","params":{"action":"prepare"}}}
+{"op":"wait","args":{"ticks":200}}
+{"op":"script","args":{"file":"easyedit-formats.php","params":{"action":"fixtures"}}}
+{"op":"chat","player":"EasyFmt","args":{"message":"//schem paste roadmap-legacy"}}
+{"op":"wait","args":{"ticks":80}}
+{"op":"script","args":{"file":"easyedit-formats.php","params":{"action":"legacy"}}}
+{"op":"chat","player":"EasyFmt","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-formats.php","params":{"action":"restored"}}}
+{"op":"chat","player":"EasyFmt","args":{"message":"//schem paste roadmap-structure"}}
+{"op":"wait","args":{"ticks":80}}
+{"op":"script","args":{"file":"easyedit-formats.php","params":{"action":"structure"}}}
+{"op":"chat","player":"EasyFmt","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"chat","player":"EasyFmt","args":{"message":"//schem paste roadmap-invalid"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-formats.php","params":{"action":"restored"}}}
+{"op":"script","args":{"file":"easyedit-formats.php","params":{"action":"cleanup"}}}
+{"op":"reset"}

@@ -239,3 +239,7 @@ command-hpyramid-description: "创建空心金字塔"
 command-hpyramid-usage: "//hpyramid <size> <pattern> [height]"
 tree-list: "树木类型：{types}"
 generation-unavailable: "无法在此生成。请检查区块是否已加载、世界边界和受保护的方块。"
+
+command-schem-description: "管理命名结构文件"
+command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
+schematic-list: "结构文件：{names}"

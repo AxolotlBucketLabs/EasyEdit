@@ -9,6 +9,7 @@ use platz1de\EasyEdit\schematic\nbt\AbstractByteArrayTag;
 use platz1de\EasyEdit\schematic\nbt\AbstractNBTSerializer;
 use platz1de\EasyEdit\schematic\nbt\BigEndianAbstractNBTSerializer;
 use platz1de\EasyEdit\selection\DynamicBlockListSelection;
+use platz1de\EasyEdit\utils\BlockParser;
 use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\utils\InternetException;
 use pocketmine\world\World;
@@ -30,6 +31,12 @@ class McEditSchematic extends SchematicType
 		$xSize = $nbt->getShort(self::TAG_WIDTH);
 		$ySize = $nbt->getShort(self::TAG_HEIGHT);
 		$zSize = $nbt->getShort(self::TAG_LENGTH);
+		self::validateDimensions($xSize, $ySize, $zSize);
+		self::rejectUnsupportedList($nbt, "Entities");
+		self::rejectUnsupportedList($nbt, "TileEntities");
+		if ($nbt->getTag("AddBlocks") !== null) {
+			throw new UnexpectedValueException("MCEdit extended block IDs are not supported");
+		}
 		$target->setPoint(new BlockOffsetVector($nbt->getInt(self::OFFSET_X, 0), $nbt->getInt(self::OFFSET_Y, 0) - World::Y_MIN, $nbt->getInt(self::OFFSET_Z, 0)));
 		$target->setPos1(new BlockVector(0, World::Y_MIN, 0));
 		$target->setPos2(new BlockVector($xSize - 1, World::Y_MIN + $ySize - 1, $zSize - 1));
@@ -40,7 +47,8 @@ class McEditSchematic extends SchematicType
 		$blockIdData = $nbt->getTag(self::BLOCK_ID);
 		$blockMetaData = $nbt->getTag(self::BLOCK_META);
 
-		if (!$blockIdData instanceof AbstractByteArrayTag || !$blockMetaData instanceof AbstractByteArrayTag) {
+		if (!$blockIdData instanceof AbstractByteArrayTag || !$blockMetaData instanceof AbstractByteArrayTag
+			|| $blockIdData->getLength() !== $xSize * $ySize * $zSize || $blockMetaData->getLength() !== $xSize * $ySize * $zSize) {
 			throw new UnexpectedValueException("Invalid schematic file");
 		}
 
@@ -66,6 +74,9 @@ class McEditSchematic extends SchematicType
 					$j = $id << LegacyBlockIdConvertor::METADATA_BITS | $meta;
 					if (!isset($blockCache[$j])) {
 						$blockCache[$j] = LegacyBlockIdConvertor::convertFromJava($j);
+						if ($blockCache[$j] === BlockParser::getInvalidBlockId()) {
+							throw new UnexpectedValueException("Unsupported MCEdit block ID $id:$meta");
+						}
 					}
 
 					$target->addBlock($x, $y, $z, $blockCache[$j]);

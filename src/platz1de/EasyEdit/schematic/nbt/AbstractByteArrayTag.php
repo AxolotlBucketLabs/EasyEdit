@@ -32,6 +32,11 @@ class AbstractByteArrayTag extends Tag
 		throw new BadMethodCallException("Abstract byte array cannot be read at once");
 	}
 
+	public function getLength(): int
+	{
+		return $this->length;
+	}
+
 	public function nextChunk(int $sizeOffset = 0): string
 	{
 		if ($this->current >= $this->length) {

@@ -16,6 +16,7 @@ use pocketmine\nbt\NBT;
 use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\world\format\io\GlobalBlockStateHandlers;
 use pocketmine\world\World;
+use platz1de\EasyEdit\utils\BlockParser;
 use UnexpectedValueException;
 
 class McStructureSchematic extends SchematicType
@@ -46,6 +47,7 @@ class McStructureSchematic extends SchematicType
 		$xSize = $size->mustGetInt();
 		$ySize = $size->mustGetInt();
 		$zSize = $size->mustGetInt();
+		self::validateDimensions($xSize, $ySize, $zSize);
 		$target->setPoint(new BlockOffsetVector(0, -World::Y_MIN, 0));
 		$target->setPos1(new BlockVector(0, World::Y_MIN, 0));
 		$target->setPos2(new BlockVector($xSize - 1, World::Y_MIN + $ySize - 1, $zSize - 1));
@@ -62,17 +64,34 @@ class McStructureSchematic extends SchematicType
 		if ($palette === null) {
 			throw new UnexpectedValueException("Schematic is missing palette");
 		}
+		self::rejectUnsupportedList($structure, "entities");
 
 		if (!$blockDataRaw instanceof AbstractListTag) {
 			throw new UnexpectedValueException("Invalid schematic file");
 		}
 
-		$blockData = $blockDataRaw->next(); //First layer, we ignore the second one
+		$blockData = $blockDataRaw->next();
+		if (!$blockData instanceof AbstractListTag || $blockData->getTagType() !== NBT::TAG_Int
+			|| $blockData->getLength() !== $xSize * $ySize * $zSize) {
+			throw new UnexpectedValueException("Invalid structure block layer");
+		}
+		if ($blockDataRaw->hasNext()) {
+			$secondary = $blockDataRaw->next();
+			if (!$secondary instanceof AbstractListTag || $secondary->getTagType() !== NBT::TAG_Int
+				|| $secondary->getLength() !== $xSize * $ySize * $zSize) {
+				throw new UnexpectedValueException("Invalid secondary structure layer");
+			}
+			while ($secondary->hasNext()) {
+				if ($secondary->mustGetInt() !== -1) {
+					throw new UnexpectedValueException("Secondary structure blocks are not supported");
+				}
+			}
+		}
 
 		$blockPalette = $palette->getTag(self::BLOCK_PALETTE);
 		$tileData = $palette->getCompoundTag(self::TILE_INDEX) ?? new CompoundTag();
 
-		if (!$blockPalette instanceof AbstractListTag || $blockPalette->getTagType() !== NBT::TAG_Compound || !$blockData instanceof AbstractListTag) {
+		if (!$blockPalette instanceof AbstractListTag || $blockPalette->getTagType() !== NBT::TAG_Compound) {
 			throw new UnexpectedValueException("Invalid schematic file");
 		}
 
@@ -86,13 +105,22 @@ class McStructureSchematic extends SchematicType
 		}
 
 		$palette = BlockStateTranslationManager::requestRuntimeId($palette);
+		foreach ($palette as $state) {
+			if ($state === BlockParser::getInvalidBlockId()) {
+				throw new UnexpectedValueException("Unsupported structure block state");
+			}
+		}
 
 		$i = 0;
 		$yMax = $ySize + World::Y_MIN;
 		for ($x = 0; $x < $xSize; ++$x) {
 			for ($y = World::Y_MIN; $y < $yMax; ++$y) {
 				for ($z = 0; $z < $zSize; ++$z) {
-					$target->addBlock($x, $y, $z, $palette[$blockData->mustGetInt()]);
+					$index = $blockData->mustGetInt();
+					if (!isset($palette[$index])) {
+						throw new UnexpectedValueException("Invalid structure palette index $index");
+					}
+					$target->addBlock($x, $y, $z, $palette[$index]);
 
 					$tile = $tileData->getCompoundTag((string) $i++);
 					if ($tile !== null) {

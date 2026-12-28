@@ -239,3 +239,7 @@ command-hpyramid-description: "Een holle piramide maken"
 command-hpyramid-usage: "//hpyramid <size> <pattern> [height]"
 tree-list: "Boomsoorten: {types}"
 generation-unavailable: "Genereren is hier niet mogelijk. Controleer geladen chunks, wereldgrenzen en beschermde blokken."
+
+command-schem-description: "Beheer benoemde schema’s"
+command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
+schematic-list: "Schema’s: {names}"

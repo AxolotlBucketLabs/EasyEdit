@@ -292,3 +292,7 @@ command-hpyramid-description: "Crear una pirámide hueca"
 command-hpyramid-usage: "//hpyramid <size> <pattern> [height]"
 tree-list: "Tipos de árbol: {types}"
 generation-unavailable: "No se puede generar aquí. Revisa los chunks cargados, los límites del mundo y los bloques protegidos."
+
+command-schem-description: "Gestionar esquemas con nombre"
+command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
+schematic-list: "Esquemas: {names}"

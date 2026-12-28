@@ -28,13 +28,14 @@ class LoadSchematicCommand extends EasyEditCommand
 	 */
 	public function process(Session $session, CommandFlagCollection $flags): void
 	{
-		$schematicName = $flags->hasFlag("schematic") ? pathinfo($flags->getStringFlag("schematic"), PATHINFO_BASENAME) : "";
-		if ($schematicName === "" || !SchematicFileAdapter::schematicExists(EasyEdit::getSchematicPath() . $schematicName)) {
+		$schematicName = $flags->hasFlag("schematic") ? $flags->getStringFlag("schematic") : "";
+		$path = SchematicFileAdapter::resolveName($schematicName);
+		if ($path === null) {
 			$session->sendMessage("unknown-schematic", ["{schematic}" => $schematicName, "{known}" => implode(", ", SchematicFileAdapter::getSchematicList())]);
 			return;
 		}
 
-		$session->runTask(new SchematicLoadTask(EasyEdit::getSchematicPath() . $schematicName))->then(function (EditTaskResult $result) use ($session) {
+		$session->runTask(new SchematicLoadTask($path))->onSuccess(function (EditTaskResult $result) use ($session) {
 			$session->sendMessage("blocks-copied", ["{time}" => $result->getFormattedTime(), "{changed}" => MixedUtils::humanReadable($result->getAffected())]);
 			$session->setClipboard($result->getSelection());
 		});
