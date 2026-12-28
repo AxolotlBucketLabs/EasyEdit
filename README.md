@@ -69,7 +69,7 @@ With an account that has `easyedit.select` and `easyedit.edit`, run these comman
 - `//pos2` selects the second corner.
 - `//set stone` fills the selection with stone.
 
-See the [command and permission reference](docs/COMMANDS.md) for the full command list, patterns, and schematic formats. Use `//commands` in game to browse available commands. For existing BuilderTools servers, see the [migration guide](docs/BUILDERTOOLS-MIGRATION.md).
+See the [command and permission reference](docs/COMMANDS.md) for the full command list and schematic formats. Use `//commands` in game to browse available commands. The [pattern guide](docs/wiki/README.md) covers patterns and other operator topics. For existing BuilderTools servers, see the [migration guide](docs/BUILDERTOOLS-MIGRATION.md).
 
 ## Integration and validation
 

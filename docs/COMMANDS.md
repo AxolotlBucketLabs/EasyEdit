@@ -111,7 +111,7 @@ Use `//brush smooth-top 5` or `//brush smooth-bottom 5` to smooth a matching sur
 
 ## Patterns
 
-Visit the [wiki](https://github.com/platz1de/EasyEdit/wiki/Patterns) for information on patterns.
+See the [pattern guide](wiki/Patterns.md) for block patterns, conditions and examples.
 
 Patterns can use Bedrock and Java block state syntax. Conversion depends on the available mappings.
 

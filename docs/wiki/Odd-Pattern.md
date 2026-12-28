@@ -1,0 +1,13 @@
+# Odd Pattern
+
+Checks if the given coordinates are odd on the selected axis.
+
+Examples:
+
+`odd;x(...)` - checks if x-Coordinate is odd
+
+`odd;y;z(...)`- checks if y-Coordinate AND z-Coordinate is odd
+
+`odd;x(odd;z(black_wool).white_wool).odd;z(white_wool).black_wool` - A 2d checkers pattern
+
+[Original wiki page](https://github.com/platz1de/EasyEdit/wiki/Odd-Pattern)
