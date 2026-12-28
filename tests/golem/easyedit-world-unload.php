@@ -19,7 +19,13 @@ return static function ($agent, array $params): bool {
     $session = SessionManager::get('EasyUnload');
     switch ($params['action']) {
         case 'main':
-            if (!$manager->generateWorld('EasyEditUnloadProbe', WorldCreationOptions::create(), false)) {
+            $name = 'EasyEditUnloadProbe';
+            if ($manager->isWorldGenerated($name)) {
+                $ready = $manager->getWorldByName($name) !== null || $manager->loadWorld($name);
+            } else {
+                $ready = $manager->generateWorld($name, WorldCreationOptions::create(), false);
+            }
+            if (!$ready) {
                 throw new RuntimeException('Could not create test world');
             }
             $main->setBlockAt(256, 200, 256, VanillaBlocks::AIR());

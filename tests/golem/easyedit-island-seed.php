@@ -19,6 +19,13 @@ return static function ($agent, array $params): bool {
 		return true;
 	}
 	if ($action === "setup") {
+		for ($x = -21; $x <= -11; ++$x) {
+			for ($z = -21; $z <= -11; ++$z) {
+				for ($y = 196; $y <= 200; ++$y) {
+					$world->setBlockAt($x, $y, $z, VanillaBlocks::AIR());
+				}
+			}
+		}
 		$world->setBlockAt(-16, 199, -16, VanillaBlocks::STONE());
 		$player->teleport(new Position(-16, 200, -16, $world));
 		return true;

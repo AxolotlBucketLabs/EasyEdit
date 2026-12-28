@@ -1,0 +1,22 @@
+{"op":"reset"}
+{"op":"spawn","args":{"name":"EasyStream"}}
+{"op":"op","player":"EasyStream"}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-streamed-set.php","params":{"action":"prepare"}}}
+{"op":"wait","args":{"ticks":300}}
+{"op":"script","args":{"file":"easyedit-streamed-set.php","params":{"action":"air"}}}
+{"op":"chat","player":"EasyStream","args":{"message":"//pos1 256 270 256"}}
+{"op":"chat","player":"EasyStream","args":{"message":"//pos2 320 285 304"}}
+{"op":"chat","player":"EasyStream","args":{"message":"//set stone"}}
+{"op":"wait","args":{"ticks":300}}
+{"op":"script","args":{"file":"easyedit-streamed-set.php","params":{"action":"stone"}}}
+{"op":"chat","player":"EasyStream","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":300}}
+{"op":"script","args":{"file":"easyedit-streamed-set.php","params":{"action":"air"}}}
+{"op":"chat","player":"EasyStream","args":{"message":"//redo"}}
+{"op":"wait","args":{"ticks":300}}
+{"op":"script","args":{"file":"easyedit-streamed-set.php","params":{"action":"stone"}}}
+{"op":"chat","player":"EasyStream","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":300}}
+{"op":"script","args":{"file":"easyedit-streamed-set.php","params":{"action":"air"}}}
+{"op":"reset"}
