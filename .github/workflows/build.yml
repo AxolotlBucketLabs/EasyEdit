@@ -22,7 +22,7 @@ jobs:
           pm-version-major: '5'
           install-path: .php-bin
       - id: build
-        uses: AxolotlBucketLabs/DevTools@950edd29601275212a9cca5b1f57d705c06b3dba # v4.3.0
+        uses: AxolotlBucketLabs/DevTools@latest
         with:
           project: .
           output: build

@@ -13,7 +13,7 @@ php tests/conversion-data.php
 php tests/language-keys.php
 ```
 
-PHPStan uses level `max`. The [quality workflow](../.github/workflows/quality.yml) lists all PHP syntax and CLI regression checks. The [build workflow](../.github/workflows/build.yml) builds the PHAR with the pinned DevTools revision.
+PHPStan uses level `max`. The [quality workflow](../.github/workflows/quality.yml) lists all PHP syntax and CLI regression checks. The [build workflow](../.github/workflows/build.yml) builds the PHAR using the DevTools `latest` tag.
 
 ## Release preparation
 

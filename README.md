@@ -13,9 +13,9 @@ EasyEdit is a world-editing plugin for Axolotl-PM, based on [EasyEdit](https://g
 | --- | --- |
 | Axolotl-PM | `5.53.0` or a compatible API version |
 | PHP | `8.4` for development and validation |
-| DevTools | `4.3.0` for building the PHAR |
+| DevTools | [Latest release](https://github.com/AxolotlBucketLabs/DevTools/releases/latest) for building the PHAR |
 
-The plugin declares API `5.53.0`. Validation uses [this Axolotl-PM revision](https://github.com/axolotl-pm/PocketMine-MP/tree/6f76778a7bed75ca75046d2f0c185bef1ed59ae9) and [DevTools 4.3.0](https://github.com/AxolotlBucketLabs/DevTools/tree/950edd29601275212a9cca5b1f57d705c06b3dba).
+The plugin declares API `5.53.0`. Validation uses [this Axolotl-PM revision](https://github.com/axolotl-pm/PocketMine-MP/tree/6f76778a7bed75ca75046d2f0c185bef1ed59ae9) and [this DevTools revision](https://github.com/AxolotlBucketLabs/DevTools/tree/950edd29601275212a9cca5b1f57d705c06b3dba). CI uses the `latest` DevTools tag.
 
 ## Install and build
 
@@ -25,7 +25,7 @@ Initialize the bundled conversion data in the source checkout.
 git submodule update --init --recursive
 ```
 
-For a published release, download `EasyEdit.phar` from the [release page](https://github.com/AxolotlBucketLabs/EasyEdit/releases) and place it in the server's `plugins/` directory. To build from source, place the checkout in `plugins/EasyEdit` and install [DevTools](https://github.com/AxolotlBucketLabs/DevTools/releases/tag/v4.3.0) as `plugins/DevTools.phar`. Enable `phar.readonly=0` in the PHP runtime used for the build. Restart the server and run `/devtools doctor EasyEdit` and `/devtools build EasyEdit` as an operator.
+For a published release, download `EasyEdit.phar` from the [release page](https://github.com/AxolotlBucketLabs/EasyEdit/releases) and place it in the server's `plugins/` directory. To build from source, place the checkout in `plugins/EasyEdit` and install [DevTools](https://github.com/AxolotlBucketLabs/DevTools/releases/latest) as `plugins/DevTools.phar`. Enable `phar.readonly=0` in the PHP runtime used for the build. Restart the server and run `/devtools doctor EasyEdit` and `/devtools build EasyEdit` as an operator.
 
 ```text
 /devtools doctor EasyEdit
