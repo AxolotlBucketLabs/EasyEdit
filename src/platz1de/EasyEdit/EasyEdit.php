@@ -5,6 +5,7 @@ namespace platz1de\EasyEdit;
 use platz1de\EasyEdit\command\CommandManager;
 use platz1de\EasyEdit\command\defaults\brush\BrushCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\CopyCommand;
+use platz1de\EasyEdit\command\defaults\clipboard\ClearClipboardCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\FlipCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\LoadSchematicCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\PasteCommand;
@@ -39,6 +40,7 @@ use platz1de\EasyEdit\command\defaults\selection\StackCommand;
 use platz1de\EasyEdit\command\defaults\selection\ViewCommand;
 use platz1de\EasyEdit\command\defaults\utility\BenchmarkCommand;
 use platz1de\EasyEdit\command\defaults\utility\BlockInfoCommand;
+use platz1de\EasyEdit\command\defaults\utility\ClearInventoryCommand;
 use platz1de\EasyEdit\command\defaults\utility\BuilderRodCommand;
 use platz1de\EasyEdit\command\defaults\utility\CancelCommand;
 use platz1de\EasyEdit\command\defaults\utility\DrainCommand;
@@ -108,7 +110,7 @@ class EasyEdit extends PluginBase
 			new SmoothCommand(),
 			new AliasedContextCommand(SelectionContext::center(), "/center", ["/middle"]),
 			new AliasedContextCommand(SelectionContext::walls(), "/walls", ["/wall"]),
-			new AliasedContextCommand(SelectionContext::hollow(), "/sides", ["/side", "/hset", "/hollow"]),
+			new AliasedContextCommand(SelectionContext::hollow(), "/sides", array_merge(["/side", "/hset", "/hollow"], ConfigManager::builderToolsCompatibility() ? ["/outline"] : [])),
 			new MoveCommand(),
 			$stack = new StackCommand(),
 			new FlagRemapAlias($stack, new SingularCommandFlag("insert"), "/istack"),
@@ -132,6 +134,7 @@ class EasyEdit extends PluginBase
 			new FlagRemapAlias($paste, IntegerCommandFlag::with(DynamicPasteTask::MODE_REPLACE_SOLID, "mode"), "/rpaste"),
 			new RotateCommand(),
 			new FlipCommand(),
+			new ClearClipboardCommand(),
 			new LoadSchematicCommand(),
 			new SaveSchematicCommand(),
 
@@ -146,6 +149,7 @@ class EasyEdit extends PluginBase
 
 			//Utility
 			new HelpCommand(),
+			...(ConfigManager::builderToolsCompatibility() ? [new HelpCommand(true)] : []),
 			new BrushCommand(),
 			new FillCommand(),
 			new DrainCommand(),
@@ -157,7 +161,8 @@ class EasyEdit extends PluginBase
 			new BenchmarkCommand(),
 			new PasteStatesCommand(),
 			new WandCommand(),
-			new ItemInfoCommand(),
+			new ItemInfoCommand(ConfigManager::builderToolsCompatibility()),
+			new ClearInventoryCommand(),
 
 			// Movement
 			new ThruCommand(),

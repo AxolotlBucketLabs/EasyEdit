@@ -242,6 +242,14 @@ class Session
 		return $this->clipboard;
 	}
 
+	public function clearClipboard(): void
+	{
+		if ($this->clipboard->isValid()) {
+			CleanStorageTask::from([$this->clipboard]);
+			$this->clipboard = StoredSelectionIdentifier::invalid();
+		}
+	}
+
 	public function setMask(?BlockMask $mask, string $description = ""): void
 	{
 		$this->mask = $mask;

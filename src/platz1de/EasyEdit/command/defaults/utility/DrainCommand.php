@@ -6,10 +6,18 @@ use Generator;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\flags\CommandFlag;
 use platz1de\EasyEdit\command\flags\CommandFlagCollection;
+use platz1de\EasyEdit\command\flags\SingularCommandFlag;
+use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\command\KnownPermissions;
 use platz1de\EasyEdit\math\BlockVector;
 use platz1de\EasyEdit\session\Session;
 use platz1de\EasyEdit\task\expanding\DrainTask;
+use platz1de\EasyEdit\task\editing\SetTask;
+use platz1de\EasyEdit\pattern\block\MaskedBlockGroup;
+use platz1de\EasyEdit\pattern\block\StaticBlock;
+use platz1de\EasyEdit\pattern\logic\relation\BlockPattern;
+use pocketmine\block\BlockTypeIds;
+use pocketmine\block\VanillaBlocks;
 
 class DrainCommand extends EasyEditCommand
 {
@@ -24,6 +32,11 @@ class DrainCommand extends EasyEditCommand
 	 */
 	public function process(Session $session, CommandFlagCollection $flags): void
 	{
+		if ($flags->hasFlag("selection")) {
+			$pattern = new BlockPattern(new MaskedBlockGroup([BlockTypeIds::WATER, BlockTypeIds::LAVA]), [StaticBlock::from(VanillaBlocks::AIR())]);
+			$session->runSettingTask(new SetTask($session->getSelection(), $pattern));
+			return;
+		}
 		$session->runSettingTask(new DrainTask($session->asPlayer()->getWorld()->getFolderName(), BlockVector::fromVector($session->asPlayer()->getPosition())));
 	}
 
@@ -33,8 +46,7 @@ class DrainCommand extends EasyEditCommand
 	 */
 	public function getKnownFlags(Session $session): array
 	{
-		//TODO: range flag
-		return [];
+		return ["selection" => new SingularCommandFlag("selection", [], "s")];
 	}
 
 	/**
@@ -45,6 +57,13 @@ class DrainCommand extends EasyEditCommand
 	 */
 	public function parseArguments(CommandFlagCollection $flags, Session $session, array $args): Generator
 	{
+		if ($args === ["selection"] && !$flags->hasFlag("selection")) {
+			yield $this->getKnownFlags($session)["selection"];
+			return;
+		}
+		if ($args !== []) {
+			throw new InvalidUsageException();
+		}
 		yield from [];
 	}
 }

@@ -1,7 +1,11 @@
-config-version: "3.0.3" #Please don't change this manually
+config-version: "3.0.4" #Please don't change this manually
 
 #Show command arguments and flags in the Bedrock client
 enable-command-completion: true
+
+# Enable additional BuilderTools command aliases after disabling BuilderTools.
+# EasyEdit permissions remain required for every command.
+buildertools-compatibility: false
 
 #Used language
 #Available:

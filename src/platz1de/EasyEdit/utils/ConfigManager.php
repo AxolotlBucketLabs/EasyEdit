@@ -20,7 +20,7 @@ use UnexpectedValueException;
 
 class ConfigManager
 {
-	private const CONFIG_VERSION = "3.0.3";
+	private const CONFIG_VERSION = "3.0.4";
 
 	/**
 	 * @var string[]
@@ -32,6 +32,7 @@ class ConfigManager
 	private static int $fillDistance;
 	private static int $historyDepth;
 	private static bool $sendDebug;
+	private static bool $builderToolsCompatibility;
 	private static bool $downloadData;
 	private static bool $cacheData;
 	private static string $dataRepo;
@@ -63,6 +64,7 @@ class ConfigManager
 		}
 
 		self::$sendDebug = self::mustGetBool($config, "send-debug", true);
+		self::$builderToolsCompatibility = self::mustGetBool($config, "buildertools-compatibility", false);
 
 		self::$downloadData = self::mustGetBool($config, "download-data", false);
 		self::$cacheData = self::mustGetBool($config, "cache-data", false);
@@ -73,6 +75,11 @@ class ConfigManager
 		}
 
 		ConfigInputData::create();
+	}
+
+	public static function builderToolsCompatibility(): bool
+	{
+		return self::$builderToolsCompatibility;
 	}
 
 	/**

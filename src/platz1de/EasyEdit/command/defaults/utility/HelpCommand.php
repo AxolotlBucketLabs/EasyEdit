@@ -19,9 +19,9 @@ class HelpCommand extends EasyEditCommand
 
 	private const COMMANDS_PER_PAGE = 8;
 
-	public function __construct()
+	public function __construct(bool $builderToolsCompatibility = false)
 	{
-		parent::__construct("/commands", [KnownPermissions::PERMISSION_INFO], ["/h", "/cmd"]);
+		parent::__construct($builderToolsCompatibility ? "buildertools" : "/commands", [KnownPermissions::PERMISSION_INFO], $builderToolsCompatibility ? [] : ["/h", "/cmd"]);
 		$this->flagOrder = ["page" => false];
 	}
 

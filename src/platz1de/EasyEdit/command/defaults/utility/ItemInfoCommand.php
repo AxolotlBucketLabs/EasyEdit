@@ -13,9 +13,9 @@ use pocketmine\data\bedrock\item\ItemTypeSerializeException;
 
 class ItemInfoCommand extends EasyEditCommand
 {
-	public function __construct()
+	public function __construct(bool $builderToolsCompatibility = false)
 	{
-		parent::__construct("/iteminfo", [KnownPermissions::PERMISSION_UTIL]);
+		parent::__construct("/iteminfo", [KnownPermissions::PERMISSION_UTIL], $builderToolsCompatibility ? ["/id"] : []);
 	}
 
 

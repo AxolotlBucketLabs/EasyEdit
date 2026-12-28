@@ -28,11 +28,36 @@ class BiomeCommand extends EasyEditCommand
     public function process(Session $session, CommandFlagCollection $flags): void
     {
         $value = $flags->getStringFlag('biome');
-        if (!ctype_digit($value) || (int) $value >= Biome::MAX_BIOMES
-            || BiomeRegistry::getInstance()->getBiome((int) $value) instanceof UnknownBiome) {
+        $registry = BiomeRegistry::getInstance();
+        $known = [];
+        for ($id = 0; $id < Biome::MAX_BIOMES; ++$id) {
+            $biome = $registry->getBiome($id);
+            if (!$biome instanceof UnknownBiome) {
+                $known[$id] = $biome->getName();
+            }
+        }
+        if (strtolower($value) === 'list') {
+            $entries = [];
+            foreach ($known as $id => $name) {
+                $entries[] = "$id: $name";
+            }
+            $session->sendMessage('biomes-list', ['{biomes}' => implode(', ', $entries)]);
+            return;
+        }
+        $id = ctype_digit($value) ? (int) $value : null;
+        if ($id === null) {
+            $normalized = strtolower(str_replace('_', ' ', $value));
+            foreach ($known as $candidate => $name) {
+                if (strtolower($name) === $normalized) {
+                    $id = $candidate;
+                    break;
+                }
+            }
+        }
+        if ($id === null || !isset($known[$id])) {
             throw new InvalidUsageException();
         }
-        $session->runEditTask('biomes-set', new BiomeTask($session->getSelection(), (int) $value));
+        $session->runEditTask('biomes-set', new BiomeTask($session->getSelection(), $id));
     }
 
     /** @return CommandFlag[] */

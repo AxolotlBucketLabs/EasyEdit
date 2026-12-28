@@ -43,3 +43,6 @@ permissions:
   easyedit.util:
     default: op
     description: "Allows the user to use utility tools"
+  easyedit.clearinventory:
+    default: op
+    description: "Allows clearing the user's main inventory"
