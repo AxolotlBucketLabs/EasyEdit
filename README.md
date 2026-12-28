@@ -102,7 +102,7 @@ Clipboard:
 
 | Command                 | Description                                         | Permission                            | Aliases/Notice                                                    |
 |-------------------------|-----------------------------------------------------|---------------------------------------|-------------------------------------------------------------------|
-| //copy [--center]       | Copy the selected area                              | easyedit.clipboard                    |                                                                   |
+| //copy [--center] [--exclude <block>] | Copy the selected area | easyedit.clipboard | Excluded blocks are left untouched when pasting |
 | //cut [--center]        | Cut the selected area and copy it to your clipboard | easyedit.clipboard easyedit.edit      | Copies and replaces with air                                      |
 | //paste                 | Paste the clipboard                                 | easyedit.clipboard easyedit.edit      |                                                                   |
 | //insert                | Insert the clipboard                                | easyedit.clipboard easyedit.edit      | Paste only into air blocks                                        |

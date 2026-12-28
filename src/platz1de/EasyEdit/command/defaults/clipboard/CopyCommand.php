@@ -3,8 +3,10 @@
 namespace platz1de\EasyEdit\command\defaults\clipboard;
 
 use platz1de\EasyEdit\command\EasyEditCommand;
+use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\command\FlagArgumentParser;
 use platz1de\EasyEdit\command\flags\CommandFlag;
+use platz1de\EasyEdit\command\flags\BlockCommandFlag;
 use platz1de\EasyEdit\command\flags\CommandFlagCollection;
 use platz1de\EasyEdit\command\flags\SingularCommandFlag;
 use platz1de\EasyEdit\command\flags\VectorCommandFlag;
@@ -34,6 +36,9 @@ class CopyCommand extends EasyEditCommand
 	public function process(Session $session, CommandFlagCollection $flags): void
 	{
 		if ($flags->hasFlag("remove")) {
+			if ($flags->hasFlag("exclude")) {
+				throw new InvalidUsageException();
+			}
 			if (!$this->testPermission($session->asPlayer(), KnownPermissions::PERMISSION_EDIT)) {
 				return;
 			}
@@ -46,7 +51,8 @@ class CopyCommand extends EasyEditCommand
 				$session->setClipboard($result->getClipboard());
 			});
 		} else {
-			$session->runTask(new CopyTask($session->getSelection(), $flags->getVectorFlag("relative")))->then(function (EditTaskResult $result) use ($session) {
+			$exclude = $flags->hasFlag("exclude") ? $flags->getBlockFlag("exclude") : null;
+			$session->runTask(new CopyTask($session->getSelection(), $flags->getVectorFlag("relative"), null, $exclude))->onSuccess(function (EditTaskResult $result) use ($session) {
 				$session->sendMessage("blocks-copied", ["{time}" => $result->getFormattedTime(), "{changed}" => MixedUtils::humanReadable($result->getAffected())]);
 				$session->setClipboard($result->getSelection());
 			});
@@ -62,7 +68,8 @@ class CopyCommand extends EasyEditCommand
 		return [
 			"center" => VectorCommandFlag::with($session->getSelection()->getBottomCenter()->offGrid(), "relative", [], "c"),
 			"position" => VectorCommandFlag::default(OffGridBlockVector::fromVector($session->asPlayer()->getPosition()), "relative", [], "p"),
-			"remove" => new SingularCommandFlag("remove", [], "r")
+			"remove" => new SingularCommandFlag("remove", [], "r"),
+			"exclude" => new BlockCommandFlag("exclude", [], "e")
 		];
 	}
 
@@ -74,7 +81,8 @@ class CopyCommand extends EasyEditCommand
 		return [
 			"center" => VectorCommandFlag::with(OffGridBlockVector::zero(), "relative", [], "c"),
 			"position" => VectorCommandFlag::default(OffGridBlockVector::zero(), "relative", [], "p"),
-			"remove" => new SingularCommandFlag("remove", [], "r")
+			"remove" => new SingularCommandFlag("remove", [], "r"),
+			"exclude" => new BlockCommandFlag("exclude", [], "e")
 		];
 	}
 }

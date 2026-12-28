@@ -1,0 +1,17 @@
+{"op":"spawn","args":{"name":"EasyTest"}}
+{"op":"op","player":"EasyTest"}
+{"op":"script","args":{"file":"easyedit-copy-filter.php","params":{"action":"source"}}}
+{"op":"chat","player":"EasyTest","args":{"message":"//pos1 256 90 256"}}
+{"op":"chat","player":"EasyTest","args":{"message":"//pos2 257 90 256"}}
+{"op":"chat","player":"EasyTest","args":{"message":"//copy --exclude stone"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-copy-filter.php","params":{"action":"target"}}}
+{"op":"chat","player":"EasyTest","args":{"message":"//paste"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-copy-filter.php","params":{"action":"pasted"}}}
+{"op":"chat","player":"EasyTest","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-copy-filter.php","params":{"action":"undone"}}}
+{"op":"chat","player":"EasyTest","args":{"message":"//redo"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-copy-filter.php","params":{"action":"pasted"}}}
