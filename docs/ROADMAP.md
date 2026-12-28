@@ -48,7 +48,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 - [x] `//biome <id>` implements #84, #119 and #141 for registered biome IDs. History stores changed positions and their previous biome, including Y. Undo/redo use full chunk updates for biome changes. A disposable-server test checks vertical and chunk boundaries, adjacent data, a chest inventory, and save/reload. Real Bedrock rendering remains unverified.
 - [ ] #24 and #93 request `//fix`. Define the blocks to repair, mapping rules and a preview before changing the world.
-- [ ] #101 requests an API for other plugins. Define world access, task lifecycle, cancellation and API stability.
+- [x] #101 is addressed by the versioned [plugin API](PLUGIN-API.md). It validates loaded worlds and bounds, reports completion on the server thread, and releases temporary history. Per-operation cancellation and rollback are unavailable in version 1.
 
 ## M7 — Reports and integrations needing evidence
 

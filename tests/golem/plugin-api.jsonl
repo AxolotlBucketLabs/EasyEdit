@@ -1,0 +1,5 @@
+{"op":"spawn","args":{"name":"EasyApi"}}
+{"op":"wait","args":{"ticks":100}}
+{"op":"script","args":{"file":"easyedit-api.php","params":{"action":"start"}}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-api.php","params":{"action":"check"}}}

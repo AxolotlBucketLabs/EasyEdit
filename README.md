@@ -39,7 +39,7 @@ Run `php tests/conversion-data.php` with the same `AXOLOTL_PM_DIR` to validate t
 
 The boot probe and Golem scenario cover selected behavior. A real Bedrock client connection and all editing commands remain unverified. Block conversion uses the bundled data and its version fallback where an exact mapping is unavailable. Automatic data downloads are controlled by `download-data` in the plugin configuration.
 
-See the [Axolotl-PM roadmap](docs/ROADMAP.md) and [upstream issue and PR triage](docs/UPSTREAM-TRIAGE.md) for compatibility work and remaining validation.
+See the [plugin API](docs/PLUGIN-API.md), [Axolotl-PM roadmap](docs/ROADMAP.md) and [upstream issue and PR triage](docs/UPSTREAM-TRIAGE.md) for compatibility work and remaining validation.
 
 ## Features
 
