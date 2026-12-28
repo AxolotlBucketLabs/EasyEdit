@@ -6,12 +6,20 @@ enable-command-completion: true
 #Used language
 #Available:
 # auto - Detect from pocketmine
-# eng - English
+# bul - Bulgarian
+# chs - Simplified Chinese
 # deu - German
+# eng - English
+# fra - French
 # idn - Indonesian
+# ita - Italian
 # jpn - Japanese
+# kor - Korean
+# lav - Latvian
+# nld - Dutch
 # rus - Russian
 # spa - Spanish
+# tur - Turkish
 # ukr - Ukrainian
 # vie - Vietnamese
 # custom - Allows to modify the language file directly

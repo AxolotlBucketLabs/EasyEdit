@@ -64,7 +64,22 @@ Use `//brush smooth-top 5` or `//brush smooth-bottom 5` to smooth a matching sur
 - load & save java selections (load McStructure, MCEdit & Sponge format, save to Sponge)
 - rotate & flip support
 - Translation support
-    - [help translate EasyEdit](https://github.com/platz1de/EasyEdit/blob/dev/resources/lang/TRANSLATE.md)
+    - See [translation guidance](resources/lang/TRANSLATE.md).
+
+## Languages
+
+Set `language` in `config.yml` to a code below, or use `auto` to match the server language. If the server language is unavailable, EasyEdit falls back to English. Use `custom` to edit `messages.yml`.
+
+| Code | Language | Code | Language |
+|------|----------|------|----------|
+| `bul` | Bulgarian | `chs` | Simplified Chinese |
+| `deu` | German | `eng` | English |
+| `fra` | French | `idn` | Indonesian |
+| `ita` | Italian | `jpn` | Japanese |
+| `kor` | Korean | `lav` | Latvian |
+| `nld` | Dutch | `rus` | Russian |
+| `spa` | Spanish | `tur` | Turkish |
+| `ukr` | Ukrainian | `vie` | Vietnamese |
 
 ## Commands
 
