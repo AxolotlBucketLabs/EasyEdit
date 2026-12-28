@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\command\defaults\history;
 
 use Generator;
+use platz1de\EasyEdit\command\CommandCompletion;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\flags\CommandFlag;
 use platz1de\EasyEdit\command\flags\CommandFlagCollection;
@@ -14,6 +15,12 @@ use platz1de\EasyEdit\utils\ConfigManager;
 
 class HistoryAccessCommand extends EasyEditCommand
 {
+	/** @return \pocketmine\network\mcpe\protocol\types\command\CommandOverload[] */
+	public function getCompletionOverloads(Session $session): array
+	{
+		return CommandCompletion::build(["count" => false], $this->getKnownFlags($session));
+	}
+
 	public function __construct(private bool $type)
 	{
 		parent::__construct($type ? "/undo" : "/redo", [KnownPermissions::PERMISSION_HISTORY, KnownPermissions::PERMISSION_EDIT]);

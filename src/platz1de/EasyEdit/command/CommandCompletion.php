@@ -56,6 +56,38 @@ final class CommandCompletion
 		return $result;
 	}
 
+	/**
+	 * @param CommandParameter[][] $positionals
+	 * @param CommandFlag[] $flags
+	 * @return CommandOverload[]
+	 */
+	public static function withPositionals(array $positionals, array $flags): array
+	{
+		$result = [];
+		foreach ($positionals as $parameters) {
+			$result[] = new CommandOverload(false, $parameters);
+		}
+		// The empty positional overload from build() is replaced by the variants above.
+		return [...$result, ...array_slice(self::build([], $flags), 1)];
+	}
+
+	/**
+	 * @param CommandFlag[] $flags
+	 * @return CommandOverload[]
+	 */
+	public static function directional(array $flags, bool $vertical = false): array
+	{
+		$direction = self::parameter("direction", new FacingCommandFlag("direction"), false);
+		$count = CommandParameter::standard("count", AvailableCommandsPacket::ARG_TYPE_INT);
+		$optionalDirection = self::parameter("direction", new FacingCommandFlag("direction"), true);
+		$optionalCount = CommandParameter::standard("count", AvailableCommandsPacket::ARG_TYPE_INT, 0, true);
+		$positionals = [[$direction, $optionalCount], [$count, $optionalDirection]];
+		if ($vertical) {
+			$positionals[] = [CommandParameter::enum("action", new CommandHardEnum("EasyEditExtendAction", ["vertical", "vert"]), 0)];
+		}
+		return self::withPositionals($positionals, $flags);
+	}
+
 	private static function parameter(string $name, CommandFlag $flag, bool $optional): CommandParameter
 	{
 		if ($flag instanceof FacingCommandFlag) {

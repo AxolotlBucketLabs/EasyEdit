@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\command\defaults\selection;
 
 use Generator;
+use platz1de\EasyEdit\command\CommandCompletion;
 use platz1de\EasyEdit\command\EasyEditCommand;
 use platz1de\EasyEdit\command\flags\CommandFlag;
 use platz1de\EasyEdit\command\flags\CommandFlagCollection;
@@ -15,6 +16,12 @@ use platz1de\EasyEdit\utils\ArgumentParser;
 
 class MoveCommand extends EasyEditCommand
 {
+	/** @return \pocketmine\network\mcpe\protocol\types\command\CommandOverload[] */
+	public function getCompletionOverloads(Session $session): array
+	{
+		return CommandCompletion::directional($this->getKnownFlags($session));
+	}
+
 	public function __construct()
 	{
 		parent::__construct("/move", [KnownPermissions::PERMISSION_EDIT]);

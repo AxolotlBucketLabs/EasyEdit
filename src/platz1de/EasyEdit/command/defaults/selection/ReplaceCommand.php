@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\command\defaults\selection;
 
 use Generator;
+use platz1de\EasyEdit\command\CommandCompletion;
 use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\command\flags\BlockCommandFlag;
 use platz1de\EasyEdit\command\flags\CommandFlagCollection;
@@ -12,9 +13,20 @@ use platz1de\EasyEdit\pattern\logic\relation\BlockPattern;
 use platz1de\EasyEdit\pattern\Pattern;
 use platz1de\EasyEdit\session\Session;
 use platz1de\EasyEdit\world\HeightMapCache;
+use pocketmine\network\mcpe\protocol\AvailableCommandsPacket;
+use pocketmine\network\mcpe\protocol\types\command\CommandParameter;
 
 class ReplaceCommand extends AliasedPatternCommand
 {
+	/** @return \pocketmine\network\mcpe\protocol\types\command\CommandOverload[] */
+	public function getCompletionOverloads(Session $session): array
+	{
+		return CommandCompletion::withPositionals([
+			[CommandParameter::standard("block", AvailableCommandsPacket::ARG_TYPE_STRING), CommandParameter::standard("pattern", AvailableCommandsPacket::ARG_TYPE_STRING)],
+			[CommandParameter::standard("pattern", AvailableCommandsPacket::ARG_TYPE_STRING)]
+		], $this->getKnownFlags($session));
+	}
+
 	public function __construct()
 	{
 		parent::__construct("/replace");
