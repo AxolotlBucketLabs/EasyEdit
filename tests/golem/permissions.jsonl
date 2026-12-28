@@ -1,0 +1,13 @@
+{"op":"spawn","args":{"name":"EasyPermit"}}
+{"op":"wait","args":{"ticks":100}}
+{"op":"script","args":{"file":"easyedit-permissions.php","params":{"action":"setup"}}}
+{"op":"chat","player":"EasyPermit","args":{"message":"//pos1 256 200 256"}}
+{"op":"wait","args":{"ticks":20}}
+{"op":"script","args":{"file":"easyedit-permissions.php","params":{"action":"select-denied"}}}
+{"op":"chat","player":"EasyPermit","args":{"message":"//set stone"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-permissions.php","params":{"action":"edit-denied"}}}
+{"op":"op","player":"EasyPermit"}
+{"op":"chat","player":"EasyPermit","args":{"message":"//set stone"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-permissions.php","params":{"action":"edit-allowed"}}}
