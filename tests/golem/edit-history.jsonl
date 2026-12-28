@@ -1,5 +1,7 @@
 {"op":"spawn","args":{"name":"EasyTest"}}
 {"op":"op","player":"EasyTest"}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-block.php","params":{"action":"setup"}}}
 {"op":"script","args":{"file":"easyedit-completion.php","params":{}}}
 {"op":"chat","player":"EasyTest","args":{"message":"//pos1 256 90 256"}}
 {"op":"chat","player":"EasyTest","args":{"message":"//pos2 257 90 257"}}
