@@ -74,4 +74,6 @@ Mỗi thay đổi độc lập được commit trên `main` local. Các thay đ�
 
 Đặt `AXOLOTL_PM_DIR` trỏ tới checkout server 5.53.0 có `vendor/` được cài bằng Composer. Chạy PHPStan bằng `php "$AXOLOTL_PM_DIR/vendor/bin/phpstan.phar" analyse -c phpstan.neon` và các test trong `tests/*.php`. Workflow `quality.yml` chạy cùng các test trên PHP 8.4. `tests/fixtures/ChunkPersistenceProbe` chỉ được chạy trên server và world dùng riêng cho kiểm thử vì nó sửa block và dừng server.
 
+Đã kiểm tra trên PHP 8.4.28 và Axolotl-PM 5.53.0. PHPStan `max` không báo lỗi, 329 tệp PHP qua kiểm tra cú pháp và 7 test CLI qua. DevTools 4.3.0 kiểm tra cấu trúc và build PHAR thành công. Các tệp nguồn và metadata được đối chiếu với PHAR. Golem chạy set, undo, redo, gợi ý lệnh và iteminfo trên PHAR với `download-data: false`. Server thoát mã 0. Probe riêng xác nhận lưu và tải lại chunk.
+
 Các test hiện có xác nhận từng phần của luồng. Các mục chưa đánh dấu vẫn cần kiểm thử hoặc thiết kế như ghi ở từng mốc. Kết quả hiển thị trên client, plugin bên thứ ba và toàn bộ lịch sử undo chưa được xác nhận đầy đủ.
