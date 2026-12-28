@@ -1,0 +1,12 @@
+{"op":"spawn","args":{"name":"EasyBrush"}}
+{"op":"op","player":"EasyBrush"}
+{"op":"wait","args":{"ticks":100}}
+{"op":"script","args":{"file":"easyedit-brush-undo.php","params":{"action":"setup"}}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-brush-undo.php","params":{"action":"changed"}}}
+{"op":"chat","player":"EasyBrush","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-brush-undo.php","params":{"action":"undone"}}}
+{"op":"chat","player":"EasyBrush","args":{"message":"//redo"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-brush-undo.php","params":{"action":"redone"}}}
