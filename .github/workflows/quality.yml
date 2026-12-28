@@ -36,6 +36,6 @@ jobs:
           AXOLOTL_PM_DIR: ${{ github.workspace }}/.axolotl-pm
         run: |
           php "$AXOLOTL_PM_DIR/vendor/bin/phpstan.phar" analyse -c phpstan.neon --no-progress
-          for test in conversion-data item-conversion command-completion positional-completion task-result-promise worker-block-registry worker-chunk-output offline-repo-version repo-manifest repo-source pattern-weights empty-chunk copy-exclusion chunk-bounds chunk-range input-validation shape-boundaries clipboard-transform biome-history language-keys polygon-selection block-mask; do
+          for test in conversion-data item-conversion command-completion positional-completion task-result-promise worker-block-registry worker-chunk-output offline-repo-version repo-manifest pattern-weights empty-chunk copy-exclusion chunk-bounds chunk-range input-validation shape-boundaries clipboard-transform biome-history language-keys polygon-selection block-mask; do
             php "tests/$test.php"
           done

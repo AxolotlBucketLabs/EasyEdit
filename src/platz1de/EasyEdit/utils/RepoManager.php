@@ -15,17 +15,8 @@ class RepoManager
 	private static array $files = [];
 	private static int $version = 0;
 
-	/** Map the former default to the current branch without changing custom sources. */
-	public static function normalizeSource(string $repo): string
-	{
-		return $repo === "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/dataRepo.json"
-			? "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/dataRepo.json"
-			: $repo;
-	}
-
 	public static function init(string $repo): void
 	{
-		$repo = self::normalizeSource($repo);
 		self::$files = [];
 		$bundled = self::getJson("dataRepo", 4);
 		$current = BlockStateData::current("dummy", [])->getVersionAsString();
