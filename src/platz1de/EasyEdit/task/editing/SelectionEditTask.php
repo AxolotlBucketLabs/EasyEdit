@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\task\editing;
 
 use platz1de\EasyEdit\EasyEdit;
+use platz1de\EasyEdit\pattern\BlockMask;
 use platz1de\EasyEdit\command\exception\WrongSelectionTypeException;
 use platz1de\EasyEdit\selection\PolygonSelection;
 use platz1de\EasyEdit\result\EditTaskResult;
@@ -23,6 +24,12 @@ abstract class SelectionEditTask extends ExecutableTask implements ChunkedTask
 	protected SelectionContext $context;
 	protected BlockListSelection $undo;
 	protected EditTaskHandler $handler;
+	protected ?BlockMask $mask = null;
+
+	public function setSessionMask(BlockMask $mask): void
+	{
+		$this->mask = $mask;
+	}
 
 	/**
 	 * @param SelectionIdentifier   $selection
@@ -46,7 +53,7 @@ abstract class SelectionEditTask extends ExecutableTask implements ChunkedTask
 		$handler = $this->getChunkHandler();
 		EasyEdit::getEnv()->initChunkHandler($handler);
 		$this->undo = $this->createUndoBlockList();
-		$this->handler = new EditTaskHandler($this->getTargetWorld(), $this->undo);
+		$this->handler = new EditTaskHandler($this->getTargetWorld(), $this->undo, $this->mask);
 		EasyEdit::getEnv()->executeChunkedTask($this, $handler, $this->handler, $this->sortChunks($this->getSelection()->getNeededChunks()));
 
 		EditThread::getInstance()->debug("Task " . $this->getTaskName() . ":" . $this->getTaskId() . " was executed successful, changing " . $this->handler->getChangedBlockCount() . " blocks (" . $this->handler->getReadBlockCount() . " read, " . $this->handler->getWrittenBlockCount() . " written)");
@@ -87,12 +94,17 @@ abstract class SelectionEditTask extends ExecutableTask implements ChunkedTask
 	{
 		$stream->putString(SelectionSerializer::fastSerialize($this->selection));
 		$stream->putString($this->context->fastSerialize());
+		$stream->putBool($this->mask !== null);
+		if ($this->mask !== null) {
+			$stream->putString($this->mask->serialize());
+		}
 	}
 
 	public function parseData(ExtendedBinaryStream $stream): void
 	{
 		$this->selection = SelectionSerializer::fastDeserialize($stream->getString());
 		$this->context = SelectionContext::fastDeserialize($stream->getString());
+		$this->mask = $stream->getBool() ? BlockMask::deserialize($stream->getString()) : null;
 	}
 
 	/**

@@ -59,7 +59,11 @@ class CutTask extends SelectionEditTask
 		$oz = $result->getWorldOffset()->z;
 
 		yield from $this->getSelection()->asShapeConstructors(function (int $x, int $y, int $z) use ($id, $handler, $result, $ox, $oy, $oz): void {
-			$result->addBlock($x - $ox, $y - $oy, $z - $oz, $handler->getBlock($x, $y, $z));
+			$block = $handler->getBlock($x, $y, $z);
+			if ($this->mask !== null && !$this->mask->matches($block)) {
+				return;
+			}
+			$result->addBlock($x - $ox, $y - $oy, $z - $oz, $block);
 			$result->addTile(TileUtils::offsetCompound($handler->getTile($x, $y, $z), -$ox, -$oy, -$oz));
 			$handler->changeBlock($x, $y, $z, $id);
 		}, $this->context);

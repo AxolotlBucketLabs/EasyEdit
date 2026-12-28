@@ -68,7 +68,7 @@ class CopyTask extends SelectionEditTask
 		$oz = $result->getWorldOffset()->z;
 		yield from $this->getSelection()->asShapeConstructors(function (int $x, int $y, int $z) use ($ox, $oy, $oz, $handler, $result): void {
 			$block = $handler->getBlock($x, $y, $z);
-			if ($this->exclude?->equals($block) === true) {
+			if ($this->exclude?->equals($block) === true || $this->mask !== null && !$this->mask->matches($block)) {
 				return;
 			}
 			$result->addBlock($x - $ox, $y - $oy, $z - $oz, $block);

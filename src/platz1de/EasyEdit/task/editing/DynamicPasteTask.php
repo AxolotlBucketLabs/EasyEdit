@@ -17,6 +17,7 @@ use platz1de\EasyEdit\utils\TileUtils;
 use platz1de\EasyEdit\world\HeightMapCache;
 use pocketmine\block\Block;
 use pocketmine\block\BlockTypeIds;
+use pocketmine\block\tile\Tile;
 
 class DynamicPasteTask extends SelectionEditTask
 {
@@ -75,39 +76,42 @@ class DynamicPasteTask extends SelectionEditTask
 		$ox = $place->x;
 		$oy = $place->y;
 		$oz = $place->z;
-		$ignore = HeightMapCache::getIgnore();
-		yield from match ($this->mode) {
-			self::MODE_REPLACE_ALL => $selection->asShapeConstructors(function (int $x, int $y, int $z) use ($ox, $oy, $oz, $handler, $selection): void {
-				$block = $selection->getIterator()->getBlock($x - $ox, $y - $oy, $z - $oz);
-				if ($block !== 0) {
-					$handler->changeBlock($x, $y, $z, $block);
-				}
-			}, $this->context),
-			self::MODE_REPLACE_AIR => $selection->asShapeConstructors(function (int $x, int $y, int $z) use ($ox, $oy, $oz, $ignore, $handler, $selection): void {
-				$block = $selection->getIterator()->getBlock($x - $ox, $y - $oy, $z - $oz);
-				if ($block !== 0 && $block >> Block::INTERNAL_STATE_DATA_BITS !== BlockTypeIds::AIR && in_array($handler->getBlock($x, $y, $z) >> Block::INTERNAL_STATE_DATA_BITS, $ignore, true)) {
-					$handler->changeBlock($x, $y, $z, $block);
-				}
-			}, $this->context),
-			self::MODE_ONLY_SOLID => $selection->asShapeConstructors(function (int $x, int $y, int $z) use ($ox, $oy, $oz, $ignore, $handler, $selection): void {
-				$block = $selection->getIterator()->getBlock($x - $ox, $y - $oy, $z - $oz);
-				if ($block !== 0 && (!in_array($block >> Block::INTERNAL_STATE_DATA_BITS, $ignore, true) || ($block >> Block::INTERNAL_STATE_DATA_BITS !== BlockTypeIds::AIR && $handler->getBlock($x, $y, $z) >> Block::INTERNAL_STATE_DATA_BITS === BlockTypeIds::AIR))) {
-					$handler->changeBlock($x, $y, $z, $block);
-				}
-			}, $this->context),
-			self::MODE_REPLACE_SOLID => $selection->asShapeConstructors(function (int $x, int $y, int $z) use ($ox, $oy, $oz, $ignore, $handler, $selection): void {
-				$block = $selection->getIterator()->getBlock($x - $ox, $y - $oy, $z - $oz);
-				if ($block !== 0 && !in_array($block >> Block::INTERNAL_STATE_DATA_BITS, $ignore, true) && !in_array($handler->getBlock($x, $y, $z) >> Block::INTERNAL_STATE_DATA_BITS, $ignore, true)) {
-					$handler->changeBlock($x, $y, $z, $block);
-				}
-			}, $this->context),
-			default => throw new InvalidArgumentException("Invalid mode $this->mode"),
-		};
+		yield from $selection->asShapeConstructors(function (int $x, int $y, int $z) use ($ox, $oy, $oz, $handler, $selection): void {
+			$block = $selection->getIterator()->getBlock($x - $ox, $y - $oy, $z - $oz);
+			if ($this->canPaste($block, $handler, $x, $y, $z)) {
+				$handler->changeBlock($x, $y, $z, $block);
+			}
+		}, $this->context);
 		yield new RawShapeConstructor(function (int $chunk) use ($ox, $oy, $oz, $handler, $selection): void {
 			foreach ($selection->getOffsetTiles($chunk) as $tile) {
-				$handler->addTile(TileUtils::offsetCompound($tile, $ox, $oy, $oz));
+				$x = $tile->getInt(Tile::TAG_X);
+				$y = $tile->getInt(Tile::TAG_Y);
+				$z = $tile->getInt(Tile::TAG_Z);
+				$block = $selection->getIterator()->getBlock($x, $y, $z);
+				if ($this->canPaste($block, $handler, $x + $ox, $y + $oy, $z + $oz)) {
+					$handler->addTile(TileUtils::offsetCompound($tile, $ox, $oy, $oz));
+				}
 			}
 		}, false);
+	}
+
+	private function canPaste(int $block, EditTaskHandler $handler, int $x, int $y, int $z): bool
+	{
+		if ($block === 0) {
+			return false;
+		}
+		if ($this->mode === self::MODE_REPLACE_ALL) {
+			return true;
+		}
+		$ignore = HeightMapCache::getIgnore();
+		$source = $block >> Block::INTERNAL_STATE_DATA_BITS;
+		$destination = $handler->getBlock($x, $y, $z) >> Block::INTERNAL_STATE_DATA_BITS;
+		return match ($this->mode) {
+			self::MODE_REPLACE_AIR => $source !== BlockTypeIds::AIR && in_array($destination, $ignore, true),
+			self::MODE_ONLY_SOLID => !in_array($source, $ignore, true) || $source !== BlockTypeIds::AIR && $destination === BlockTypeIds::AIR,
+			self::MODE_REPLACE_SOLID => !in_array($source, $ignore, true) && !in_array($destination, $ignore, true),
+			default => throw new InvalidArgumentException("Invalid mode $this->mode"),
+		};
 	}
 
 	/**

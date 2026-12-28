@@ -4,10 +4,12 @@ namespace platz1de\EasyEdit\session;
 
 use BadMethodCallException;
 use platz1de\EasyEdit\command\exception\NoClipboardException;
+use platz1de\EasyEdit\command\exception\MaskUnsupportedException;
 use platz1de\EasyEdit\command\exception\NoSelectionException;
 use platz1de\EasyEdit\command\exception\WrongSelectionTypeException;
 use platz1de\EasyEdit\handler\EditHandler;
 use platz1de\EasyEdit\math\BlockVector;
+use platz1de\EasyEdit\pattern\BlockMask;
 use platz1de\EasyEdit\result\EditTaskResult;
 use platz1de\EasyEdit\result\TaskResult;
 use platz1de\EasyEdit\result\TaskResultPromise;
@@ -17,6 +19,13 @@ use platz1de\EasyEdit\selection\identifier\BlockListSelectionIdentifier;
 use platz1de\EasyEdit\selection\identifier\StoredSelectionIdentifier;
 use platz1de\EasyEdit\selection\Selection;
 use platz1de\EasyEdit\task\editing\StaticPasteTask;
+use platz1de\EasyEdit\task\editing\SelectionEditTask;
+use platz1de\EasyEdit\task\editing\SetTask;
+use platz1de\EasyEdit\task\editing\CopyTask;
+use platz1de\EasyEdit\task\editing\CutTask;
+use platz1de\EasyEdit\task\editing\DynamicPasteTask;
+use platz1de\EasyEdit\task\editing\BiomeTask;
+use platz1de\EasyEdit\task\expanding\ExpandingTask;
 use platz1de\EasyEdit\task\ExecutableTask;
 use platz1de\EasyEdit\thread\input\task\CleanStorageTask;
 use platz1de\EasyEdit\utils\ConfigManager;
@@ -46,6 +55,8 @@ class Session
 	private StoredSelectionIdentifier $clipboard;
 	private Selection $selection;
 	private string $selectionMode = "cuboid";
+	private ?BlockMask $mask = null;
+	private string $maskDescription = "";
 	private int $highlight = -1;
 
 	public function __construct(private SessionIdentifier $id)
@@ -89,10 +100,21 @@ class Session
 	/**
 	 * @template T of TaskResult
 	 * @param ExecutableTask<T> $task
+	 * @param bool $applyMask Whether to apply the session mask to a world edit
 	 * @return TaskResultPromise<T>
 	 */
-	public function runTask(ExecutableTask $task): TaskResultPromise
+	public function runTask(ExecutableTask $task, bool $applyMask = true): TaskResultPromise
 	{
+		if ($applyMask && $this->mask !== null && $task instanceof ExpandingTask) {
+			throw new MaskUnsupportedException();
+		}
+		if ($applyMask && $this->mask !== null && $task instanceof SelectionEditTask) {
+			if (!$task instanceof SetTask && !$task instanceof CopyTask && !$task instanceof CutTask
+				&& !$task instanceof DynamicPasteTask && !$task instanceof BiomeTask) {
+				throw new MaskUnsupportedException();
+			}
+			$task->setSessionMask($this->mask);
+		}
 		EditHandler::affiliateTask($this, $task->getTaskId());
 		return $task->storeSelections()->writeInPlace()->run()
 			->onCancel(function (SessionIdentifier $reason) {
@@ -187,7 +209,7 @@ class Session
 	public function undoStep(Session $executor): void
 	{
 		if ($this->canUndo()) {
-			$executor->runTask(new StaticPasteTask($this->past->shift()->markForDeletion()))
+			$executor->runTask(new StaticPasteTask($this->past->shift()->markForDeletion()), false)
 				->onSuccess(function (EditTaskResult $result): void {
 					$this->sendMessage("blocks-pasted", ["{time}" => $result->getFormattedTime(), "{changed}" => MixedUtils::humanReadable($result->getAffected())]);
 				})
@@ -201,7 +223,7 @@ class Session
 	public function redoStep(Session $executor): void
 	{
 		if ($this->canRedo()) {
-			$executor->runTask(new StaticPasteTask($this->future->shift()->markForDeletion()))
+			$executor->runTask(new StaticPasteTask($this->future->shift()->markForDeletion()), false)
 				->onSuccess(function (EditTaskResult $result): void {
 					$this->sendMessage("blocks-pasted", ["{time}" => $result->getFormattedTime(), "{changed}" => MixedUtils::humanReadable($result->getAffected())]);
 				})
@@ -218,6 +240,17 @@ class Session
 			throw new NoClipboardException();
 		}
 		return $this->clipboard;
+	}
+
+	public function setMask(?BlockMask $mask, string $description = ""): void
+	{
+		$this->mask = $mask;
+		$this->maskDescription = $description;
+	}
+
+	public function getMaskDescription(): string
+	{
+		return $this->maskDescription;
 	}
 
 	/**

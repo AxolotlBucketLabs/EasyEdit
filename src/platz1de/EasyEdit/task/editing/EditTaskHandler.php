@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\task\editing;
 
 use platz1de\EasyEdit\EasyEdit;
+use platz1de\EasyEdit\pattern\BlockMask;
 use platz1de\EasyEdit\selection\BlockListSelection;
 use platz1de\EasyEdit\thread\EditThread;
 use platz1de\EasyEdit\thread\output\ResultingChunkData;
@@ -26,7 +27,7 @@ class EditTaskHandler
 	/**
 	 * @param BlockListSelection $changes Saves made changes, used for undoing
 	 */
-	public function __construct(string $world, protected BlockListSelection $changes)
+	public function __construct(string $world, protected BlockListSelection $changes, private ?BlockMask $mask = null)
 	{
 		//TODO: Never use changes as result (eg. copy)
 		$this->origin = new ChunkController(new ReferencedChunkManager($world));
@@ -144,6 +145,9 @@ class EditTaskHandler
 
 	public function changeBiome(int $x, int $y, int $z, int $biome): void
 	{
+		if ($this->mask !== null && !$this->mask->matches($this->origin->getBlock($x, $y, $z))) {
+			return;
+		}
 		$this->origin->moveTo($x, $y, $z);
 		$old = $this->origin->currentChunk->getChunk()->getBiomeId($x & 15, $y, $z & 15);
 		if ($old === $biome) {
@@ -177,6 +181,9 @@ class EditTaskHandler
 	 */
 	public function changeBlock(int $x, int $y, int $z, int $block, bool $overwrite = true): void
 	{
+		if ($this->mask !== null && !$this->mask->matches($this->origin->getBlock($x, $y, $z))) {
+			return;
+		}
 		$this->changes->addBlock($x, $y, $z, $this->origin->getBlock($x, $y, $z), $overwrite);
 		$this->changes->addTile($this->origin->getTile($x, $y, $z));
 
@@ -205,6 +212,9 @@ class EditTaskHandler
 	public function addTile(?CompoundTag $tile): void
 	{
 		if ($tile !== null) {
+			if ($this->mask !== null && !$this->mask->matches($this->origin->getBlock($tile->getInt(Tile::TAG_X), $tile->getInt(Tile::TAG_Y), $tile->getInt(Tile::TAG_Z)))) {
+				return;
+			}
 			$this->result->setTile($tile->getInt(Tile::TAG_X), $tile->getInt(Tile::TAG_Y), $tile->getInt(Tile::TAG_Z), $tile);
 		}
 	}

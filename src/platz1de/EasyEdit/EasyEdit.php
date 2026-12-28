@@ -32,6 +32,7 @@ use platz1de\EasyEdit\command\defaults\selection\OverlayCommand;
 use platz1de\EasyEdit\command\defaults\selection\ReplaceCommand;
 use platz1de\EasyEdit\command\defaults\selection\SetCommand;
 use platz1de\EasyEdit\command\defaults\selection\SelectionModeCommand;
+use platz1de\EasyEdit\command\defaults\selection\MaskCommand;
 use platz1de\EasyEdit\command\defaults\selection\SizeCommand;
 use platz1de\EasyEdit\command\defaults\selection\SmoothCommand;
 use platz1de\EasyEdit\command\defaults\selection\StackCommand;
@@ -97,6 +98,7 @@ class EasyEdit extends PluginBase
 			new GenericPositionCommand(1, true),
 			new GenericPositionCommand(2, true),
 			new SelectionModeCommand(),
+			new MaskCommand(),
 			new DeselectCommand(),
 			new ExtendCommand(),
 			new SetCommand(),
