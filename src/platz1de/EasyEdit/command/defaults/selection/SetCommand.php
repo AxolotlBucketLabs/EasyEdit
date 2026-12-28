@@ -15,9 +15,10 @@ class SetCommand extends EasyEditCommand
 {
 	use FlagArgumentParser;
 
-	public function __construct()
+	/** @param string[] $aliases */
+	public function __construct(string $name = "/set", array $aliases = [])
 	{
-		parent::__construct("/set", [KnownPermissions::PERMISSION_EDIT]);
+		parent::__construct($name, [KnownPermissions::PERMISSION_EDIT], $aliases);
 		$this->flagOrder = ["pattern" => true];
 	}
 

@@ -296,3 +296,10 @@ generation-unavailable: "Тут генерація недоступна. Пер�
 command-schem-description: "Керувати іменованими схемами"
 command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
 schematic-list: "Схеми: {names}"
+
+command-draw-description: "Налаштувати малювання блоком у руці"
+command-draw-usage: "//draw <cube|sphere|cylinder|hcube|hsphere|hcylinder|on|off> [radius] [true|false]"
+draw-updated: "Налаштування малювання оновлено."
+draw-no-block: "Візьміть блок у руку для малювання."
+command-flood-description: "Заповнити з’єднані блоки"
+command-flood-usage: "//flood [block] [direction]"

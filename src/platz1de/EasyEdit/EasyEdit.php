@@ -4,9 +4,10 @@ namespace platz1de\EasyEdit;
 
 use platz1de\EasyEdit\command\CommandManager;
 use platz1de\EasyEdit\command\defaults\brush\BrushCommand;
+use platz1de\EasyEdit\command\defaults\brush\DrawCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\CopyCommand;
-use platz1de\EasyEdit\command\defaults\clipboard\SchematicCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\ClearClipboardCommand;
+use platz1de\EasyEdit\command\defaults\clipboard\SchematicCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\FlipCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\LoadSchematicCommand;
 use platz1de\EasyEdit\command\defaults\clipboard\PasteCommand;
@@ -108,7 +109,7 @@ class EasyEdit extends PluginBase
 			new MaskCommand(),
 			new DeselectCommand(),
 			new ExtendCommand(),
-			new SetCommand(),
+			new SetCommand("/set", ConfigManager::builderToolsCompatibility() ? ["/change"] : []),
 			new ReplaceCommand(),
 			new OverlayCommand(),
 			new NaturalizeCommand(),
@@ -162,7 +163,8 @@ class EasyEdit extends PluginBase
 			new HelpCommand(),
 			...(ConfigManager::builderToolsCompatibility() ? [new HelpCommand(true)] : []),
 			new BrushCommand(),
-			new FillCommand(),
+			...(ConfigManager::builderToolsCompatibility() ? [new DrawCommand()] : []),
+			...(ConfigManager::builderToolsCompatibility() ? [new SetCommand("/fill"), new FillCommand("/flood")] : [new FillCommand()]),
 			new DrainCommand(),
 			new LineCommand(),
 			new BlockInfoCommand(),

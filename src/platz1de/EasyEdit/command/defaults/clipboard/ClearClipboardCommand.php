@@ -10,12 +10,13 @@ use platz1de\EasyEdit\command\flags\CommandFlag;
 use platz1de\EasyEdit\command\flags\CommandFlagCollection;
 use platz1de\EasyEdit\command\KnownPermissions;
 use platz1de\EasyEdit\session\Session;
+use platz1de\EasyEdit\utils\ConfigManager;
 
 class ClearClipboardCommand extends EasyEditCommand
 {
 	public function __construct()
 	{
-		parent::__construct("/clearclipboard", [KnownPermissions::PERMISSION_CLIPBOARD]);
+		parent::__construct("/clearclipboard", [KnownPermissions::PERMISSION_CLIPBOARD], ConfigManager::builderToolsCompatibility() ? ["/cc"] : []);
 	}
 
 	public function process(Session $session, CommandFlagCollection $flags): void

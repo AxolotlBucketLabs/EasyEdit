@@ -296,3 +296,10 @@ generation-unavailable: "Generation is unavailable here. Check loaded chunks, wo
 command-schem-description: "Manage named schematics"
 command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
 schematic-list: "Schematics: {names}"
+
+command-draw-description: "Configure drawing with the held block"
+command-draw-usage: "//draw <cube|sphere|cylinder|hcube|hsphere|hcylinder|on|off> [radius] [true|false]"
+draw-updated: "Draw settings updated."
+draw-no-block: "Hold a block to draw."
+command-flood-description: "Fill connected blocks"
+command-flood-usage: "//flood [block] [direction]"

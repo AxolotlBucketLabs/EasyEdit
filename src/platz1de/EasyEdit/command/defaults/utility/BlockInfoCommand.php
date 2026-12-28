@@ -8,6 +8,7 @@ use platz1de\EasyEdit\command\flags\CommandFlag;
 use platz1de\EasyEdit\command\flags\CommandFlagCollection;
 use platz1de\EasyEdit\command\KnownPermissions;
 use platz1de\EasyEdit\session\Session;
+use platz1de\EasyEdit\utils\ConfigManager;
 use pocketmine\item\VanillaItems;
 use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\utils\TextFormat;
@@ -16,7 +17,7 @@ class BlockInfoCommand extends EasyEditCommand
 {
 	public function __construct()
 	{
-		parent::__construct("/blockinfo", [KnownPermissions::PERMISSION_UTIL], ["/bi"]);
+		parent::__construct("/blockinfo", [KnownPermissions::PERMISSION_UTIL], ConfigManager::builderToolsCompatibility() ? ["/bi", "/debug"] : ["/bi"]);
 	}
 
 	/**

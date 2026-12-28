@@ -296,3 +296,10 @@ generation-unavailable: "Không thể tạo ở đây. Hãy kiểm tra chunk đ�
 command-schem-description: "Quản lý bản thiết kế có tên"
 command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
 schematic-list: "Bản thiết kế: {names}"
+
+command-draw-description: "Cấu hình vẽ bằng khối đang cầm"
+command-draw-usage: "//draw <cube|sphere|cylinder|hcube|hsphere|hcylinder|on|off> [radius] [true|false]"
+draw-updated: "Đã cập nhật cài đặt vẽ."
+draw-no-block: "Hãy cầm một khối để vẽ."
+command-flood-description: "Lấp các khối liền nhau"
+command-flood-usage: "//flood [block] [direction]"

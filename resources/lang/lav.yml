@@ -243,3 +243,10 @@ generation-unavailable: "Šeit ģenerēšana nav pieejama. Pārbaudiet ielādēt
 command-schem-description: "Pārvaldīt nosauktās shēmas"
 command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
 schematic-list: "Shēmas: {names}"
+
+command-draw-description: "Iestatīt zīmēšanu ar rokā turēto bloku"
+command-draw-usage: "//draw <cube|sphere|cylinder|hcube|hsphere|hcylinder|on|off> [radius] [true|false]"
+draw-updated: "Zīmēšanas iestatījumi atjaunināti."
+draw-no-block: "Lai zīmētu, turiet bloku rokā."
+command-flood-description: "Aizpildīt savienotos blokus"
+command-flood-usage: "//flood [block] [direction]"

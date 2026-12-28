@@ -243,3 +243,10 @@ generation-unavailable: "Genereren is hier niet mogelijk. Controleer geladen chu
 command-schem-description: "Beheer benoemde schema’s"
 command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
 schematic-list: "Schema’s: {names}"
+
+command-draw-description: "Tekenen met het vastgehouden blok instellen"
+command-draw-usage: "//draw <cube|sphere|cylinder|hcube|hsphere|hcylinder|on|off> [radius] [true|false]"
+draw-updated: "Tekeninstellingen bijgewerkt."
+draw-no-block: "Houd een blok vast om te tekenen."
+command-flood-description: "Verbonden blokken vullen"
+command-flood-usage: "//flood [block] [direction]"

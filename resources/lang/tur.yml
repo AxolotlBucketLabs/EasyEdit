@@ -243,3 +243,10 @@ generation-unavailable: "Burada üretim yapılamıyor. Yüklü parçaları, dün
 command-schem-description: "Adlandırılmış şemaları yönet"
 command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
 schematic-list: "Şemalar: {names}"
+
+command-draw-description: "Eldeki blokla çizimi ayarla"
+command-draw-usage: "//draw <cube|sphere|cylinder|hcube|hsphere|hcylinder|on|off> [radius] [true|false]"
+draw-updated: "Çizim ayarları güncellendi."
+draw-no-block: "Çizmek için elinde bir blok tut."
+command-flood-description: "Bağlı blokları doldur"
+command-flood-usage: "//flood [block] [direction]"

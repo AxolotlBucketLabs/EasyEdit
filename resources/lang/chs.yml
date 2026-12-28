@@ -243,3 +243,10 @@ generation-unavailable: "无法在此生成。请检查区块是否已加载、�
 command-schem-description: "管理命名结构文件"
 command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
 schematic-list: "结构文件：{names}"
+
+command-draw-description: "设置使用手持方块绘制"
+command-draw-usage: "//draw <cube|sphere|cylinder|hcube|hsphere|hcylinder|on|off> [radius] [true|false]"
+draw-updated: "绘制设置已更新。"
+draw-no-block: "请手持方块进行绘制。"
+command-flood-description: "填充相连方块"
+command-flood-usage: "//flood [block] [direction]"

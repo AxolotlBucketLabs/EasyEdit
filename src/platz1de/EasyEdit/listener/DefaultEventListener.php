@@ -77,6 +77,16 @@ class DefaultEventListener implements Listener
 			if ($canEdit) {
 				self::$cooldown[$event->getPlayer()->getUniqueId()->getBytes()] = microtime(true) + ConfigManager::getToolCooldown();
 			}
+			$player = $event->getPlayer();
+			$session = SessionManager::get($player);
+			$draw = $session->getDrawSettings();
+			if ($draw !== null && $player->hasPermission(KnownPermissions::PERMISSION_BRUSH) && $player->hasPermission(KnownPermissions::PERMISSION_EDIT)) {
+				$event->cancel();
+				if ($canEdit) {
+					$draw->draw($session, $event->getBlock()->getPosition());
+				}
+				return;
+			}
 
 			$item = $event->getItem();
 			if ($item instanceof TieredTool && $item->getTier() === ToolTier::WOOD() && $event->getPlayer()->isCreative()) {
@@ -101,13 +111,26 @@ class DefaultEventListener implements Listener
 	public function onUse(PlayerItemUseEvent $event): void
 	{
 		try {
-			$block = $event->getPlayer()->getTargetBlock(self::CREATIVE_REACH, [BlockTypeIds::WATER => true, BlockTypeIds::LAVA => true, BlockTypeIds::AIR => true]);
+			$drawEnabled = SessionManager::get($event->getPlayer())->getDrawSettings() !== null;
+			$block = $event->getPlayer()->getTargetBlock($drawEnabled ? 100 : self::CREATIVE_REACH, [BlockTypeIds::WATER => true, BlockTypeIds::LAVA => true, BlockTypeIds::AIR => true]);
 		} catch (Throwable) {
 			//No idea why this is crashing for some users, probably caused by weird binaries / plugins
 			EasyEdit::getInstance()->getLogger()->warning("Player " . $event->getPlayer()->getName() . " has thrown an exception while trying to get a target block");
 			return;
 		}
 		$item = $event->getItem();
+		$player = $event->getPlayer();
+		$session = SessionManager::get($player);
+		$draw = $session->getDrawSettings();
+		if ($draw !== null && $block instanceof Block && $player->hasPermission(KnownPermissions::PERMISSION_BRUSH) && $player->hasPermission(KnownPermissions::PERMISSION_EDIT)) {
+			$event->cancel();
+			$key = $player->getUniqueId()->getBytes();
+			if ((self::$cooldown[$key] ?? 0.0) < microtime(true)) {
+				self::$cooldown[$key] = microtime(true) + ConfigManager::getToolCooldown();
+				$draw->draw($session, $block->getPosition());
+			}
+			return;
+		}
 		if ($block === null || in_array($block->getTypeId(), [BlockTypeIds::WATER, BlockTypeIds::LAVA, BlockTypeIds::AIR], true)) {
 			if ($item instanceof TieredTool && $item->getTier() === ToolTier::WOOD() && $event->getPlayer()->isCreative()) {
 				if ($item instanceof Axe && $event->getPlayer()->hasPermission(KnownPermissions::PERMISSION_SELECT)) {

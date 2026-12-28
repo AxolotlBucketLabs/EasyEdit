@@ -243,3 +243,10 @@ generation-unavailable: "Generazione non disponibile qui. Controlla i chunk cari
 command-schem-description: "Gestisci gli schemi con nome"
 command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
 schematic-list: "Schemi: {names}"
+
+command-draw-description: "Configura il disegno con il blocco in mano"
+command-draw-usage: "//draw <cube|sphere|cylinder|hcube|hsphere|hcylinder|on|off> [radius] [true|false]"
+draw-updated: "Impostazioni di disegno aggiornate."
+draw-no-block: "Tieni un blocco per disegnare."
+command-flood-description: "Riempi blocchi collegati"
+command-flood-usage: "//flood [block] [direction]"

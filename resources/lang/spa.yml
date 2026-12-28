@@ -296,3 +296,10 @@ generation-unavailable: "No se puede generar aquí. Revisa los chunks cargados, 
 command-schem-description: "Gestionar esquemas con nombre"
 command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
 schematic-list: "Esquemas: {names}"
+
+command-draw-description: "Configurar el dibujo con el bloque en mano"
+command-draw-usage: "//draw <cube|sphere|cylinder|hcube|hsphere|hcylinder|on|off> [radius] [true|false]"
+draw-updated: "Configuración de dibujo actualizada."
+draw-no-block: "Sostén un bloque para dibujar."
+command-flood-description: "Rellenar bloques conectados"
+command-flood-usage: "//flood [block] [direction]"

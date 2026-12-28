@@ -11,6 +11,7 @@ use platz1de\EasyEdit\command\flags\StringCommandFlag;
 use platz1de\EasyEdit\command\KnownPermissions;
 use platz1de\EasyEdit\session\Session;
 use platz1de\EasyEdit\utils\ArgumentParser;
+use platz1de\EasyEdit\utils\ConfigManager;
 use pocketmine\world\Position;
 
 class GenericPositionCommand extends EasyEditCommand
@@ -19,7 +20,8 @@ class GenericPositionCommand extends EasyEditCommand
 
 	public function __construct(private int $number, private bool $targeted = false)
 	{
-		parent::__construct($targeted ? "/hpos$number" : "/pos$number", [KnownPermissions::PERMISSION_SELECT], $targeted ? [] : ["/$number"]);
+		$aliases = $targeted ? (ConfigManager::builderToolsCompatibility() ? ["/h$number"] : []) : ["/$number"];
+		parent::__construct($targeted ? "/hpos$number" : "/pos$number", [KnownPermissions::PERMISSION_SELECT], $aliases);
 		$this->flagOrder = $targeted ? [] : ["x" => false, "y" => false, "z" => false];
 	}
 

@@ -20,9 +20,9 @@ class FillCommand extends EasyEditCommand
 {
 	use FlagArgumentParser;
 
-	public function __construct()
+	public function __construct(string $name = "/fill")
 	{
-		parent::__construct("/fill", [KnownPermissions::PERMISSION_EDIT, KnownPermissions::PERMISSION_GENERATE]);
+		parent::__construct($name, [KnownPermissions::PERMISSION_EDIT, KnownPermissions::PERMISSION_GENERATE]);
 		$this->flagOrder = ["block" => false, "direction" => false];
 	}
 

@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\session;
 
 use BadMethodCallException;
+use platz1de\EasyEdit\brush\DrawSettings;
 use platz1de\EasyEdit\command\exception\NoClipboardException;
 use platz1de\EasyEdit\command\exception\MaskUnsupportedException;
 use platz1de\EasyEdit\command\exception\NoSelectionException;
@@ -57,6 +58,8 @@ class Session
 	private string $selectionMode = "cuboid";
 	private ?BlockMask $mask = null;
 	private string $maskDescription = "";
+	private ?DrawSettings $drawSettings = null;
+	private bool $drawEnabled = false;
 	private int $highlight = -1;
 
 	public function __construct(private SessionIdentifier $id)
@@ -259,6 +262,26 @@ class Session
 	public function getMaskDescription(): string
 	{
 		return $this->maskDescription;
+	}
+
+	public function setDrawSettings(DrawSettings $settings): void
+	{
+		$this->drawSettings = $settings;
+		$this->drawEnabled = true;
+	}
+
+	public function setDrawEnabled(bool $enabled): bool
+	{
+		if ($enabled && $this->drawSettings === null) {
+			return false;
+		}
+		$this->drawEnabled = $enabled;
+		return true;
+	}
+
+	public function getDrawSettings(): ?DrawSettings
+	{
+		return $this->drawEnabled ? $this->drawSettings : null;
 	}
 
 	/**

@@ -296,3 +296,10 @@ generation-unavailable: "ここでは生成できません。読み込み済み�
 command-schem-description: "名前付きスキーマを管理"
 command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
 schematic-list: "スキーマ: {names}"
+
+command-draw-description: "手に持ったブロックで描画する設定"
+command-draw-usage: "//draw <cube|sphere|cylinder|hcube|hsphere|hcylinder|on|off> [radius] [true|false]"
+draw-updated: "描画設定を更新しました。"
+draw-no-block: "描画するにはブロックを持ってください。"
+command-flood-description: "連続したブロックを埋める"
+command-flood-usage: "//flood [block] [direction]"

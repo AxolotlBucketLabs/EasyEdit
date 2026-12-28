@@ -16,6 +16,7 @@ use platz1de\EasyEdit\pattern\logic\selection\SidesPattern;
 use platz1de\EasyEdit\selection\Cylinder;
 use platz1de\EasyEdit\session\Session;
 use platz1de\EasyEdit\task\editing\SetTask;
+use platz1de\EasyEdit\utils\ConfigManager;
 
 class CylinderCommand extends EasyEditCommand
 {
@@ -23,7 +24,7 @@ class CylinderCommand extends EasyEditCommand
 
 	public function __construct()
 	{
-		parent::__construct("/cylinder", [KnownPermissions::PERMISSION_GENERATE, KnownPermissions::PERMISSION_EDIT], ["/cy"]);
+		parent::__construct("/cylinder", [KnownPermissions::PERMISSION_GENERATE, KnownPermissions::PERMISSION_EDIT], ConfigManager::builderToolsCompatibility() ? ["/cy", "/cyl"] : ["/cy"]);
 		$this->flagOrder = ["radius" => true, "height" => true, "pattern" => true];
 	}
 

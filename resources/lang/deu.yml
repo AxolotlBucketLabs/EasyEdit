@@ -296,3 +296,10 @@ generation-unavailable: "Hier ist keine Generierung möglich. Prüfe geladene Ch
 command-schem-description: "Benannte Schaltpläne verwalten"
 command-schem-usage: "//schem <list|load|unload|create|paste> [name]"
 schematic-list: "Schaltpläne: {names}"
+
+command-draw-description: "Zeichnen mit dem gehaltenen Block einstellen"
+command-draw-usage: "//draw <cube|sphere|cylinder|hcube|hsphere|hcylinder|on|off> [radius] [true|false]"
+draw-updated: "Zeicheneinstellungen aktualisiert."
+draw-no-block: "Halte zum Zeichnen einen Block in der Hand."
+command-flood-description: "Verbundene Blöcke füllen"
+command-flood-usage: "//flood [block] [direction]"

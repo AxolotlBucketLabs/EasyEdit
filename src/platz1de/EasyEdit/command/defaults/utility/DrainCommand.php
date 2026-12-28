@@ -18,6 +18,7 @@ use platz1de\EasyEdit\pattern\block\StaticBlock;
 use platz1de\EasyEdit\pattern\logic\relation\BlockPattern;
 use pocketmine\block\BlockTypeIds;
 use pocketmine\block\VanillaBlocks;
+use platz1de\EasyEdit\utils\ConfigManager;
 
 class DrainCommand extends EasyEditCommand
 {
@@ -32,7 +33,7 @@ class DrainCommand extends EasyEditCommand
 	 */
 	public function process(Session $session, CommandFlagCollection $flags): void
 	{
-		if ($flags->hasFlag("selection")) {
+		if ($flags->hasFlag("selection") || ConfigManager::builderToolsCompatibility() && !$flags->hasFlag("connected")) {
 			$pattern = new BlockPattern(new MaskedBlockGroup([BlockTypeIds::WATER, BlockTypeIds::LAVA]), [StaticBlock::from(VanillaBlocks::AIR())]);
 			$session->runSettingTask(new SetTask($session->getSelection(), $pattern));
 			return;
@@ -46,7 +47,7 @@ class DrainCommand extends EasyEditCommand
 	 */
 	public function getKnownFlags(Session $session): array
 	{
-		return ["selection" => new SingularCommandFlag("selection", [], "s")];
+		return ["selection" => new SingularCommandFlag("selection", [], "s"), "connected" => new SingularCommandFlag("connected", [], "c")];
 	}
 
 	/**
@@ -57,8 +58,8 @@ class DrainCommand extends EasyEditCommand
 	 */
 	public function parseArguments(CommandFlagCollection $flags, Session $session, array $args): Generator
 	{
-		if ($args === ["selection"] && !$flags->hasFlag("selection")) {
-			yield $this->getKnownFlags($session)["selection"];
+		if (count($args) === 1 && in_array($args[0], ["selection", "connected"], true) && !$flags->hasFlag($args[0])) {
+			yield $this->getKnownFlags($session)[$args[0]];
 			return;
 		}
 		if ($args !== []) {
