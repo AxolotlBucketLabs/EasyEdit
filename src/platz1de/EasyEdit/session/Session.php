@@ -260,6 +260,15 @@ class Session
 		$this->selectPos($position, 2);
 	}
 
+	public function selectCuboid(string $world, BlockVector $min, BlockVector $max): void
+	{
+		$this->selection = new Cube($world, $min, $max);
+		$this->updateSelectionHighlight();
+		foreach ([1 => $this->selection->getPos1(), 2 => $this->selection->getPos2()] as $number => $position) {
+			$this->sendMessage("selected-pos$number", ["{x}" => (string) $position->x, "{y}" => (string) $position->y, "{z}" => (string) $position->z]);
+		}
+	}
+
 	/**
 	 * @param Position $position
 	 * @param int      $number

@@ -1,0 +1,6 @@
+{"op":"spawn","args":{"name":"EasyChunk"}}
+{"op":"op","player":"EasyChunk"}
+{"op":"chat","player":"EasyChunk","args":{"message":"//pos1 -1 10 -17"}}
+{"op":"chat","player":"EasyChunk","args":{"message":"//pos2 16 20 0"}}
+{"op":"chat","player":"EasyChunk","args":{"message":"//chunk --selection"}}
+{"op":"script","args":{"file":"easyedit-chunk-selection.php","params":{}}}

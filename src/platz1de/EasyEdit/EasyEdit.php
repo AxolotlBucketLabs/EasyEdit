@@ -19,6 +19,7 @@ use platz1de\EasyEdit\command\defaults\movement\ThruCommand;
 use platz1de\EasyEdit\command\defaults\movement\UnstuckCommand;
 use platz1de\EasyEdit\command\defaults\movement\UpCommand;
 use platz1de\EasyEdit\command\defaults\selection\AliasedContextCommand;
+use platz1de\EasyEdit\command\defaults\selection\ChunkCommand;
 use platz1de\EasyEdit\command\defaults\selection\CountCommand;
 use platz1de\EasyEdit\command\defaults\selection\DeselectCommand;
 use platz1de\EasyEdit\command\defaults\selection\ExtendCommand;
@@ -105,6 +106,7 @@ class EasyEdit extends PluginBase
 			$stack = new StackCommand(),
 			new FlagRemapAlias($stack, new SingularCommandFlag("insert"), "/istack"),
 			new CountCommand(),
+			new ChunkCommand(),
 			new SizeCommand(),
 			new ExtinguishCommand(),
 			new ViewCommand(),

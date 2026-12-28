@@ -40,6 +40,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 ## M5 — Selections and performance
 
+- [x] `//chunk` selects the current chunk through the full world height. `//chunk --selection` expands the selection bounds to whole chunks. Tests cover negative coordinates and the selection command.
 - [ ] Evaluate multi-region, polygon/convex selections and chunk-selection commands from Iridia. Design selection, serialization, clipboard, undo and outline contracts before porting each type.
 - [ ] Benchmark Iridia's loop and lookup changes on the same world and operations. Compare time, memory, blocks and tiles. Adopt optimizations when results remain correct and measurements show a benefit.
 
