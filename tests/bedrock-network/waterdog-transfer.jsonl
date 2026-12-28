@@ -1,0 +1,18 @@
+{"op":"chat","message":"//pos1 256 90 256"}
+{"op":"wait","duration":"3s"}
+{"op":"chat","message":"//pos2 257 90 257"}
+{"op":"wait","duration":"3s"}
+{"op":"chat","message":"//set stone"}
+{"op":"wait","duration":"4s"}
+{"op":"chat","message":"/transferserver 127.0.0.1 @GAME_PORT@"}
+{"op":"wait","duration":"10s"}
+{"op":"chat","message":"//pos1 256 90 256"}
+{"op":"wait","duration":"3s"}
+{"op":"chat","message":"//pos2 257 90 257"}
+{"op":"wait","duration":"3s"}
+{"op":"chat","message":"//set gold_block"}
+{"op":"wait","duration":"4s"}
+{"op":"chat","message":"//undo"}
+{"op":"wait","duration":"4s"}
+{"op":"report"}
+{"op":"quit"}

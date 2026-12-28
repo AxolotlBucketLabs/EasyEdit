@@ -1,0 +1,19 @@
+diff --git a/internal/golemnet/client.go b/internal/golemnet/client.go
+index ee85590..22e0c6b 100644
+--- a/internal/golemnet/client.go
++++ b/internal/golemnet/client.go
+@@ -374,0 +375,14 @@ func (c *Client) readLoop() {
++		if _, ok := value.(*packet.ChangeDimension); ok {
++			ack := &packet.PlayerAction{
++				EntityRuntimeID: conn.GameData().EntityRuntimeID,
++				ActionType:      protocol.PlayerActionDimensionChangeDone,
++			}
++			if err := conn.WritePacket(ack); err != nil {
++				c.fail(fmt.Errorf("acknowledge dimension change: %w", err))
++				return
++			}
++			if err := conn.Flush(); err != nil {
++				c.fail(fmt.Errorf("flush dimension change acknowledgement: %w", err))
++				return
++			}
++		}
