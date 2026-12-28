@@ -25,7 +25,7 @@ Initialize the bundled conversion data in the source checkout.
 git submodule update --init --recursive
 ```
 
-Place the checkout in `plugins/EasyEdit` and install [DevTools](https://github.com/AxolotlBucketLabs/DevTools/releases/tag/v4.3.0) as `plugins/DevTools.phar`. Restart the server and run `/devtools doctor EasyEdit` and `/devtools build EasyEdit` as an operator.
+For a published release, download `EasyEdit.phar` from the [release page](https://github.com/AxolotlBucketLabs/EasyEdit/releases) and place it in the server's `plugins/` directory. To build from source, place the checkout in `plugins/EasyEdit` and install [DevTools](https://github.com/AxolotlBucketLabs/DevTools/releases/tag/v4.3.0) as `plugins/DevTools.phar`. Enable `phar.readonly=0` in the PHP runtime used for the build. Restart the server and run `/devtools doctor EasyEdit` and `/devtools build EasyEdit` as an operator.
 
 ```text
 /devtools doctor EasyEdit
@@ -49,6 +49,7 @@ Edit `plugins/EasyEdit/config.yml` after the first start.
 | `fill-distance` | Set the distance limit used by fill and face brushes. |
 
 See [the default configuration](resources/config.yml) for all settings and their defaults.
+The default `data-source` points to [AxolotlBucketLabs BedrockData](https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit). Custom sources must provide the current `dataRepo.json` format. If an older configuration points to the former EasyEdit data repository, update `data-source` or disable `download-data` to use the bundled data.
 
 <details>
 <summary>Supported languages</summary>
@@ -88,4 +89,4 @@ Use `//commands` in game to browse available commands.
 
 ## License
 
-EasyEdit is distributed under the [GNU General Public License version 3](LICENSE). The conversion data is maintained in its [own repository](https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit).
+EasyEdit is distributed under the [GNU General Public License version 3](LICENSE). The conversion data is maintained in its [own repository](https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit). Its [license](https://github.com/AxolotlBucketLabs/BedrockData/blob/60d19de95495e0f13a111767ef3b20633fa04538/LICENSE) and [notices](https://github.com/AxolotlBucketLabs/BedrockData/blob/60d19de95495e0f13a111767ef3b20633fa04538/NOTICE.md) describe the included data and mapping attribution.

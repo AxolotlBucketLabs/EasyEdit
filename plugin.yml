@@ -1,7 +1,7 @@
 name: EasyEdit
 main: platz1de\EasyEdit\EasyEdit
 api: 5.53.0
-version: 3.1.0
+version: 3.2.0
 author: platz1de
 authors: [AxolotlBucketLabs]
 permissions:
@@ -28,7 +28,7 @@ permissions:
     description: "Allows the user to load schematics from disk"
   easyedit.writedisk:
     default: op
-    description: "Allows the user to load schematics from disk"
+    description: "Allows the user to save schematics to disk"
   easyedit.manage:
     default: op
     description: "Allows the user to manage plugin internals"
