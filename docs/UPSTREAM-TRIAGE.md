@@ -2,7 +2,7 @@
 
 The December 27, 2026 audit snapshot contains one row per item. Milestone codes refer to the [roadmap](ROADMAP.md).
 
-GitHub states reflect the audit snapshot. Decisions describe the proposed handling on local `main`. Historical reports without dedicated tests still need runtime verification.
+GitHub states reflect the audit snapshot. Decisions describe the handling planned at the time of the audit. The [roadmap](ROADMAP.md) records subsequent implementation and validation. Historical reports without dedicated tests still need runtime verification.
 
 The [December 28 protocol validation](NETWORK-VALIDATION.md) records follow-up tests for #126, #130 and #133. The original reports remain open in the snapshot. The tests establish WaterdogPE behavior on the tested version, outgoing handler behavior and Axolotl-PM command delivery within the stated limits.
 
@@ -43,12 +43,12 @@ The [December 28 protocol validation](NETWORK-VALIDATION.md) records follow-up t
 | [#36](https://github.com/platz1de/EasyEdit/issues/36) | Closed | Asked where a variable was defined in ExtendBlockFaceTask. | M7 · The scope is unclear or outside the current target. |
 | [#37](https://github.com/platz1de/EasyEdit/issues/37) | Closed | Replacing leaves by an old ID failed because of the persistent state. | M4 · Compare current command syntax, block data and behavior. |
 | [#38](https://github.com/platz1de/EasyEdit/issues/38) | Closed | The wand could not set pos2 through interaction. A PM5 fix was expected. | M4 · Compare current commands and user interface behavior. |
-| [#39](https://github.com/platz1de/EasyEdit/issues/39) | Closed | Server::broadcastPackets was no longer available in a newer API. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#39](https://github.com/platz1de/EasyEdit/issues/39) | Closed | `Server::broadcastPackets` was no longer available in a newer API. | M3 · Check against the target Axolotl-PM and PHP versions. |
 | [#40](https://github.com/platz1de/EasyEdit/issues/40) | Closed | Copy did not create a clipboard on a PM5 beta. The reporter confirmed the fix. | M2 · Test editing, history and recovery in a disposable world. |
 | [#41](https://github.com/platz1de/EasyEdit/issues/41) | Closed | A large height passed to the up command exceeded world bounds and caused a crash. | M2 · Test editing, history and recovery in a disposable world. |
 | [#42](https://github.com/platz1de/EasyEdit/pull/42) | Merged | PR adding an Indonesian translation. | M3 · Compare translation keys and current locale content. |
 | [#43](https://github.com/platz1de/EasyEdit/issues/43) | Closed | The EditThread constructor expected ThreadedLogger but received MainLogger. | M3 · Check against the target Axolotl-PM and PHP versions. |
-| [#44](https://github.com/platz1de/EasyEdit/issues/44) | Closed | Replace read an uninitialized HeightMapCache::ignore. | M2 · Test editing, history and recovery in a disposable world. |
+| [#44](https://github.com/platz1de/EasyEdit/issues/44) | Closed | Replace read an uninitialized `HeightMapCache::ignore`. | M2 · Test editing, history and recovery in a disposable world. |
 | [#45](https://github.com/platz1de/EasyEdit/issues/45) | Closed | Brush and set displayed incorrect blocks until reconnecting. A registry mismatch was suspected. | M3 · Check against the target Axolotl-PM and PHP versions. |
 | [#46](https://github.com/platz1de/EasyEdit/pull/46) | Merged | PR adding a Russian translation. | M3 · Compare translation keys and current locale content. |
 | [#47](https://github.com/platz1de/EasyEdit/issues/47) | Closed | Loading a large schematic exhausted a buffer near 131,000 blocks. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
@@ -109,7 +109,7 @@ The [December 28 protocol validation](NETWORK-VALIDATION.md) records follow-up t
 | [#102](https://github.com/platz1de/EasyEdit/issues/102) | Closed | Invalid argument crash on join. The maintainer linked commit 7a213a3 as a duplicate fix. | M3 · Check against the target Axolotl-PM and PHP versions. |
 | [#103](https://github.com/platz1de/EasyEdit/pull/103) | Closed, unmerged | PR to block PM forks was closed without merging. | M3 · Check against the target Axolotl-PM and PHP versions. |
 | [#104](https://github.com/platz1de/EasyEdit/issues/104) | Closed | Requested a rotate/flip fix. Duplicate of #82. | M2 · Test copy, transformations and paste across chunk boundaries. |
-| [#105](https://github.com/platz1de/EasyEdit/issues/105) | Closed | ChunkSerializer::getSubChunkCount changed its argument count. The maintainer linked f122535. | M3 · Check against the target Axolotl-PM and PHP versions. |
+| [#105](https://github.com/platz1de/EasyEdit/issues/105) | Closed | `ChunkSerializer::getSubChunkCount` changed its argument count. The maintainer linked f122535. | M3 · Check against the target Axolotl-PM and PHP versions. |
 | [#106](https://github.com/platz1de/EasyEdit/pull/106) | Closed, unmerged | LoaderManager PR closed. The maintainer fixed the issue differently in f122535. | M3 · Check against the target Axolotl-PM and PHP versions. |
 | [#107](https://github.com/platz1de/EasyEdit/pull/107) | Closed, unmerged | A dev PR used the wrong base and reported the removal of PacketSerializerContext. | M3 · The PR was closed for using the wrong base. #108 removed PacketSerializerContext. |
 | [#108](https://github.com/platz1de/EasyEdit/pull/108) | Merged | PR removing PacketSerializerContext, merged into dev. | M3 · Main uses the current encoder. Check packets with the compatibility probe. |
@@ -126,7 +126,7 @@ The [December 28 protocol validation](NETWORK-VALIDATION.md) records follow-up t
 | [#119](https://github.com/platz1de/EasyEdit/issues/119) | Open | Requested a `//biome` command. | M6 · Implemented `//biome <id>`, with vertical biome history and save/reload tests. |
 | [#120](https://github.com/platz1de/EasyEdit/issues/120) | Closed | Saving .schem damaged slab and grass states. The maintainer linked a 1.21 data update. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
 | [#121](https://github.com/platz1de/EasyEdit/issues/121) | Closed | Using `/fill` outside a selection flooded the map. The reporter misunderstood the command. | M4 · Compare current command syntax, block data and behavior. |
-| [#122](https://github.com/platz1de/EasyEdit/pull/122) | Merged | PR clearing collision-box cache when injecting chunks so entities move correctly. | M2 · Full chunks use World::setChunk and the injection path clears collision cache. See 2944c07d. |
+| [#122](https://github.com/platz1de/EasyEdit/pull/122) | Merged | PR clearing collision-box cache when injecting chunks so entities move correctly. | M2 · Full chunks use `World::setChunk` and the injection path clears collision cache. See 2944c07d. |
 | [#123](https://github.com/platz1de/EasyEdit/issues/123) | Closed | Requested brush replace. Duplicate of #71, with checkblock suggested. | M4 · Compare existing brushes and patterns before extending them. |
 | [#124](https://github.com/platz1de/EasyEdit/pull/124) | Merged | PR synchronizing Vietnamese translations. | M3 · The Vietnamese translation is present on main. |
 | [#125](https://github.com/platz1de/EasyEdit/issues/125) | Closed | Schematic lacked the Width tag. It may have been invalid or unsupported. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
@@ -150,5 +150,5 @@ The [December 28 protocol validation](NETWORK-VALIDATION.md) records follow-up t
 | [#143](https://github.com/platz1de/EasyEdit/issues/143) | Closed | Set failed because of PacketSerializer. The maintainer suspected a duplicate of #134. | M3 · Check against the target Axolotl-PM and PHP versions. |
 | [#144](https://github.com/platz1de/EasyEdit/issues/144) | Closed | PacketSerializer was missing. The maintainer identified a duplicate of #134. | M3 · Check against the target Axolotl-PM and PHP versions. |
 | [#145](https://github.com/platz1de/EasyEdit/issues/145) | Closed | The NG-PocketMine fork changed the createBlockUpdatePackets signature. It was unsupported. | M3 · Check against the target Axolotl-PM and PHP versions. |
-| [#146](https://github.com/platz1de/EasyEdit/pull/146) | Merged | PR updating CommonTypes::putBlockPosition for Bedrock 1.26.10. | M3 · Main uses the Axolotl-PM 5.53.0 protocol. Verify it with the compatibility probe. |
+| [#146](https://github.com/platz1de/EasyEdit/pull/146) | Merged | PR updating `CommonTypes::putBlockPosition` for Bedrock 1.26.10. | M3 · Main uses the Axolotl-PM 5.53.0 protocol. Verify it with the compatibility probe. |
 | [#147](https://github.com/platz1de/EasyEdit/issues/147) | Closed | Asked about an Amsonia port. The maintainer agreed and noted the data dependency. | M6 · Define the integration contract and its limits. |

@@ -1,6 +1,6 @@
 # Plugin API
 
-Trusted server plugins can call `EasyEditApi::setCuboid()` from the server thread. Declare EasyEdit as a dependency in your plugin metadata and check `EasyEditApi::VERSION` when supporting multiple API versions.
+Trusted server plugins can call `EasyEditApi::setCuboid()` from the server thread. Declare EasyEdit as a dependency in your plugin metadata and check `EasyEditApi::VERSION` when supporting multiple API versions. In the example, `$world` is a loaded `pocketmine\world\World` supplied by the calling plugin.
 
 ```php
 use platz1de\EasyEdit\api\EasyEditApi;

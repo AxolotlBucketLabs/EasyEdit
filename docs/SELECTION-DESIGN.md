@@ -1,23 +1,21 @@
-# Selection design review
+# Selection design
 
-The Iridia fork's `5398730e`, `79f793de` and `e2ffe750` introduce polygon, convex and multiple-region selections. The existing `//chunk` and `//chunk --selection` cover the chunk commands. The following constraints apply to a port of the other modes.
+## Supported modes
 
-## Polygon
+Use `//sel cuboid`, `//sel extend` or `//sel poly` to choose a session selection mode. Changing the mode resets the selection.
 
-`//sel poly` uses ordered X/Z vertices and inclusive minimum and maximum Y. `//pos1` starts a new polygon and `//pos2` appends a vertex. At least three distinct vertices are required. Self-intersections, collinear edges and duplicate vertices are rejected. The limit is 64 vertices and 65,536 bounding columns. Boundary blocks are included. Traversal tests exact membership, including at negative chunk coordinates.
+In polygon mode, `//pos1` starts a polygon and `//pos2` adds an ordered X/Z vertex. The minimum and maximum vertex Y values define the inclusive height. Boundary blocks are included. The selection requires at least three distinct vertices and rejects duplicate vertices, self-intersections and collinear edges.
 
-## Convex polyhedron
+The polygon limit is 64 vertices and 65,536 bounding columns. Serialization and traversal preserve the vertices and test exact membership. Set, replace, copy, cut and biome edits support polygons. Commands without defined polygon behavior reject them before writing.
 
-Build a hull from distinct block positions, reject collinear and coplanar inputs, and use consistently oriented planes for inclusion. Set a vertex limit before constructing the hull. Define whether points on a face are included and cover flat and thin hulls in tests. Building and rendering the hull must never silently substitute its bounding box for the actual selection.
+Copy preserves unselected holes through paste, rotation and flipping. Undo records changed positions and tile data. The `//chunk` command selects the current chunk, and `//chunk --selection` expands the selection to chunk bounds.
 
-## Multiple regions
+## Proposed modes
 
-Represent regions in one world and visit the union of their positions. Overlap must be deduplicated before counting, writing, copying or recording undo. Enforce a region limit and bound memory by deduplicating per chunk. Define how adding, removing and replacing a region interact with the wand and selection commands.
+The Iridia fork also contains convex and multiple-region selections. EasyEdit does not expose these modes.
 
-## Shared requirements
+A convex selection would need a bounded vertex count, consistently oriented hull planes and explicit face inclusion rules. Flat and collinear inputs need validation.
 
-`SelectionSerializer` accepts an explicit list of types. Add a versioned payload and round-trip tests for every new type. `Selection` currently stores two bounds, and `Session::getCube()` guards commands that require a cuboid. Keep such guards for commands without a defined meaning on irregular shapes. Never pass bounds to an editing command as a substitute for the selected positions.
+Multiple regions would need a bounded union of positions in one world. Overlap must be deduplicated before counting, copying, writing or recording undo. Define how adding and removing regions interact with the wand before exposing the mode.
 
-Copy must preserve holes as unselected cells through paste, rotation and flipping. Undo must record only changed cells, including tile data, and restore each position once. Outlines should show the actual boundary and refresh after chunk delivery. Test overlapping regions, concavity, negative chunk boundaries, thin shapes, copy/paste, tiles and undo/redo on a disposable world before exposing each mode.
-
-Polygon selection is implemented with dedicated serialization, traversal and outline handling. Set, replace, copy, cut and biome operations use its exact membership. Other selection edits reject polygons before writing. Convex and multiple-region modes remain design proposals. The existing chunk selection is available now.
+Any new mode needs serialization round-trip tests, accurate outlines and tests across negative coordinates and chunk boundaries. Never substitute a bounding box for the selected positions.

@@ -6,7 +6,7 @@ The December 28, 2026 run used [BedrockEngineeringSuite](https://github.com/Nhan
 
 | Area | Evidence |
 |---|---|
-| Editing and history | All 17 Golem scenarios passed together, and the server exited cleanly. The direct network scenario checked command help, block updates and ordered set, size, paste, undo and redo responses. |
+| Editing and history | The initial 17 Golem scenarios passed together, and the server exited cleanly. Later scenarios covered polygons, masks, generation, schematics, draining and restart behavior. The direct network scenario checked command help, block updates and ordered set, size, paste, undo and redo responses. |
 | [#126](https://github.com/platz1de/EasyEdit/issues/126) | A real WaterdogPE proxy initially failed to encode `AvailableCommandsPacket`. Sharing flag enums by alias set fixed the reproduced failure. The proxy then connected to both backends, and the network client received command lists and completed edits before and after transfer, including undo. This verifies the tested proxy version. The reporter's original versions and logs remain unavailable. |
 | [#130](https://github.com/platz1de/EasyEdit/issues/130) | The compatibility probe passed an outgoing injector through a concrete packet handler and compared its encoded bytes with the canonical packet. The real network client received block updates. KaraiAntiCheat itself was unavailable, so its integration and visual behavior remain unverified. |
 | [#133](https://github.com/platz1de/EasyEdit/issues/133) | The Axolotl-PM network client received command descriptions for the tested commands. The original report mentions Aternos but does not identify the implementation or version. This does not establish Bedrock Dedicated Server compatibility. |

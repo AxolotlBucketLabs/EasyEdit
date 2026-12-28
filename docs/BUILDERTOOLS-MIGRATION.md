@@ -18,7 +18,7 @@ Equivalent means the same basic workflow. Adapted means syntax, defaults, limits
 | --- | --- | --- |
 | `//pos1` (`//1`), `//pos2` (`//2`) | `//pos1`, `//pos2` | Adapted. Coordinates may be supplied explicitly. |
 | `//hpos1` (`//h1`), `//hpos2` (`//h2`) | `//hpos1`, `//hpos2` | Adapted. Targeting uses a bounded ray and rejects missing targets. Short aliases are opt-in. |
-| `//selection`, `//sel` | `//sel` | Adapted. Modes are `cuboid`, `extend`, `poly`. Polygon vertices are added with position 1 and position 2 sets the height bound. See [selection design](SELECTION-DESIGN.md). |
+| `//selection`, `//sel` | `//sel` | Adapted. Modes are `cuboid`, `extend`, `poly`. Start a polygon with `//pos1` and add vertices with `//pos2`. The vertices define the height range. See [selection design](SELECTION-DESIGN.md). |
 | `//wand`, `//chunk` | `//wand`, `//chunk` | Equivalent for cuboid selection. `//chunk --selection` expands to chunk bounds. |
 | `//fill`, `//set`, `//change` | `//set`, opt-in `//fill` and `//change` | Adapted. The default `//fill` is a connected fill. Compatibility mode exposes it as `//flood`. |
 | `//replace`, `//naturalize`, `//center`, `//walls` (`//wall`), `//outline` (`//hset`) | `//replace`, `//naturalize`, `//center`, `//walls`, `//sides` (`//hset`, opt-in `//outline`) | Adapted. `//sides` includes all six faces and supports thickness. `//walls` uses horizontal faces. Commands without defined polygon semantics reject polygon selections. |
@@ -27,10 +27,10 @@ Equivalent means the same basic workflow. Adapted means syntax, defaults, limits
 | `//copy`, `//cut`, `//paste`, `//merge`, `//rotate`, `//flip`, `//clearclipboard` (`//cc`) | Same names, with `//merge` mapped to a paste mode | Adapted. Clipboard data is held in the session. Copy can exclude blocks. Polygon holes remain unselected through transforms. Use `//clearclipboard` for the full name. |
 | `//undo`, `//redo` | Same names | Equivalent history workflow. History is session-local and does not survive a restart. |
 | `//cube`, `//hcube`, `//sphere`, `//hsphere`, `//cylinder` (`//cyl`), `//hcylinder` (`//hcyl`), `//pyramid`, `//hpyramid` | Shape commands and hollow aliases | Adapted. Use EasyEdit's size and pattern arguments. Check the preview and dimensions on a small example. |
-| `//draw` | Opt-in `//draw` or `//brush` | Adapted. `//draw sphere 2 false` uses the held block; `off` disables it and `on` resumes it. Shapes include cube, sphere, cylinder and their hollow variants. Radius is 1–10. `true` enables gravity placement. |
+| `//draw` | Opt-in `//draw` or `//brush` | Adapted. `//draw sphere 2 false` uses the held block; `off` disables it and `on` resumes it. Shapes include cube, sphere, cylinder and their hollow variants. Radius is 1 to 10. `true` enables gravity placement. |
 | `//drain` | `//drain`, `//drain --connected` | Adapted. Selection mode removes water and lava in the selection, including disconnected cells. Connected mode starts at the player and is bounded. |
 | `//biome` | `//biome` | Adapted. `//biome list` discovers registered names and IDs. Biome edits support undo and redo. |
-| `//tree`, `//island`, `//decoration` (`//d`) | `//tree`, `//island`, `//decoration` | Adapted. Tree types are oak, birch, jungle and spruce. Island radius is 1–32 and depth 1–16. Decoration accepts one block, radius 1–32, density 0–100 and an optional seed. `//d` is opt-in. |
+| `//tree`, `//island`, `//decoration` (`//d`) | `//tree`, `//island`, `//decoration` | Adapted. Tree types are oak, birch, jungle and spruce. Island radius is 1 to 32 and depth 1 to 16. Decoration accepts one block, radius 1 to 32, density 0 to 100 and an optional seed. `//d` is opt-in. |
 | `//blockinfo` (`//bi`, `//debug`), `//id` | `//blockinfo`, `//iteminfo` | Adapted. `//iteminfo` inspects the held item. `//debug` and `//id` are opt-in. |
 | `//clearinventory` (`//ci`) | `//clearinventory confirm` | Adapted. Clears the executing player's inventory only, with a dedicated permission and explicit confirmation. |
 | `//schematic` (`//schem`, `//schematics`) | `//schem` | Adapted. `list`, `load <name>`, `unload`, `create <name>` and `paste <name>` use the EasyEdit schematic directory. Creation requires a cuboid and no active mask. |

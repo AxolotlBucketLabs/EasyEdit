@@ -41,9 +41,14 @@ Edit `plugins/EasyEdit/config.yml` after the first start.
 | Setting | Purpose |
 | --- | --- |
 | `language` | Choose a [supported language](resources/config.yml), `auto` for the server language, or `custom` to edit `messages.yml`. |
+| `buildertools-compatibility` | Enable BuilderTools aliases and alternate command defaults after removing BuilderTools. |
+| `enable-command-completion` | Show command arguments and flags in the Bedrock client. |
 | `history-depth` | Limit undo and redo steps. `-1` keeps the default unlimited history. |
+| `allow-history-other` | Allow authorized users to access another player's history. |
 | `download-data` | Allow or disable downloads of newer conversion data. Bundled data remains available offline. |
 | `fill-distance` | Set the distance limit used by fill and face brushes. |
+
+See [the default configuration](resources/config.yml) for all settings and their defaults.
 
 <details>
 <summary>Supported languages</summary>
@@ -73,9 +78,9 @@ See the [command and permission reference](docs/COMMANDS.md) for the full comman
 
 ## Integration and validation
 
-The [plugin API](docs/PLUGIN-API.md) describes integration points. [Local verification](docs/TESTING.md) covers server scenarios, and [diagnostic evidence](docs/DIAGNOSTICS.md) describes crash-report behavior. The [roadmap](docs/ROADMAP.md) and [upstream triage](docs/UPSTREAM-TRIAGE.md) record compatibility work and remaining checks.
+The [documentation index](docs/README.md) links to the plugin API, testing instructions, diagnostics, roadmap and upstream triage.
 
-PHPStan runs at `max`. For the pinned server checkout, build and validation instructions, see [development validation](docs/VALIDATION.md).
+PHPStan runs at `max`. See [local testing](docs/TESTING.md) for the pinned server checkout and validation commands.
 
 ## License
 

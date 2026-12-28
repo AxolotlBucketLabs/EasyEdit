@@ -8,10 +8,10 @@ All generation edits use the normal edit worker and history. The player needs bo
 
 ## Islands
 
-`//island <radius> [depth] [seed]` creates a tapered island with its grass surface at the player's block position. Radius is 1–32 and depth is 1–16, with a default depth of 8. Each lower layer narrows towards the center. A seed controls the small variation at the edge. The pattern replaces only air and water without tiles. The upper layer is grass, the next two layers are dirt and deeper layers are stone. Existing solid blocks remain in place.
+`//island <radius> [depth] [seed]` creates a tapered island with its grass surface at the player's block position. Radius is 1 to 32 and depth is 1 to 16, with a default depth of 8. Each lower layer narrows towards the center. A seed controls the small variation at the edge. The pattern replaces only air and water without tiles. The upper layer is grass, the next two layers are dirt and deeper layers are stone. Existing solid blocks remain in place.
 
 ## Decoration
 
-`//decoration <block> <radius> [density] [seed]` places one block above exposed surfaces within a square of radius 1–32. Density is a percentage from 0 to 100, defaulting to 90. A coordinate hash and seed determine which columns are selected. The search is limited to 16 blocks above and below the player's position. Existing blocks and tiles are preserved. The terrain-ignored-blocks setting controls which blocks count as surface obstructions.
+`//decoration <block> <radius> [density] [seed]` places one block above exposed surfaces within a square of radius 1 to 32. Density is a percentage from 0 to 100, defaulting to 90. A coordinate hash and seed determine which columns are selected. The search is limited to 16 blocks above and below the player's position. Existing blocks and tiles are preserved. The terrain-ignored-blocks setting controls which blocks count as surface obstructions.
 
 The seed makes island edges and decoration placement repeatable for the same input world. Tree results also depend on the server's tree implementation and available space. Verify any generated shape in a disposable world before applying it to a large build.
