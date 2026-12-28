@@ -9,6 +9,8 @@ prefix: "§l§aEasy§bEdit §r> "
 #Args: {x} {y} {z}
 selected-pos1: "Đã chọn tọa độ đầu tiên là {x} {y} {z}"
 selected-pos2: "Đã chọn tọa độ thứ hai là {x} {y} {z}"
+selection-size: "Thế giới: {world}\nKích thước: {x} × {y} × {z} ({volume} khối)"
+selection-size-counted: "Thế giới: {world}\nKích thước: {x} × {y} × {z} ({volume} khối)\nSố khối đã chọn: {count}"
 
 deselected: "Đã hủy chọn khu vực hiện tại"
 
@@ -68,7 +70,7 @@ benchmark-finished: "Kết quả benchmark của bạn:\nTPS trung bình: {tps_a
 benchmark-result: "#{task}: {name} - {blocks} trong {time}s"
 
 #Args: {state} {id} {meta} {name} {x} {y} {z} {java_state}
-block-info: "{name} ({id}:{meta}) tại {x} {y} {z}\nTrạng thái khối: {state}\nTrạng thái Java: {java_state}"
+block-info: "{name} ({id}:{meta}) tại {x} {y} {z}\nThế giới: {world}, quần xã: {biome} ({biome_id})\nTrạng thái khối: {state}\nTrạng thái Java: {java_state}"
 
 #Args: {count} {name} {id} {meta} {nbt} {java_nbt}
 item-info-empty: "Bạn không cầm vật phẩm nào."

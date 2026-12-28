@@ -86,6 +86,7 @@ Selection:
 | //stack [direction] [count]                       | Stack the selected area                                      | easyedit.edit   | Look into the direction you want the selected blocks to stack into              |
 | //istack [direction] [count]                      | Stack the selected area without overwriting existing terrain | easyedit.edit   |
 | //count [radius] [-d]                             | Count blocks in the selected area                            | easyedit.select |
+| //size [--count]                                  | Show selection bounds and world, optionally scan selected blocks | easyedit.select |
 | //extinguish [radius]                             | Extinguish fire in the selected area                         | easyedit.edit   | //ext                                                                           |
 | //view                                            | View the selected area                                       | easyedit.select | //show<br>also allows exporting as a 3d model (thank mojang for buggy textures) |
 

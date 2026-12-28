@@ -1,0 +1,8 @@
+{"op":"spawn","args":{"name":"EasyInfo"}}
+{"op":"op","player":"EasyInfo"}
+{"op":"chat","player":"EasyInfo","args":{"message":"//pos1 256 90 256"}}
+{"op":"chat","player":"EasyInfo","args":{"message":"//pos2 257 90 256"}}
+{"op":"chat","player":"EasyInfo","args":{"message":"//size"}}
+{"op":"chat","player":"EasyInfo","args":{"message":"//size --count"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-selection-info.php","params":{}}}

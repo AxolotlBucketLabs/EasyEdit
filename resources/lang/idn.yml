@@ -9,6 +9,8 @@ prefix: "§l§aEasy§bEdit §r> "
 #Args: {x} {y} {z}
 selected-pos1: "Terpilih posisi pertama pada {x} {y} {z}"
 selected-pos2: "Terpilih posisi kedua pada {x} {y} {z}"
+selection-size: "Dunia: {world}\nBatas: {x} × {y} × {z} ({volume} blok)"
+selection-size-counted: "Dunia: {world}\nBatas: {x} × {y} × {z} ({volume} blok)\nBlok terpilih: {count}"
 
 deselected: "Deselected the current selection"
 
@@ -68,7 +70,7 @@ benchmark-finished: "Hasil benchmark anda:\nAverage TPS: {tps_avg} ({load_avg}%)
 benchmark-result: "#{task}: {name} - {blocks} dalam {time} detik"
 
 #Args: {state} {id} {meta} {name} {x} {y} {z} {java_state}
-block-info: "{name} ({id}:{meta}) at {x} {y} {z}\nBlock state: {state}\nJava state: {java_state}"
+block-info: "{name} ({id}:{meta}) at {x} {y} {z}\nDunia: {world}, bioma: {biome} ({biome_id})\nBlock state: {state}\nJava state: {java_state}"
 
 #Args: {count} {name} {id} {meta} {nbt} {java_nbt}
 item-info-empty: "Tanganmu kosong."

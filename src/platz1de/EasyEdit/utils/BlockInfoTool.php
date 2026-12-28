@@ -24,6 +24,9 @@ class BlockInfoTool
 			TileConvertor::toJava($tile, $java);
 		}
 		$java = BlockParser::toStateString(BlockStateConvertor::bedrockToJava(BlockParser::fromStateString($java, BlockStateData::CURRENT_VERSION)));
+		$position = $block->getPosition();
+		$world = $position->getWorld();
+		$biome = $world->getBiome($position->getFloorX(), $position->getFloorY(), $position->getFloorZ());
 		$session->sendMessage("block-info", [
 			"{state}" => $state,
 			"{id}" => (string) $block->getTypeId(),
@@ -32,7 +35,10 @@ class BlockInfoTool
 			"{x}" => (string) $block->getPosition()->getX(),
 			"{y}" => (string) $block->getPosition()->getY(),
 			"{z}" => (string) $block->getPosition()->getZ(),
-			"{java_state}" => $java
+			"{java_state}" => $java,
+			"{world}" => $world->getFolderName(),
+			"{biome}" => $biome->getName(),
+			"{biome_id}" => (string) $biome->getId()
 		]);
 	}
 }

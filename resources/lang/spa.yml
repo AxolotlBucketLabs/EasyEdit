@@ -9,6 +9,8 @@ prefix: "§l§aEasy§bEdit §r> "
 #Args: {x} {y} {z}
 selected-pos1: "Has seleccionado la primera posición como {x} {y} {z}"
 selected-pos2: "Has seleccionado la segunda posición como {x} {y} {z}"
+selection-size: "Mundo: {world}\nDimensiones: {x} × {y} × {z} ({volume} bloques)"
+selection-size-counted: "Mundo: {world}\nDimensiones: {x} × {y} × {z} ({volume} bloques)\nBloques seleccionados: {count}"
 
 deselected: "Deselected the current selection"
 
@@ -68,7 +70,7 @@ benchmark-finished: "Los resultados del benchmark:\nTPS medio: {tps_avg} ({load_
 benchmark-result: "#{task}: {name} - {blocks} en {time}s"
 
 #Args: {state} {id} {meta} {name} {x} {y} {z} {java_state}
-block-info: "{name} ({id}:{meta}) a {x} {y} {z}\nEstado del bloque: {state}\nEstado Java: {java_state}"
+block-info: "{name} ({id}:{meta}) a {x} {y} {z}\nMundo: {world}, bioma: {biome} ({biome_id})\nEstado del bloque: {state}\nEstado Java: {java_state}"
 
 #Args: {count} {name} {id} {meta} {nbt} {java_nbt}
 item-info-empty: "Tu mano está vacía."

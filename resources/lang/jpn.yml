@@ -9,6 +9,8 @@ prefix: "§l§aEasy§bEdit §r> "
 #Args: {x} {y} {z}
 selected-pos1: "始点を指定しました: {x} {y} {z}"
 selected-pos2: "終点を指定しました: {x} {y} {z}"
+selection-size: "ワールド: {world}\n範囲: {x} × {y} × {z} ({volume} ブロック)"
+selection-size-counted: "ワールド: {world}\n範囲: {x} × {y} × {z} ({volume} ブロック)\n選択ブロック数: {count}"
 
 deselected: "領域の選択を解除しました"
 
@@ -68,7 +70,7 @@ benchmark-finished: "あなたのベンチマークのスコア:\n平均TPS: {tp
 benchmark-result: "#{task}: {name} - {blocks} を {time} 秒で処理"
 
 #Args: {state} {id} {meta} {name} {x} {y} {z} {java_state}
-block-info: "{name} ({id}:{meta}) {x} {y} {z}\nブロックステート: {state}\nJava ステート: {java_state}"
+block-info: "{name} ({id}:{meta}) {x} {y} {z}\nワールド: {world}、バイオーム: {biome} ({biome_id})\nブロックステート: {state}\nJava ステート: {java_state}"
 
 #Args: {count} {name} {id} {meta} {nbt} {java_nbt}
 item-info-empty: "手にアイテムを持っていません。"

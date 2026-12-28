@@ -10,6 +10,8 @@ prefix: "§l§aEasy§bEdit §r> "
 #Args: {x} {y} {z}
 selected-pos1: "Selected the first position as {x} {y} {z}"
 selected-pos2: "Selected the second position as {x} {y} {z}"
+selection-size: "World: {world}\nBounds: {x} × {y} × {z} ({volume} blocks)"
+selection-size-counted: "World: {world}\nBounds: {x} × {y} × {z} ({volume} blocks)\nSelected blocks: {count}"
 
 deselected: "Deselected the current selection"
 
@@ -69,7 +71,7 @@ benchmark-finished: "Your benchmark results:\nAverage TPS: {tps_avg} ({load_avg}
 benchmark-result: "#{task}: {name} - {blocks} in {time}s"
 
 #Args: {state} {id} {meta} {name} {x} {y} {z} {java_state}
-block-info: "{name} ({id}:{meta}) at {x} {y} {z}\nBlock state: {state}\nJava state: {java_state}"
+block-info: "{name} ({id}:{meta}) at {x} {y} {z}\nWorld: {world}, biome: {biome} ({biome_id})\nBlock state: {state}\nJava state: {java_state}"
 
 #Args: {schematic} {known}
 unknown-schematic: "Unknown schematic \"{schematic}\"\nKnown schematics: {known}"

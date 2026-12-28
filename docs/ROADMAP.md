@@ -36,7 +36,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 - [x] `//iteminfo`, geometric brushes, axis aliases and command completion are present on `main`. These were compared with #30, #115, #128 and related protocol changes.
 - [ ] #71 and #123 already have a filtering option through checkblock. Define syntax for face-based brush expand and smooth before implementing them.
 - [x] `//copy --exclude <block>` omits matching blocks and their tiles. A Golem scenario verifies paste, undo and redo. The flag cannot be combined with `--remove`.
-- [ ] #20 requests optional selection information; measure the cost of counting blocks. `//count` already performs a block scan on demand.
+- [x] `//size` shows the world and selection bounds for #20 and #55. `//size --count` scans the selection on demand; `//count` also provides a block breakdown.
 
 ## M5 — Selections and performance
 

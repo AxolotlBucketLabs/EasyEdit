@@ -9,6 +9,8 @@ prefix: "§l§aEasy§bEdit §r> "
 #Args: {x} {y} {z}
 selected-pos1: "Выбрана первая позиция: {x} {y} {z}"
 selected-pos2: "Выбрана вторая позиция: {x} {y} {z}"
+selection-size: "Мир: {world}\nГраницы: {x} × {y} × {z} ({volume} блоков)"
+selection-size-counted: "Мир: {world}\nГраницы: {x} × {y} × {z} ({volume} блоков)\nВыбрано блоков: {count}"
 
 deselected: "Текущее выделение отменено"
 
@@ -68,7 +70,7 @@ benchmark-finished: "Результаты вашего тестирования 
 benchmark-result: "#{task}: {name} - {blocks} за {time}сек."
 
 #Args: {state} {id} {meta} {name} {x} {y} {z} {java_state}
-block-info: "{name} ({id}:{meta}) на позиции {x} {y} {z}\nСостояние блока: {state}\nJava-состояние: {java_state}"
+block-info: "{name} ({id}:{meta}) на позиции {x} {y} {z}\nМир: {world}, биом: {biome} ({biome_id})\nСостояние блока: {state}\nJava-состояние: {java_state}"
 
 #Args: {count} {name} {id} {meta} {nbt} {java_nbt}
 item-info-empty: "Ваша рука пуста."

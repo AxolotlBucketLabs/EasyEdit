@@ -29,6 +29,7 @@ use platz1de\EasyEdit\command\defaults\selection\NaturalizeCommand;
 use platz1de\EasyEdit\command\defaults\selection\OverlayCommand;
 use platz1de\EasyEdit\command\defaults\selection\ReplaceCommand;
 use platz1de\EasyEdit\command\defaults\selection\SetCommand;
+use platz1de\EasyEdit\command\defaults\selection\SizeCommand;
 use platz1de\EasyEdit\command\defaults\selection\SmoothCommand;
 use platz1de\EasyEdit\command\defaults\selection\StackCommand;
 use platz1de\EasyEdit\command\defaults\selection\ViewCommand;
@@ -104,6 +105,7 @@ class EasyEdit extends PluginBase
 			$stack = new StackCommand(),
 			new FlagRemapAlias($stack, new SingularCommandFlag("insert"), "/istack"),
 			new CountCommand(),
+			new SizeCommand(),
 			new ExtinguishCommand(),
 			new ViewCommand(),
 
