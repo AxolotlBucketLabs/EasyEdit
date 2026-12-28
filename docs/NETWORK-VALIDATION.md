@@ -43,3 +43,11 @@ php tests/bedrock-network/verify-waterdog.php network-transfer.jsonl capture-tra
 ```
 
 Capture directories contain raw protocol data and can include identifiers, addresses and paths. Keep them private and review them before sharing. The repository contains test code and summarized results only.
+
+## BuilderTools compatibility checks
+
+On a disposable server, set `buildertools-compatibility: true`, `language: eng` and `download-data: false`. Use offline authentication only on the isolated loopback server. Give `NetEasy` operator access and leave `NetGuest` without it. Run the [operator](../tests/bedrock-network/buildertools-compatibility.jsonl) and [guest](../tests/bedrock-network/buildertools-guest.jsonl) scenarios with the same `golem network` options above, using the corresponding names and redirecting output to separate files. Verify with `php tests/bedrock-network/verify-buildertools.php operator.jsonl guest.jsonl`.
+
+The local run received command delivery and block updates, exercised selection, mask, draw settings, clipboard clearing, biome discovery and schematic listing, and denied inventory clearing to the guest. Interactive drawing and visual rendering still require a graphical client.
+
+To check a shared label, install the disposable [CommandConflictProbe](../tests/fixtures/CommandConflictProbe) fixture before EasyEdit and run the [conflict scenario](../tests/bedrock-network/buildertools-conflict.jsonl) as the operator. The shared `//draw` reaches the probe and `/easyedit:/draw` reaches EasyEdit. Pass the conflict output as the third argument to `verify-buildertools.php`. Other plugin load orders can produce different shared-label ownership.

@@ -4,7 +4,7 @@ The Iridia fork's `5398730e`, `79f793de` and `e2ffe750` introduce polygon, conve
 
 ## Polygon
 
-Use an ordered list of X/Z vertices and inclusive minimum and maximum Y. Require at least three distinct vertices, reject self-intersections and cap the vertex count. Define edge inclusion using block centers and a consistent boundary rule. Compute per-chunk spans from the polygon, including negative coordinates, and visit each position once. A concave polygon may have several spans in one row.
+`//sel poly` uses ordered X/Z vertices and inclusive minimum and maximum Y. `//pos1` starts a new polygon and `//pos2` appends a vertex. At least three distinct vertices are required. Self-intersections, collinear edges and duplicate vertices are rejected. The limit is 64 vertices and 65,536 bounding columns. Boundary blocks are included. Traversal tests exact membership, including at negative chunk coordinates.
 
 ## Convex polyhedron
 
@@ -20,4 +20,4 @@ Represent regions in one world and visit the union of their positions. Overlap m
 
 Copy must preserve holes as unselected cells through paste, rotation and flipping. Undo must record only changed cells, including tile data, and restore each position once. Outlines should show the actual boundary and refresh after chunk delivery. Test overlapping regions, concavity, negative chunk boundaries, thin shapes, copy/paste, tiles and undo/redo on a disposable world before exposing each mode.
 
-The fork implementations are useful references. The current selection, command and outline contracts differ enough that a direct cherry-pick would risk editing outside the selected area. Defer these modes for this release. Revisit each one after its serialization, editing and outline contracts have dedicated tests. The existing chunk selection is available now.
+Polygon selection is implemented with dedicated serialization, traversal and outline handling. Set, replace, copy, cut and biome operations use its exact membership. Other selection edits reject polygons before writing. Convex and multiple-region modes remain design proposals. The existing chunk selection is available now.

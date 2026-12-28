@@ -6,6 +6,19 @@ On PHP 8.4.28 for Windows, the 131,072-block run measured 24.48 ms for the vecto
 
 This measures traversal only. It does not measure chunk loading, block writes, tile NBT, network updates or world persistence. The current constructor already uses integer coordinates in its inner loop, as in Iridia's `1394e56c` and `c41040ac`.
 
+## Cuboid and polygon comparison
+
+The [selection benchmark](../tests/golem/selection-benchmark.jsonl) runs the same 32 × 16 × 32 region as a cuboid and a rectangular polygon on one disposable Axolotl-PM 5.53.0 world. It checks affected counts and every block after undo. The script records wall time, elapsed ticks, sampled peak tick usage and memory at completion. Run it with the [Golem instructions](NETWORK-VALIDATION.md).
+
+One PHP 8.4.28 run produced the following samples. Memory values are bytes and include the running server. Tick usage is sampled once per tick. These measurements do not establish a general speed difference or compare BuilderTools on Axolotl-PM.
+
+| Operation | Blocks | ms | Ticks | Peak tick usage | Main bytes | Worker bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cuboid set | 16,384 | 95.53 | 2 | 22.47% | 135741064 | 73071288 |
+| Cuboid undo | 16,384 | 100.61 | 2 | 19.95% | 135753752 | 73114232 |
+| Polygon set | 16,384 | 148.62 | 3 | 14.55% | 135759400 | 73117200 |
+| Polygon undo | 16,384 | 99.57 | 2 | 18.82% | 135786200 | 73179992 |
+
 ## Disposable-world comparison
 
 The [Golem benchmark](../tests/golem/world-benchmark.jsonl) runs set, copy, paste and undo on 16,384 blocks across four chunks, with a chest and three diamonds in the source. It checks affected counts, the pasted inventory and the restored destination. The test prints elapsed wall time and sampled main-thread and worker memory in bytes.
