@@ -198,3 +198,15 @@ command-size-description: "Toon de grootte van het geselecteerde gebied"
 command-size-usage:
   - "//size - Toon de afmetingen van de selectie"
   - "//size --count - Tel de blokken in de selectie"
+
+command-sel-description: "Kiest de selectiemodus"
+command-sel-usage: "//sel <cuboid|extend|poly>"
+selection-mode: "Selectiemodus ingesteld op {mode}"
+polygon-invalid: "Ongeldige veelhoek of selectielimiet overschreden."
+
+command-hpos1-description: "Selecteer het blok waarop je richt"
+command-hpos1-usage: "//hpos1"
+command-hpos2-description: "Selecteer het blok waarop je richt"
+command-hpos2-usage: "//hpos2"
+no-target-block: "Geen blok in zicht."
+polygon-vertex: "Veelhoekpunt {count} ({x}, {y}, {z})"

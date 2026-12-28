@@ -249,3 +249,15 @@ command-size-description: "Показать размеры выделенной 
 command-size-usage:
   - "//size - Показать размеры выделения"
   - "//size --count - Подсчитать блоки в выделении"
+
+command-sel-description: "Выбирает режим выделения"
+command-sel-usage: "//sel <cuboid|extend|poly>"
+selection-mode: "Режим выделения установлен на {mode}"
+polygon-invalid: "Недопустимый многоугольник или превышен предел выделения."
+
+command-hpos1-description: "Выбрать блок под прицелом"
+command-hpos1-usage: "//hpos1"
+command-hpos2-description: "Выбрать блок под прицелом"
+command-hpos2-usage: "//hpos2"
+no-target-block: "В поле зрения нет блока."
+polygon-vertex: "Вершина многоугольника {count} ({x}, {y}, {z})"

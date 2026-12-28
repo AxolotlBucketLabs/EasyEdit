@@ -251,3 +251,15 @@ command-size-description: "Показати розміри виділеної о
 command-size-usage:
   - "//size - Показати розміри виділення"
   - "//size --count - Підрахувати блоки у виділенні"
+
+command-sel-description: "Вибирає режим виділення"
+command-sel-usage: "//sel <cuboid|extend|poly>"
+selection-mode: "Режим виділення змінено на {mode}"
+polygon-invalid: "Неприпустимий багатокутник або перевищено межу виділення."
+
+command-hpos1-description: "Вибрати блок під прицілом"
+command-hpos1-usage: "//hpos1"
+command-hpos2-description: "Вибрати блок під прицілом"
+command-hpos2-usage: "//hpos2"
+no-target-block: "У полі зору немає блока."
+polygon-vertex: "Вершина багатокутника {count} ({x}, {y}, {z})"

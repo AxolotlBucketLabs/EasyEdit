@@ -3,6 +3,8 @@
 namespace platz1de\EasyEdit\task\editing;
 
 use platz1de\EasyEdit\EasyEdit;
+use platz1de\EasyEdit\command\exception\WrongSelectionTypeException;
+use platz1de\EasyEdit\selection\PolygonSelection;
 use platz1de\EasyEdit\result\EditTaskResult;
 use platz1de\EasyEdit\selection\BlockListSelection;
 use platz1de\EasyEdit\selection\identifier\SelectionIdentifier;
@@ -28,6 +30,10 @@ abstract class SelectionEditTask extends ExecutableTask implements ChunkedTask
 	 */
 	public function __construct(private SelectionIdentifier $selection, ?SelectionContext $context = null)
 	{
+		if ($selection instanceof PolygonSelection
+			&& !$this instanceof SetTask && !$this instanceof CopyTask && !$this instanceof CutTask && !$this instanceof BiomeTask) {
+			throw new WrongSelectionTypeException(PolygonSelection::class, "cuboid");
+		}
 		$this->context = $context ?? SelectionContext::full();
 		parent::__construct();
 	}

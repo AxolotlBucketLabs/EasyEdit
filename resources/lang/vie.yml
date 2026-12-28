@@ -251,3 +251,15 @@ command-size-description: "Hiển thị kích thước vùng đã chọn"
 command-size-usage:
   - "//size - Hiển thị kích thước vùng chọn"
   - "//size --count - Đếm số khối trong vùng chọn"
+
+command-sel-description: "Chọn chế độ chọn vùng"
+command-sel-usage: "//sel <cuboid|extend|poly>"
+selection-mode: "Đã đặt chế độ chọn vùng thành {mode}"
+polygon-invalid: "Đa giác không hợp lệ hoặc vượt giới hạn vùng chọn."
+
+command-hpos1-description: "Chọn khối đang ngắm"
+command-hpos1-usage: "//hpos1"
+command-hpos2-description: "Chọn khối đang ngắm"
+command-hpos2-usage: "//hpos2"
+no-target-block: "Không có khối nào trong tầm nhìn."
+polygon-vertex: "Đỉnh đa giác {count} ({x}, {y}, {z})"

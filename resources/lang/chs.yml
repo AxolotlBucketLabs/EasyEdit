@@ -198,3 +198,15 @@ command-size-description: "显示选中区域的大小"
 command-size-usage:
   - "//size - 显示选区尺寸"
   - "//size --count - 统计选区内的方块数"
+
+command-sel-description: "选择选区模式"
+command-sel-usage: "//sel <cuboid|extend|poly>"
+selection-mode: "选区模式已设为 {mode}"
+polygon-invalid: "多边形无效或超出选区限制。"
+
+command-hpos1-description: "选择准星指向的方块"
+command-hpos1-usage: "//hpos1"
+command-hpos2-description: "选择准星指向的方块"
+command-hpos2-usage: "//hpos2"
+no-target-block: "视线内没有方块。"
+polygon-vertex: "多边形顶点 {count} ({x}, {y}, {z})"

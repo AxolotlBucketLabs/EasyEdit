@@ -12,6 +12,7 @@ use platz1de\EasyEdit\result\EditTaskResult;
 use platz1de\EasyEdit\result\TaskResult;
 use platz1de\EasyEdit\result\TaskResultPromise;
 use platz1de\EasyEdit\selection\Cube;
+use platz1de\EasyEdit\selection\PolygonSelection;
 use platz1de\EasyEdit\selection\identifier\BlockListSelectionIdentifier;
 use platz1de\EasyEdit\selection\identifier\StoredSelectionIdentifier;
 use platz1de\EasyEdit\selection\Selection;
@@ -25,9 +26,11 @@ use platz1de\EasyEdit\utils\Messages;
 use platz1de\EasyEdit\utils\MixedUtils;
 use platz1de\EasyEdit\world\clientblock\ClientSideBlockManager;
 use platz1de\EasyEdit\world\clientblock\StructureBlockOutline;
+use platz1de\EasyEdit\world\clientblock\PolygonOutline;
 use pocketmine\player\Player;
 use pocketmine\Server;
 use pocketmine\world\Position;
+use InvalidArgumentException;
 use SplStack;
 
 class Session
@@ -42,6 +45,7 @@ class Session
 	private SplStack $future;
 	private StoredSelectionIdentifier $clipboard;
 	private Selection $selection;
+	private string $selectionMode = "cuboid";
 	private int $highlight = -1;
 
 	public function __construct(private SessionIdentifier $id)
@@ -303,6 +307,7 @@ class Session
 
 	public function selectCuboid(string $world, BlockVector $min, BlockVector $max): void
 	{
+		$this->selectionMode = "cuboid";
 		$this->selection = new Cube($world, $min, $max);
 		$this->updateSelectionHighlight();
 		foreach ([1 => $this->selection->getPos1(), 2 => $this->selection->getPos2()] as $number => $position) {
@@ -317,10 +322,40 @@ class Session
 	public function selectPos(Position $position, int $number): void
 	{
 		$this->createSelectionInWorld($position->getWorld()->getFolderName());
-		$this->selection->setPos(BlockVector::fromVector($position), $number);
+		$point = BlockVector::fromVector($position);
+		try {
+			if ($this->selectionMode === "extend" && $number === 1) {
+				$this->selection = new Cube($position->getWorld()->getFolderName(), $point, $point);
+			} elseif ($this->selectionMode === "extend" && $this->selection->isValid()) {
+				$this->selection = new Cube($position->getWorld()->getFolderName(),
+					BlockVector::minComponents($this->selection->getPos1(), $point),
+					BlockVector::maxComponents($this->selection->getPos2(), $point));
+			} else {
+				$this->selection->setPos($point, $number);
+			}
+		} catch (InvalidArgumentException) {
+			$this->sendMessage("polygon-invalid");
+			return;
+		}
 		$this->updateSelectionHighlight();
 
+		if ($this->selection instanceof PolygonSelection) {
+			$this->sendMessage("polygon-vertex", ["{count}" => (string) count($this->selection->getColumns()), "{x}" => (string) $point->x, "{y}" => (string) $point->y, "{z}" => (string) $point->z]);
+			return;
+		}
 		$this->sendMessage("selected-pos$number", ["{x}" => (string) $position->getFloorX(), "{y}" => (string) $position->getFloorY(), "{z}" => (string) $position->getFloorZ()]);
+	}
+
+	public function setSelectionMode(string $mode): void
+	{
+		if (!in_array($mode, ["cuboid", "extend", "poly"], true)) {
+			throw new InvalidArgumentException("Unknown selection mode");
+		}
+		if ($mode !== $this->selectionMode) {
+			$this->selectionMode = $mode;
+			unset($this->selection);
+			$this->updateSelectionHighlight();
+		}
 	}
 
 	public function deselect(): void
@@ -336,11 +371,12 @@ class Session
 	 */
 	private function createSelectionInWorld(string $world): void
 	{
-		if (isset($this->selection) && $this->selection instanceof Cube && $this->selection->getWorldName() === $world) {
+		if (isset($this->selection) && $this->selection->getWorldName() === $world
+			&& ($this->selectionMode === "poly" ? $this->selection instanceof PolygonSelection : $this->selection instanceof Cube)) {
 			return;
 		}
 
-		$this->selection = new Cube($world, null, null);
+		$this->selection = $this->selectionMode === "poly" ? new PolygonSelection($world, null, null) : new Cube($world, null, null);
 	}
 
 	public function updateSelectionHighlight(): void
@@ -350,8 +386,10 @@ class Session
 		}
 		$this->highlight = -1;
 
-		if (isset($this->selection) && $this->selection->isValid()) {
+		if (isset($this->selection) && $this->selection instanceof Cube && $this->selection->isValid()) {
 			$this->highlight = ClientSideBlockManager::registerBlock($this->getPlayer(), new StructureBlockOutline($this->selection->getWorldName(), $this->selection->getPos1(), $this->selection->getPos2()));
+		} elseif (isset($this->selection) && $this->selection instanceof PolygonSelection && $this->selection->isValid()) {
+			$this->highlight = ClientSideBlockManager::registerBlock($this->getPlayer(), new PolygonOutline($this->selection));
 		}
 	}
 

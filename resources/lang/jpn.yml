@@ -251,3 +251,15 @@ command-size-description: "選択範囲の大きさを表示する"
 command-size-usage:
   - "//size - 選択範囲の寸法を表示する"
   - "//size --count - 選択範囲内のブロック数を数える"
+
+command-sel-description: "選択モードを変更します"
+command-sel-usage: "//sel <cuboid|extend|poly>"
+selection-mode: "選択モードを {mode} に設定しました"
+polygon-invalid: "多角形が無効か、選択範囲の制限を超えています。"
+
+command-hpos1-description: "照準を合わせたブロックを選択"
+command-hpos1-usage: "//hpos1"
+command-hpos2-description: "照準を合わせたブロックを選択"
+command-hpos2-usage: "//hpos2"
+no-target-block: "視線の先にブロックがありません。"
+polygon-vertex: "多角形の頂点 {count} ({x}, {y}, {z})"

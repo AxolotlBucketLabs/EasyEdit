@@ -198,3 +198,15 @@ command-size-description: "Afficher la taille de la zone sélectionnée"
 command-size-usage:
   - "//size - Afficher les dimensions de la sélection"
   - "//size --count - Compter les blocs de la sélection"
+
+command-sel-description: "Choisit le mode de sélection"
+command-sel-usage: "//sel <cuboid|extend|poly>"
+selection-mode: "Mode de sélection défini sur {mode}"
+polygon-invalid: "Polygone invalide ou limite de sélection dépassée."
+
+command-hpos1-description: "Sélectionner le bloc visé"
+command-hpos1-usage: "//hpos1"
+command-hpos2-description: "Sélectionner le bloc visé"
+command-hpos2-usage: "//hpos2"
+no-target-block: "Aucun bloc en vue."
+polygon-vertex: "Sommet du polygone {count} ({x}, {y}, {z})"

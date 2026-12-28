@@ -198,3 +198,15 @@ command-size-description: "Показва размера на избраната
 command-size-usage:
   - "//size - Показва размерите на избраната област"
   - "//size --count - Преброява блоковете в избраната област"
+
+command-sel-description: "Избира режима на селекция"
+command-sel-usage: "//sel <cuboid|extend|poly>"
+selection-mode: "Режимът на селекция е {mode}"
+polygon-invalid: "Невалиден многоъгълник или надвишен лимит."
+
+command-hpos1-description: "Избира насочения блок"
+command-hpos1-usage: "//hpos1"
+command-hpos2-description: "Избира насочения блок"
+command-hpos2-usage: "//hpos2"
+no-target-block: "Няма блок в полезрението."
+polygon-vertex: "Връх на многоъгълника {count} ({x}, {y}, {z})"

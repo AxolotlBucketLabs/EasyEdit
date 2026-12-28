@@ -198,3 +198,15 @@ command-size-description: "Mostra le dimensioni dell’area selezionata"
 command-size-usage:
   - "//size - Mostra le dimensioni della selezione"
   - "//size --count - Conta i blocchi nella selezione"
+
+command-sel-description: "Sceglie la modalità di selezione"
+command-sel-usage: "//sel <cuboid|extend|poly>"
+selection-mode: "Modalità di selezione impostata su {mode}"
+polygon-invalid: "Poligono non valido o limite di selezione superato."
+
+command-hpos1-description: "Seleziona il blocco puntato"
+command-hpos1-usage: "//hpos1"
+command-hpos2-description: "Seleziona il blocco puntato"
+command-hpos2-usage: "//hpos2"
+no-target-block: "Nessun blocco nel campo visivo."
+polygon-vertex: "Vertice del poligono {count} ({x}, {y}, {z})"

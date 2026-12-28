@@ -251,3 +251,15 @@ command-size-description: "Show the size of the selected area"
 command-size-usage:
   - "//size - Show selection dimensions"
   - "//size --count - Count blocks in the selection"
+
+command-sel-description: "Choose the selection mode"
+command-sel-usage: "//sel <cuboid|extend|poly>"
+selection-mode: "Selection mode set to {mode}"
+polygon-invalid: "Invalid polygon or selection limit exceeded."
+
+command-hpos1-description: "Select the targeted block"
+command-hpos1-usage: "//hpos1"
+command-hpos2-description: "Select the targeted block"
+command-hpos2-usage: "//hpos2"
+no-target-block: "No block is in sight."
+polygon-vertex: "Polygon vertex {count} ({x}, {y}, {z})"

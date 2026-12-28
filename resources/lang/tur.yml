@@ -198,3 +198,15 @@ command-size-description: "Seçili alanın boyutlarını göster"
 command-size-usage:
   - "//size - Seçimin boyutlarını göster"
   - "//size --count - Seçimdeki blokları say"
+
+command-sel-description: "Seçim modunu belirler"
+command-sel-usage: "//sel <cuboid|extend|poly>"
+selection-mode: "Seçim modu {mode} olarak ayarlandı"
+polygon-invalid: "Çokgen geçersiz veya seçim sınırı aşıldı."
+
+command-hpos1-description: "Hedeflenen bloğu seç"
+command-hpos1-usage: "//hpos1"
+command-hpos2-description: "Hedeflenen bloğu seç"
+command-hpos2-usage: "//hpos2"
+no-target-block: "Görüş alanında blok yok."
+polygon-vertex: "Çokgen köşesi {count} ({x}, {y}, {z})"

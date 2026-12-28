@@ -198,3 +198,15 @@ command-size-description: "Parāda atlasītā apgabala izmērus"
 command-size-usage:
   - "//size - Parāda atlases izmērus"
   - "//size --count - Saskaita blokus atlasē"
+
+command-sel-description: "Izvēlas atlases režīmu"
+command-sel-usage: "//sel <cuboid|extend|poly>"
+selection-mode: "Atlases režīms iestatīts uz {mode}"
+polygon-invalid: "Nederīgs daudzstūris vai pārsniegts atlases ierobežojums."
+
+command-hpos1-description: "Atlasīt bloku, uz kuru tēmē"
+command-hpos1-usage: "//hpos1"
+command-hpos2-description: "Atlasīt bloku, uz kuru tēmē"
+command-hpos2-usage: "//hpos2"
+no-target-block: "Redzes laukā nav bloka."
+polygon-vertex: "Daudzstūra virsotne {count} ({x}, {y}, {z})"

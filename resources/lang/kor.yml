@@ -198,3 +198,15 @@ command-size-description: "선택 영역의 크기를 표시합니다"
 command-size-usage:
   - "//size - 선택 영역의 치수를 표시합니다"
   - "//size --count - 선택 영역의 블록 수를 셉니다"
+
+command-sel-description: "선택 모드를 변경합니다"
+command-sel-usage: "//sel <cuboid|extend|poly>"
+selection-mode: "선택 모드를 {mode}(으)로 설정했습니다"
+polygon-invalid: "다각형이 잘못되었거나 선택 한도를 초과했습니다."
+
+command-hpos1-description: "조준한 블록 선택"
+command-hpos1-usage: "//hpos1"
+command-hpos2-description: "조준한 블록 선택"
+command-hpos2-usage: "//hpos2"
+no-target-block: "시야에 블록이 없습니다."
+polygon-vertex: "다각형 꼭짓점 {count} ({x}, {y}, {z})"

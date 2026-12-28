@@ -13,6 +13,7 @@ use platz1de\EasyEdit\selection\ExpandingStaticBlockListSelection;
 use platz1de\EasyEdit\selection\LinearSelection;
 use platz1de\EasyEdit\selection\NonSavingBlockListSelection;
 use platz1de\EasyEdit\selection\Pyramid;
+use platz1de\EasyEdit\selection\PolygonSelection;
 use platz1de\EasyEdit\selection\Sphere;
 use platz1de\EasyEdit\selection\StaticBlockListSelection;
 use platz1de\EasyEdit\selection\Torus;
@@ -50,6 +51,7 @@ class SelectionSerializer
 			LinearSelection::class => LinearSelection::fastDeserialize($payload),
 			NonSavingBlockListSelection::class => NonSavingBlockListSelection::fastDeserialize($payload),
 			Pyramid::class => Pyramid::fastDeserialize($payload),
+			PolygonSelection::class => PolygonSelection::fastDeserialize($payload),
 			Sphere::class => Sphere::fastDeserialize($payload),
 			StaticBlockListSelection::class => StaticBlockListSelection::fastDeserialize($payload),
 			Torus::class => Torus::fastDeserialize($payload),

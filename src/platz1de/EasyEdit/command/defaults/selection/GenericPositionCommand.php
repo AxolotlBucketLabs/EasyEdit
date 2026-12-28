@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\command\defaults\selection;
 
 use platz1de\EasyEdit\command\EasyEditCommand;
+use platz1de\EasyEdit\command\exception\NoTargetBlockException;
 use platz1de\EasyEdit\command\FlagArgumentParser;
 use platz1de\EasyEdit\command\flags\CommandFlag;
 use platz1de\EasyEdit\command\flags\CommandFlagCollection;
@@ -16,10 +17,10 @@ class GenericPositionCommand extends EasyEditCommand
 {
 	use FlagArgumentParser;
 
-	public function __construct(private int $number)
+	public function __construct(private int $number, private bool $targeted = false)
 	{
-		parent::__construct("/pos$number", [KnownPermissions::PERMISSION_SELECT], ["/$number"]);
-		$this->flagOrder = ["x" => false, "y" => false, "z" => false];
+		parent::__construct($targeted ? "/hpos$number" : "/pos$number", [KnownPermissions::PERMISSION_SELECT], $targeted ? [] : ["/$number"]);
+		$this->flagOrder = $targeted ? [] : ["x" => false, "y" => false, "z" => false];
 	}
 
 	/**
@@ -28,6 +29,14 @@ class GenericPositionCommand extends EasyEditCommand
 	 */
 	public function process(Session $session, CommandFlagCollection $flags): void
 	{
+		if ($this->targeted) {
+			$block = $session->asPlayer()->getTargetBlock(100);
+			if ($block === null) {
+				throw new NoTargetBlockException();
+			}
+			$session->selectPos($block->getPosition(), $this->number);
+			return;
+		}
 		if ($flags->hasFlag("x") && $flags->hasFlag("y") && $flags->hasFlag("z")) {
 			$session->selectPos(Position::fromObject(ArgumentParser::parseCoordinates($session, $flags->getStringFlag("x"), $flags->getStringFlag("y"), $flags->getStringFlag("z")), $session->asPlayer()->getPosition()->getWorld()), $this->number);
 		} else {
@@ -41,6 +50,9 @@ class GenericPositionCommand extends EasyEditCommand
 	 */
 	public function getKnownFlags(Session $session): array
 	{
+		if ($this->targeted) {
+			return [];
+		}
 		//TODO: Turn these into integers (handle special cases like ~ and ^ while parsing flags)
 		return [
 			"x" => new StringCommandFlag("x"),
