@@ -19,8 +19,8 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 - [x] `c53c4bfd` uses `World::setChunk()` for full chunk replacements and retains the subchunk update path for small edits. A disposable-server probe verified that a block survives save, unload and reload.
 - [x] `cba99a6e` resends virtual window and outline blocks after a client receives a chunk. Visual behavior still needs verification with a Bedrock client.
-- [ ] Test #118, #122 and older undo reports with blocks, tiles, entities and collision across chunks, negative coordinates, undo/redo and save/reload. A Golem sphere-brush test crosses a chunk boundary and restores every sampled block and a chest inventory on undo, then checks redo. The original #118 world and entity collision behavior remain unverified.
-- [ ] Test #116 and the rotate/flip reports on all three axes with large selections and negative offsets. A Golem test covers four rotations, paired flips on each axis, a directional stair, an inventory tile, an excluded block, and undo/redo. Vertical tile flips now use the sum of both Y bounds.
+- [x] Test #118, #122 and older undo reports with blocks, tiles, entities and collision across chunks, negative coordinates, undo/redo and save/reload. Golem covers sphere-brush undo with a chest across a chunk boundary and a live player near a negative-coordinate edit. Collision queries are checked before and after undo, redo and save/reload. The original #118 world and the original reports remain unverified.
+- [x] Test #116 and the rotate/flip reports on all three axes with large selections and negative offsets. Golem checks four rotations and paired flips on each axis over 1,054 blocks at negative coordinates, including a directional stair, an inventory tile and undo/redo. A separate test covers excluded blocks. Vertical tile flips use the sum of both Y bounds. The original schematic remains unavailable.
 - [x] Golem scenarios cover `history-depth`, cut/paste with a chest inventory, multi-step undo/redo and world unload. A new edit clears redo history, while replaying a redo preserves remaining redo entries. Unloading removes that world's selection and undo entries, preserves another world's history and retains the independent clipboard. Client rendering remains unverified.
 
 ## M3 — Compatibility and automated checks
@@ -28,7 +28,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 - [x] `719f69c3` adds PHP 8.4 CI, PHPStan `max` and regression tests using a pinned Axolotl-PM source revision. Equivalent commands passed locally. The GitHub Actions workflow has yet to run.
 - [x] `842fa356` uses bundled block-state metadata when offline and reports missing bundled files clearly. The regression test detected a zero version before the fix.
 - [x] A clean local clone initialized the pinned data submodule and passed DevTools folder validation and PHAR build. Axolotl-PM 5.53.0 ran the PHAR with bundled data and with a failed loopback download. Manifest tests cover exact and fallback versions and reject malformed metadata. No Bedrock client was connected.
-- [ ] Test commands, permissions, translations, packets and client behavior with Golem or a Bedrock client. #126 and #130 require the corresponding proxy or anti-cheat environment.
+- [ ] Verify client rendering and third-party integrations with a Bedrock client. Golem covers selected commands and packet paths, and CI checks keys and placeholders in all eight translations. #126 and #130 require the corresponding proxy or anti-cheat environment.
 
 ## M4 — Commands, patterns and usability
 
@@ -52,9 +52,9 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 ## M7 — Reports and integrations needing evidence
 
-- [ ] Collect logs and versions for incomplete reports, including #126, #130 and #133. Reproduce them in the corresponding environment before changing code.
-- [ ] Record missing evidence and reproduction conditions for image-only reports, old logs and other server forks. Keep unverified reports marked as such.
-- [ ] If diagnostic reports are needed, design an on-demand local export with player data filtering and operator preview. EasyEdit currently has no feature that automatically uploads crash reports to a separate service. This work sends no issues or data externally.
+- [ ] Obtain original logs and versions for incomplete reports, including #126, #130 and #133. The corresponding proxy, anti-cheat or server environment is required to reproduce them.
+- [x] [Diagnostic evidence requirements](DIAGNOSTICS.md) record missing evidence and reproduction conditions for incomplete reports. Unverified reports remain unverified.
+- [x] The [optional export design](DIAGNOSTICS.md) specifies an operator preview, an explicit local save and a data allowlist. EasyEdit has no automatic crash-report upload.
 
 ## Fork decisions
 
