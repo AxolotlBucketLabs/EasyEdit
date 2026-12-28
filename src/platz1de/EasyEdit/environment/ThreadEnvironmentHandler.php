@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\environment;
 
 use platz1de\EasyEdit\task\editing\ChunkedTask;
+use platz1de\EasyEdit\selection\cubic\ChunkRange;
 use platz1de\EasyEdit\task\editing\EditTaskHandler;
 use platz1de\EasyEdit\task\editing\GroupedChunkHandler;
 use platz1de\EasyEdit\thread\chunk\ChunkHandler;
@@ -37,7 +38,7 @@ abstract class ThreadEnvironmentHandler
 	 * @param ChunkedTask         $task
 	 * @param GroupedChunkHandler $chunkHandler
 	 * @param EditTaskHandler     $editHandler
-	 * @param int[]               $chunks
+	 * @param array<array-key, int>|ChunkRange     $chunks
 	 */
-	abstract public function executeChunkedTask(ChunkedTask $task, GroupedChunkHandler $chunkHandler, EditTaskHandler $editHandler, array $chunks): void;
+	abstract public function executeChunkedTask(ChunkedTask $task, GroupedChunkHandler $chunkHandler, EditTaskHandler $editHandler, array|ChunkRange $chunks): void;
 }

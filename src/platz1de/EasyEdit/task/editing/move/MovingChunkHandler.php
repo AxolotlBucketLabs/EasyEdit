@@ -90,7 +90,7 @@ class MovingChunkHandler extends GroupedChunkHandler
 		if ($world === null) {
 			return false;
 		}
-		foreach ($selection->getNeededChunks() as $chunk) {
+		foreach ($selection->iterateNeededChunks() as $chunk) {
 			World::getXZ($chunk, $x, $z);
 			if (!$world->isChunkLoaded($x, $z)) {
 				return false;

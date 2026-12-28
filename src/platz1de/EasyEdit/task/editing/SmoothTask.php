@@ -71,7 +71,7 @@ class SmoothTask extends ExecutableTask
 			EditThread::getInstance()->waitForData();
 		}
 
-		$undo = new StaticBlockListSelection($selection->getWorldName(), $selection->getPos1(), $selection->getPos2());
+		$undo = new StaticBlockListSelection($selection->getWorldName(), $selection->getPos1(), $selection->getPos2(), false);
 		$editHandler = new EditTaskHandler($selection->getWorldName(), $undo);
 		foreach ($chunkHandler->getChunks() as $index => $chunk) {
 			$editHandler->setChunk($index, $chunk);

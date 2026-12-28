@@ -16,14 +16,22 @@ class ReferencedChunkManager
 	 */
 	private array $chunks = [];
 
-	public function __construct(string $world)
+	public function __construct(string $world, private bool $createMissing = false)
 	{
 		$this->world = $world;
 	}
 
 	public function getChunk(int $hash): ChunkInformation
 	{
+		if ($this->createMissing && !isset($this->chunks[$hash])) {
+			$this->chunks[$hash] = ChunkInformation::empty();
+		}
 		return $this->chunks[$hash] ?? throw new UnexpectedValueException("Chunk " . $hash . " is not loaded");
+	}
+
+	public function hasChunk(int $hash): bool
+	{
+		return isset($this->chunks[$hash]);
 	}
 
 	public function setChunk(int $hash, ?ChunkInformation $chunk): void

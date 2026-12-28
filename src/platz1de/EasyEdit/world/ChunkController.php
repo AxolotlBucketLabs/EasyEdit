@@ -126,20 +126,21 @@ class ChunkController
 		$palette = [];
 		$pos1 = $pos1->toChunk();
 		$pos2 = $pos2->toChunk();
-		for ($x = $pos1->x; $x <= $pos2->x; $x++) {
-			for ($z = $pos1->z; $z <= $pos2->z; $z++) {
-				$chunk = $this->world->getChunk(World::chunkHash($x, $z));
-				for ($y = $pos1->y; $y <= $pos2->y; $y++) {
-					$subChunk = $chunk->getChunk()->getSubChunk($y);
-					$p = $subChunk->getBlockLayers();
-					if ($p !== []) {
-						foreach ($p[0]->getPalette() as $block) {
-							if (!is_int($block)) {
-								throw new \UnexpectedValueException("Invalid block palette entry");
-							}
-							if ($block !== 0) {
-								$palette[$block] = $block;
-							}
+		foreach ($this->world->getChunks() as $hash => $chunk) {
+			World::getXZ($hash, $x, $z);
+			if ($x < $pos1->x || $x > $pos2->x || $z < $pos1->z || $z > $pos2->z) {
+				continue;
+			}
+			for ($y = $pos1->y; $y <= $pos2->y; $y++) {
+				$subChunk = $chunk->getChunk()->getSubChunk($y);
+				$p = $subChunk->getBlockLayers();
+				if ($p !== []) {
+					foreach ($p[0]->getPalette() as $block) {
+						if (!is_int($block)) {
+							throw new \UnexpectedValueException("Invalid block palette entry");
+						}
+						if ($block !== 0) {
+							$palette[$block] = $block;
 						}
 					}
 				}

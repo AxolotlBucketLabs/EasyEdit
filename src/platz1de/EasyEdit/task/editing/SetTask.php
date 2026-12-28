@@ -12,8 +12,9 @@ use platz1de\EasyEdit\selection\constructor\ShapeConstructor;
 use platz1de\EasyEdit\selection\LinearSelection;
 use platz1de\EasyEdit\selection\Selection;
 use platz1de\EasyEdit\selection\SelectionContext;
+use platz1de\EasyEdit\selection\cubic\ChunkRange;
+use platz1de\EasyEdit\selection\StaticBlockListSelection;
 use platz1de\EasyEdit\selection\VerticalStaticBlockListSelection;
-use platz1de\EasyEdit\task\editing\cubic\CubicStaticUndo;
 use platz1de\EasyEdit\utils\ExtendedBinaryStream;
 use platz1de\EasyEdit\world\HeightMapCache;
 use pocketmine\block\Block;
@@ -21,10 +22,6 @@ use pocketmine\block\BlockTypeIds;
 
 class SetTask extends SelectionEditTask
 {
-	use CubicStaticUndo {
-		CubicStaticUndo::createUndoBlockList as private getDefaultBlockList;
-	}
-
 	protected Pattern $pattern;
 
 	/**
@@ -44,8 +41,16 @@ class SetTask extends SelectionEditTask
 
 	public function calculateEffectiveComplexity(): int
 	{
-		//TODO: Add complexity of patterns
-		return $this->getSelection()->getSize()->volume() * 2;
+		$min = $this->getSelection()->getPos1();
+		$max = $this->getSelection()->getPos2();
+		$volume = (float) (abs($max->x - $min->x) + 1) * (abs($max->y - $min->y) + 1) * (abs($max->z - $min->z) + 1) * 2;
+		return $volume >= (float) PHP_INT_MAX ? PHP_INT_MAX : (int) $volume;
+	}
+
+	/** @return array<array-key, int>|ChunkRange */
+	protected function getTaskChunks(): array|ChunkRange
+	{
+		return $this->getSelection()->iterateNeededChunks();
 	}
 
 	/**
@@ -85,9 +90,9 @@ class SetTask extends SelectionEditTask
 			return new BinaryBlockListStream($this->getTargetWorld());
 		}
 		if ($this->pattern->contains(GravityPattern::class)) {
-			return new VerticalStaticBlockListSelection($this->getTargetWorld(), $this->getSelection()->getPos1(), $this->getSelection()->getPos2());
+			return new VerticalStaticBlockListSelection($this->getTargetWorld(), $this->getSelection()->getPos1(), $this->getSelection()->getPos2(), false);
 		}
-		return $this->getDefaultBlockList();
+		return new StaticBlockListSelection($this->getTargetWorld(), $this->getSelection()->getPos1(), $this->getSelection()->getPos2(), false);
 	}
 
 	public function putData(ExtendedBinaryStream $stream): void

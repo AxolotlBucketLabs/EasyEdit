@@ -44,7 +44,7 @@ class CountTask extends ExecutableTask implements ChunkedTask
 		$chunkHandler = new SingleChunkHandler($this->selection->asSelection()->getWorldName());
 		EasyEdit::getEnv()->initChunkHandler($chunkHandler);
 		$editHandler = new EditTaskHandler($this->selection->asSelection()->getWorldName(), new NonSavingBlockListSelection());
-		EasyEdit::getEnv()->executeChunkedTask($this, $chunkHandler, $editHandler, $this->selection->asSelection()->getNeededChunks());
+		EasyEdit::getEnv()->executeChunkedTask($this, $chunkHandler, $editHandler, $this->selection->asSelection()->iterateNeededChunks());
 
 		EditThread::getInstance()->debug("Task " . $this->getTaskName() . ":" . $this->getTaskId() . " was executed successful, counting " . $editHandler->getReadBlockCount() . " blocks");
 		return $this->toTaskResult();

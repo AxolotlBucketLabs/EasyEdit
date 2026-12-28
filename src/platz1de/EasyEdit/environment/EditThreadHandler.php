@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\environment;
 
 use platz1de\EasyEdit\task\CancelException;
+use platz1de\EasyEdit\selection\cubic\ChunkRange;
 use platz1de\EasyEdit\task\editing\ChunkedTask;
 use platz1de\EasyEdit\task\editing\EditTaskHandler;
 use platz1de\EasyEdit\task\editing\GroupedChunkHandler;
@@ -78,13 +79,41 @@ class EditThreadHandler extends ThreadEnvironmentHandler
 	 * @param ChunkedTask         $task
 	 * @param GroupedChunkHandler $chunkHandler
 	 * @param EditTaskHandler     $editHandler
-	 * @param int[]               $chunks
+	 * @param array<array-key, int>|ChunkRange     $chunks
 	 * @throws CancelException
 	 */
-	public function executeChunkedTask(ChunkedTask $task, GroupedChunkHandler $chunkHandler, EditTaskHandler $editHandler, array $chunks): void
+	public function executeChunkedTask(ChunkedTask $task, GroupedChunkHandler $chunkHandler, EditTaskHandler $editHandler, array|ChunkRange $chunks): void
 	{
 		$constructors = iterator_to_array($task->prepareConstructors($editHandler), false);
-		$left = $total = $chunkHandler->requestAll($chunks, $constructors);
+		if (is_array($chunks)) {
+			$this->executeBatch($chunks, $constructors, $chunkHandler, $editHandler, 0, count($chunks));
+			return;
+		}
+		$total = count($chunks);
+		$processed = 0;
+		$batch = [];
+		foreach ($chunks as $chunk) {
+			$batch[] = $chunk;
+			if (count($batch) === ChunkRequestManager::MAX_REQUEST) {
+				$this->executeBatch($batch, $constructors, $chunkHandler, $editHandler, $processed, $total);
+				$processed += count($batch);
+				$batch = [];
+			}
+		}
+		if ($batch !== []) {
+			$this->executeBatch($batch, $constructors, $chunkHandler, $editHandler, $processed, $total);
+		}
+	}
+
+	/**
+	 * @param int[] $chunks
+	 * @param \platz1de\EasyEdit\selection\constructor\ShapeConstructor[] $constructors
+	 * @throws CancelException
+	 */
+	private function executeBatch(array $chunks, array $constructors, GroupedChunkHandler $chunkHandler, EditTaskHandler $editHandler, int $processed, int $total): void
+	{
+		$left = $chunkHandler->requestAll($chunks, $constructors);
+		$batchTotal = $left;
 		while (true) {
 			EditThread::getInstance()->checkExecution();
 			if (($key = $chunkHandler->getNextChunk()) !== null) {
@@ -100,8 +129,8 @@ class EditThreadHandler extends ThreadEnvironmentHandler
 					$constructor->moveTo($key);
 				}
 
-				EditThread::getInstance()->debug("Chunk " . $key . " was edited successful, " . $left . " chunks left");
-				$this->postProgress(($total - $left) / $total);
+				EditThread::getInstance()->debug("Chunk " . $key . " was edited successful, " . $left . " chunks left in batch");
+				$this->postProgress(($processed + $batchTotal - $left) / $total);
 
 				$editHandler->finish();
 			}

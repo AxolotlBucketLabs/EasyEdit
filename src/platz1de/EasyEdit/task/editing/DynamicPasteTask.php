@@ -119,7 +119,7 @@ class DynamicPasteTask extends SelectionEditTask
 	 */
 	public function createUndoBlockList(): BlockListSelection
 	{
-		return new StaticBlockListSelection($this->getTargetWorld(), $this->getSelection()->getPos1()->offset($this->getSelection()->getPoint()), $this->getSelection()->getPos2()->offset($this->getSelection()->getPoint()));
+		return new StaticBlockListSelection($this->getTargetWorld(), $this->getSelection()->getPos1()->offset($this->getSelection()->getPoint()), $this->getSelection()->getPos2()->offset($this->getSelection()->getPoint()), false);
 	}
 
 	public function getTargetWorld(): string

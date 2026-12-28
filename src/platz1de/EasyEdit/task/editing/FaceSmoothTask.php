@@ -42,7 +42,7 @@ final class FaceSmoothTask extends ExecutableTask
         $p = $this->point;
         $min = new BlockVector($p->x - $r, max(World::Y_MIN, $p->y - $r), $p->z - $r);
         $max = new BlockVector($p->x + $r, min(World::Y_MAX - 1, $p->y + $r), $p->z + $r);
-        $this->undo = new StaticBlockListSelection($this->world, $min, $max);
+        $this->undo = new StaticBlockListSelection($this->world, $min, $max, false);
         $this->handler = new EditTaskHandler($this->world, $this->undo);
         $chunks = new FullChunkHandler($this->world);
         EasyEdit::getEnv()->initChunkHandler($chunks);

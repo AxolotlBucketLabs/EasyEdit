@@ -13,6 +13,7 @@ use platz1de\EasyEdit\task\editing\EditTaskHandler;
 use platz1de\EasyEdit\task\editing\GroupedChunkHandler;
 use platz1de\EasyEdit\task\editing\SelectionEditTask;
 use platz1de\EasyEdit\utils\ExtendedBinaryStream;
+use platz1de\EasyEdit\utils\WorldBounds;
 use pocketmine\block\VanillaBlocks;
 use pocketmine\world\World;
 
@@ -24,12 +25,13 @@ class MoveTask extends SelectionEditTask
 	 */
 	public function __construct(Selection $selection, private BlockOffsetVector $direction)
 	{
+		WorldBounds::checkHorizontalOffset($selection->getPos1(), $selection->getPos2(), $direction);
 		parent::__construct($selection);
 	}
 
 	public function calculateEffectiveComplexity(): int
 	{
-		return $this->getSelection()->getSize()->volume() * 2;
+		return BlockOffsetVector::multiplySaturated($this->getSelection()->getSize()->volume(), 2);
 	}
 
 	/**
@@ -91,7 +93,7 @@ class MoveTask extends SelectionEditTask
 	 */
 	public function createUndoBlockList(): BlockListSelection
 	{
-		return new StaticBlockListSelection($this->getTargetWorld(), BlockVector::minComponents($this->getSelection()->getPos1(), $this->getSelection()->getPos1()->offset($this->direction)), BlockVector::maxComponents($this->getSelection()->getPos2(), $this->getSelection()->getPos2()->offset($this->direction)));
+		return new StaticBlockListSelection($this->getTargetWorld(), BlockVector::minComponents($this->getSelection()->getPos1(), $this->getSelection()->getPos1()->offset($this->direction)), BlockVector::maxComponents($this->getSelection()->getPos2(), $this->getSelection()->getPos2()->offset($this->direction)), false);
 	}
 
 	public function putData(ExtendedBinaryStream $stream): void

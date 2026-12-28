@@ -2,8 +2,6 @@
 
 namespace platz1de\EasyEdit\selection\cubic;
 
-use pocketmine\world\World;
-
 trait CubicChunkLoader
 {
 	/**
@@ -11,16 +9,12 @@ trait CubicChunkLoader
 	 */
 	public function getNeededChunks(): array
 	{
-		$chunks = [];
-		$start = $this->getPos1();
-		$end = $this->getPos2();
+		return iterator_to_array($this->iterateNeededChunks(), false);
+	}
 
-		for ($x = $start->x >> 4; $x <= $end->x >> 4; $x++) {
-			for ($z = $start->z >> 4; $z <= $end->z >> 4; $z++) {
-				$chunks[] = World::chunkHash($x, $z);
-			}
-		}
-		return $chunks;
+	public function iterateNeededChunks(): ChunkRange
+	{
+		return new ChunkRange($this->getPos1(), $this->getPos2());
 	}
 
 	///**

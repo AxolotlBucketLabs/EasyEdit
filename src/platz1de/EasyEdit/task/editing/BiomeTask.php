@@ -34,7 +34,7 @@ class BiomeTask extends SelectionEditTask
     public function createUndoBlockList(): BlockListSelection
     {
         $selection = $this->getSelection();
-        return new StaticBlockListSelection($this->getTargetWorld(), $selection->getPos1(), $selection->getPos2());
+        return new StaticBlockListSelection($this->getTargetWorld(), $selection->getPos1(), $selection->getPos2(), false);
     }
 
     /** @return Generator<ShapeConstructor> */

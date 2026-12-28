@@ -21,7 +21,7 @@ class StaticBlockListSelection extends ChunkManagedBlockList
 
 	public function createSafeClone(): StaticBlockListSelection
 	{
-		$clone = new self($this->getWorldName(), $this->getPos1(), $this->getPos2());
+		$clone = new self($this->getWorldName(), $this->getPos1(), $this->getPos2(), false);
 		foreach ($this->getManager()->getChunks() as $hash => $chunk) {
 			$clone->getManager()->setChunk($hash, $chunk);
 		}

@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\task\editing\stack;
 
 use Generator;
+use platz1de\EasyEdit\command\exception\InvalidUsageException;
 use platz1de\EasyEdit\math\BlockOffsetVector;
 use platz1de\EasyEdit\result\EditTaskResult;
 use platz1de\EasyEdit\selection\constructor\ShapeConstructor;
@@ -16,6 +17,7 @@ use platz1de\EasyEdit\utils\ExtendedBinaryStream;
 use platz1de\EasyEdit\world\HeightMapCache;
 use pocketmine\block\Block;
 use pocketmine\math\Axis;
+use pocketmine\utils\Limits;
 use pocketmine\world\World;
 use UnexpectedValueException;
 
@@ -33,12 +35,23 @@ class StackTask extends SelectionEditTask
 	 */
 	public function __construct(Selection $selection, private BlockOffsetVector $direction, private bool $insert = false)
 	{
+		if ((int) ($direction->x !== 0) + (int) ($direction->y !== 0) + (int) ($direction->z !== 0) !== 1) {
+			throw new InvalidUsageException();
+		}
+		$axis = $direction->y !== 0 ? Axis::Y : ($direction->x !== 0 ? Axis::X : Axis::Z);
+		if ($axis !== Axis::Y) {
+			$shift = (float) $selection->getSize()->getComponent($axis) * $direction->getComponent($axis);
+			if ($shift < Limits::INT32_MIN - $selection->getPos1()->getComponent($axis)
+				|| $shift > Limits::INT32_MAX - $selection->getPos2()->getComponent($axis)) {
+				throw new InvalidUsageException();
+			}
+		}
 		parent::__construct($selection);
 	}
 
 	public function calculateEffectiveComplexity(): int
 	{
-		return $this->getSelection()->getSize()->volume() * $this->direction->cubicVolume();
+		return BlockOffsetVector::multiplySaturated($this->getSelection()->getSize()->volume(), $this->direction->cubicVolume());
 	}
 
 	public function getSelection(): StackingHelper

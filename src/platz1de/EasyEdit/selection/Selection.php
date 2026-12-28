@@ -7,6 +7,7 @@ use Generator;
 use platz1de\EasyEdit\math\BlockOffsetVector;
 use platz1de\EasyEdit\math\BlockVector;
 use platz1de\EasyEdit\selection\constructor\ShapeConstructor;
+use platz1de\EasyEdit\selection\cubic\ChunkRange;
 use platz1de\EasyEdit\selection\identifier\SelectionIdentifier;
 use platz1de\EasyEdit\utils\ExtendedBinaryStream;
 use platz1de\EasyEdit\world\ReferencedWorldHolder;
@@ -45,6 +46,12 @@ abstract class Selection implements SelectionIdentifier
 	 * @return int[]
 	 */
 	abstract public function getNeededChunks(): array;
+
+	/** @return array<array-key, int>|ChunkRange */
+	public function iterateNeededChunks(): array|ChunkRange
+	{
+		return $this->getNeededChunks();
+	}
 
 	/**
 	 * @return BlockVector

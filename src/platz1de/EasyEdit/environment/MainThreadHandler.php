@@ -2,6 +2,8 @@
 
 namespace platz1de\EasyEdit\environment;
 
+use platz1de\EasyEdit\selection\cubic\ChunkRange;
+
 use platz1de\EasyEdit\task\editing\ChunkedTask;
 use platz1de\EasyEdit\task\editing\EditTaskHandler;
 use platz1de\EasyEdit\task\editing\GroupedChunkHandler;
@@ -110,13 +112,13 @@ class MainThreadHandler extends ThreadEnvironmentHandler
 	 * @param ChunkedTask         $task
 	 * @param GroupedChunkHandler $chunkHandler
 	 * @param EditTaskHandler     $editHandler
-	 * @param int[]               $chunks
+	 * @param array<array-key, int>|ChunkRange     $chunks
 	 */
-	public function executeChunkedTask(ChunkedTask $task, GroupedChunkHandler $chunkHandler, EditTaskHandler $editHandler, array $chunks): void
+	public function executeChunkedTask(ChunkedTask $task, GroupedChunkHandler $chunkHandler, EditTaskHandler $editHandler, array|ChunkRange $chunks): void
 	{
 		$constructors = iterator_to_array($task->prepareConstructors($editHandler), false);
 		$this->isChunkPaused = true;
-		$chunkHandler->requestAll($chunks, $constructors);
+		$chunkHandler->requestAll(is_array($chunks) ? $chunks : iterator_to_array($chunks, false), $constructors);
 		$this->isChunkPaused = false;
 		//Process all at once so relations are correct
 		foreach ($this->chunkRequestQueue as $chunk) {

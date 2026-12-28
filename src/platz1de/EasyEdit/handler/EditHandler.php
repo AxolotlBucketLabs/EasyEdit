@@ -14,6 +14,7 @@ use UnexpectedValueException;
 
 class EditHandler
 {
+	public const MAIN_THREAD_COMPLEXITY = 31250;
 	/**
 	 * @var TaskResultPromise<*>[]
 	 */
@@ -43,7 +44,7 @@ class EditHandler
 		$promise = new TaskResultPromise();
 		self::$promises[$task->getTaskId()] = $promise;
 		//TODO: Add a config option for this absolutely arbitrary value
-		if ($task->calculateEffectiveComplexity() > 31250 && $task->canExecuteOnMainThread()) { //half this value when pattern complexity is added
+		if ($task->calculateEffectiveComplexity() > self::MAIN_THREAD_COMPLEXITY || !$task->canExecuteOnMainThread()) {
 			TaskInputData::fromTask($task);
 		} else {
 			MainThreadTaskScheduler::getInstance()->enqueueTask($task);

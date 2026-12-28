@@ -11,6 +11,7 @@ use platz1de\EasyEdit\selection\BlockListSelection;
 use platz1de\EasyEdit\selection\identifier\SelectionIdentifier;
 use platz1de\EasyEdit\selection\identifier\SelectionSerializer;
 use platz1de\EasyEdit\selection\Selection;
+use platz1de\EasyEdit\selection\cubic\ChunkRange;
 use platz1de\EasyEdit\selection\SelectionContext;
 use platz1de\EasyEdit\task\ExecutableTask;
 use platz1de\EasyEdit\thread\EditThread;
@@ -54,7 +55,7 @@ abstract class SelectionEditTask extends ExecutableTask implements ChunkedTask
 		EasyEdit::getEnv()->initChunkHandler($handler);
 		$this->undo = $this->createUndoBlockList();
 		$this->handler = new EditTaskHandler($this->getTargetWorld(), $this->undo, $this->mask);
-		EasyEdit::getEnv()->executeChunkedTask($this, $handler, $this->handler, $this->sortChunks($this->getSelection()->getNeededChunks()));
+		EasyEdit::getEnv()->executeChunkedTask($this, $handler, $this->handler, $this->getTaskChunks());
 
 		EditThread::getInstance()->debug("Task " . $this->getTaskName() . ":" . $this->getTaskId() . " was executed successful, changing " . $this->handler->getChangedBlockCount() . " blocks (" . $this->handler->getReadBlockCount() . " read, " . $this->handler->getWrittenBlockCount() . " written)");
 		return $this->toTaskResult();
@@ -78,6 +79,15 @@ abstract class SelectionEditTask extends ExecutableTask implements ChunkedTask
 	public function canExecuteOnMainThread(): bool
 	{
 		return $this->getChunkHandler()->checkLoaded($this->getSelection());
+	}
+
+	/** @return array<array-key, int>|ChunkRange */
+	protected function getTaskChunks(): array|ChunkRange
+	{
+		if ($this->getChunkHandler() instanceof SingleChunkHandler) {
+			return $this->getSelection()->iterateNeededChunks();
+		}
+		return $this->sortChunks($this->getSelection()->getNeededChunks());
 	}
 
 	/**
