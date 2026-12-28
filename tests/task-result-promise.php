@@ -5,6 +5,7 @@ declare(strict_types=1);
 use platz1de\EasyEdit\result\TaskResult;
 use platz1de\EasyEdit\result\TaskResultPromise;
 use platz1de\EasyEdit\session\SessionIdentifier;
+use platz1de\EasyEdit\thread\ThreadData;
 use platz1de\EasyEdit\utils\ExtendedBinaryStream;
 
 $server = getenv('AXOLOTL_PM_DIR');
@@ -54,3 +55,14 @@ foreach (['success', 'failure', 'cancel'] as $outcome) {
 	}
 }
 echo "Task result promise callbacks passed\n";
+
+ThreadData::clear();
+if (ThreadData::getCancelReason()->getName() !== 'Thread shutdown') {
+    throw new RuntimeException('Missing shutdown cancellation reason');
+}
+$reason = SessionIdentifier::internal('test cancellation');
+ThreadData::requirePause($reason);
+if (ThreadData::getCancelReason() !== $reason) {
+    throw new RuntimeException('Explicit cancellation reason was lost');
+}
+ThreadData::clear();

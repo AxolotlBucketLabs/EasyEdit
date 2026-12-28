@@ -5,7 +5,6 @@ namespace platz1de\EasyEdit\thread;
 use platz1de\EasyEdit\result\TaskResult;
 use platz1de\EasyEdit\session\SessionIdentifier;
 use platz1de\EasyEdit\task\ExecutableTask;
-use RuntimeException;
 
 /**
  * @internal
@@ -68,9 +67,7 @@ class ThreadData
 	 */
 	public static function getCancelReason(): SessionIdentifier
 	{
-		if (self::$reason === null) {
-			throw new RuntimeException("No reason for cancel");
-		}
-		return self::$reason;
+		// A killed worker can observe shutdown before it receives a cancellation reason.
+		return self::$reason ?? SessionIdentifier::internal("Thread shutdown");
 	}
 }
