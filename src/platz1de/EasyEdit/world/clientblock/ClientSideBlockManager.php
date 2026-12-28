@@ -12,6 +12,13 @@ class ClientSideBlockManager
 	 */
 	private static array $blocks = [];
 
+	public static function resendChunk(Player $player, int $chunkX, int $chunkZ): void
+	{
+		foreach (self::$blocks[$player->getName()] ?? [] as $block) {
+			$block->resendChunk($player, $chunkX, $chunkZ);
+		}
+	}
+
 	/**
 	 * @param string          $player
 	 * @param ClientSideBlock $block

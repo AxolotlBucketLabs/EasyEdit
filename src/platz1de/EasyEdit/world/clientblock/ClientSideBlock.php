@@ -22,6 +22,8 @@ abstract class ClientSideBlock
 	abstract public function checkResend(Player $player): void;
 
 	abstract public function update(Player $player): void;
+	/** Resend a virtual block after the client receives a replacement chunk. */
+	public function resendChunk(Player $player, int $chunkX, int $chunkZ): void {}
 
 	/**
 	 * @return int

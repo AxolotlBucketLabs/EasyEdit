@@ -56,6 +56,14 @@ class StructureBlockWindow extends ClientSideBlock
 		ClientSideBlockManager::unregisterBlock($player->getName(), $this->getId());
 	}
 
+	public function resendChunk(Player $player, int $chunkX, int $chunkZ): void
+	{
+		$position = $this->block->getPosition();
+		if ($position->getWorld() === $player->getWorld() && ($position->getFloorX() >> 4) === $chunkX && ($position->getFloorZ() >> 4) === $chunkZ) {
+			PacketUtils::sendFakeBlock($player, $this->block);
+		}
+	}
+
 	public function update(Player $player): void
 	{
 		ClientSideBlockManager::unregisterBlock($player->getName(), $this->getId());

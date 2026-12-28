@@ -45,6 +45,17 @@ class StructureBlockOutline extends ClientSideBlock
 		}
 	}
 
+	public function resendChunk(Player $player, int $chunkX, int $chunkZ): void
+	{
+		if (!isset($this->block) || $this->getWorldName() !== $player->getWorld()->getFolderName()) {
+			return;
+		}
+		$position = $this->block->getPosition();
+		if (($position->getFloorX() >> 4) === $chunkX && ($position->getFloorZ() >> 4) === $chunkZ) {
+			PacketUtils::sendFakeBlock($player, $this->block);
+		}
+	}
+
 	public function update(Player $player): void
 	{
 		if ($this->getWorldName() === $player->getWorld()->getFolderName() && !$player->isUsingChunk($this->block->getPosition()->getX() >> 4, $this->block->getPosition()->getZ() >> 4)) {
