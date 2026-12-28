@@ -9,6 +9,30 @@ if (!is_array($defaults)) {
 }
 unset($defaults['message-version']);
 
+$commands = ['pos1', 'pos2', 'undo', 'redo', 'center', 'walls', 'sides',
+    'cut', 'insert', 'merge', 'rpaste', 'istack', 'hsphere', 'hcylinder', 'hcube'];
+$commandDirectory = dirname(__DIR__) . '/src/platz1de/EasyEdit/command/defaults';
+$files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($commandDirectory));
+foreach ($files as $file) {
+    if (!$file->isFile() || $file->getExtension() !== 'php') {
+        continue;
+    }
+    $source = file_get_contents($file->getPathname());
+    if ($source === false) {
+        throw new RuntimeException('Could not read ' . $file->getPathname());
+    }
+    // Commands with dynamically constructed names are listed above.
+    preg_match_all('~parent::__construct\\(\\s*["\']/(?<name>[a-z][a-z0-9-]*)["\']~', $source, $matches);
+    array_push($commands, ...$matches['name']);
+}
+foreach (array_unique($commands) as $command) {
+    foreach (['description', 'usage'] as $field) {
+        if (!array_key_exists("command-$command-$field", $defaults)) {
+            throw new RuntimeException("Missing command-$command-$field in default messages");
+        }
+    }
+}
+
 $placeholders = static function (string|array $value): array {
     $text = is_array($value) ? implode("\n", $value) : $value;
     preg_match_all('/\{[a-zA-Z0-9_-]+\}/', $text, $matches);
