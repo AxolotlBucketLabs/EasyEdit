@@ -12,6 +12,7 @@ use platz1de\EasyEdit\thread\input\task\CancelTaskData;
 use platz1de\EasyEdit\thread\ThreadStats;
 use pocketmine\block\VanillaBlocks;
 use pocketmine\scheduler\ClosureTask;
+use pocketmine\Server;
 
 return static function ($agent, array $params): bool {
     $world = $agent->getServer()->getWorldManager()->getDefaultWorld() ?? throw new RuntimeException('World unavailable');
@@ -21,12 +22,17 @@ return static function ($agent, array $params): bool {
         $GLOBALS['easyedit_cancel_requested'] = false;
         $stats = ThreadStats::getInstance();
         $progress = new ReflectionProperty(ThreadStats::class, 'progress');
+        $useCommand = ($params['command'] ?? false) === true;
         $handler = null;
-        $handler = EasyEdit::getInstance()->getScheduler()->scheduleRepeatingTask(new ClosureTask(static function () use ($session, $stats, $progress, &$handler): void {
+        $handler = EasyEdit::getInstance()->getScheduler()->scheduleRepeatingTask(new ClosureTask(static function () use ($session, $stats, $progress, $useCommand, &$handler): void {
             $value = $progress->getValue($stats);
             if ($stats->hasTask() && $value > 0 && $value < 1) {
                 $GLOBALS['easyedit_cancel_requested'] = true;
-                CancelTaskData::from($session->getIdentifier());
+                if ($useCommand) {
+                    Server::getInstance()->dispatchCommand($session->asPlayer(), '/cancel');
+                } else {
+                    CancelTaskData::from($session->getIdentifier());
+                }
                 $handler->cancel();
             } elseif ($GLOBALS['easyedit_cancel_result'] !== null) {
                 $handler->cancel();
