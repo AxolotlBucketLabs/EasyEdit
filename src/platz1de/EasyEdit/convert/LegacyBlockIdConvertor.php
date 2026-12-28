@@ -3,6 +3,7 @@
 namespace platz1de\EasyEdit\convert;
 
 use platz1de\EasyEdit\thread\block\BlockStateTranslationManager;
+use platz1de\EasyEdit\task\CancelException;
 use platz1de\EasyEdit\thread\EditThread;
 use platz1de\EasyEdit\utils\BlockParser;
 use platz1de\EasyEdit\utils\RepoManager;
@@ -39,6 +40,8 @@ class LegacyBlockIdConvertor
 			self::$conversionFrom = BlockStateTranslationManager::requestRuntimeId($conversionMap, true);
 
 			self::$available = true;
+		} catch (CancelException $e) {
+			throw $e;
 		} catch (Throwable $e) {
 			EditThread::getInstance()->getLogger()->error("Failed to parse conversion data, McEdit schematic conversion is not available");
 			EditThread::getInstance()->getLogger()->debug($e->getMessage());
