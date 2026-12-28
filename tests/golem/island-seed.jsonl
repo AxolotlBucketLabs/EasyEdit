@@ -1,0 +1,17 @@
+{"op":"spawn","args":{"name":"EasySeed"}}
+{"op":"op","player":"EasySeed"}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-island-seed.php","params":{"action":"prepare"}}}
+{"op":"wait","args":{"ticks":200}}
+{"op":"script","args":{"file":"easyedit-island-seed.php","params":{"action":"setup"}}}
+{"op":"script","args":{"file":"easyedit-island-seed.php","params":{"action":"original"}}}
+{"op":"chat","player":"EasySeed","args":{"message":"//island 5 4 123"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-island-seed.php","params":{"action":"first"}}}
+{"op":"chat","player":"EasySeed","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-island-seed.php","params":{"action":"undone"}}}
+{"op":"chat","player":"EasySeed","args":{"message":"//island 5 4 123"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-island-seed.php","params":{"action":"repeat"}}}
+{"op":"reset"}

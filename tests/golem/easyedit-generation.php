@@ -32,6 +32,20 @@ return static function ($agent, array $params): bool {
 		if ($world->getBlockAt(40, 90, 40)->getTypeId() !== BlockTypeIds::OAK_LOG) {
 			throw new RuntimeException("Tree trunk missing");
 		}
+	} elseif ($action === "tree-type") {
+		$type = match ($params["type"]) {
+			"birch" => BlockTypeIds::BIRCH_LOG,
+			"spruce" => BlockTypeIds::SPRUCE_LOG,
+			"jungle" => BlockTypeIds::JUNGLE_LOG,
+			default => throw new RuntimeException("Unknown tree type")
+		};
+		if ($world->getBlockAt(40, 90, 40)->getTypeId() !== $type) {
+			throw new RuntimeException("Expected tree trunk missing");
+		}
+	} elseif ($action === "tree-clear") {
+		if ($world->getBlockAt(40, 90, 40)->getTypeId() !== BlockTypeIds::AIR) {
+			throw new RuntimeException("Tree undo failed");
+		}
 	} elseif ($action === "tree-undone") {
 		if ($world->getBlockAt(40, 90, 40)->getTypeId() !== BlockTypeIds::AIR) {
 			throw new RuntimeException("Tree undo failed");

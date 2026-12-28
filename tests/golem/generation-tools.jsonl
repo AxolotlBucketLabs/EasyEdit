@@ -9,6 +9,23 @@
 {"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"tree"}}}
 {"op":"chat","player":"EasyGen","args":{"message":"//undo"}}
 {"op":"wait","args":{"ticks":60}}
+{"op":"chat","player":"EasyGen","args":{"message":"//tree birch 123"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"tree-type","type":"birch"}}}
+{"op":"chat","player":"EasyGen","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"tree-clear"}}}
+{"op":"chat","player":"EasyGen","args":{"message":"//tree spruce 123"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"tree-type","type":"spruce"}}}
+{"op":"chat","player":"EasyGen","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"tree-clear"}}}
+{"op":"chat","player":"EasyGen","args":{"message":"//tree jungle 123"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"tree-type","type":"jungle"}}}
+{"op":"chat","player":"EasyGen","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
 {"op":"script","args":{"file":"easyedit-generation.php","params":{"action":"tree-undone"}}}
 {"op":"chat","player":"EasyGen","args":{"message":"//island 4 3 123"}}
 {"op":"wait","args":{"ticks":60}}
