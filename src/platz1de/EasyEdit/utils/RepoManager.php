@@ -36,25 +36,17 @@ class RepoManager
 
 		if ($repo !== "") {
 			try {
-				/** @var array<string, array<string, string>> $repoData */
 				$repoData = MixedUtils::decodeJson(MixedUtils::downloadData($repo), 4); //leave room for more complex structures later on
-				if (!isset($repoData[$current]) && (!isset($repoData["latest"]) || !isset($repoData["latest"]["state-version"]))) {
-					throw new InternetException("Downloaded dataRepo has no compatible version or latest state version");
-				}
-				if (isset($repoData[$current])) {
-					self::$repoData = $repoData[$current];
-					self::$version = BlockStateData::CURRENT_VERSION;
-				} else {
-					self::$repoData = $repoData["latest"];
-					self::$version = (int) self::$repoData["state-version"];
+				[$urls, $stateVersion, $cacheVersion, $fallback] = RepoManifest::select($repoData, $current, BlockStateData::CURRENT_VERSION);
+				self::$repoData = $urls;
+				self::$version = $stateVersion;
+				if ($fallback) {
 					EditThread::getInstance()->getLogger()->notice("Couldn't find data for this pocketmine version, using latest (" . (new BlockStateData("dummy", [], self::$version))->getVersionAsString() . ")");
 				}
 				self::$available = true;
 
 				if (ConfigManager::useCache()) {
-					/** @var string $ver */
-					$ver = $repoData["version"];
-					self::$cacheVersion = $ver . "-" . (new BlockStateData("dummy", [], self::$version))->getVersionAsString();
+					self::$cacheVersion = $cacheVersion . "-" . (new BlockStateData("dummy", [], self::$version))->getVersionAsString();
 					$cache = scandir(ConfigManager::getCachePath());
 					if ($cache !== false) {
 						foreach (array_diff($cache, ['.', '..']) as $file) {

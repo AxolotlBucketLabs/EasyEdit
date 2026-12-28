@@ -27,7 +27,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 - [x] `719f69c3` adds PHP 8.4 CI, PHPStan `max` and regression tests using a pinned Axolotl-PM source revision. Equivalent commands passed locally. The GitHub Actions workflow has yet to run.
 - [x] `842fa356` uses bundled block-state metadata when offline and reports missing bundled files clearly. The regression test detected a zero version before the fix.
-- [ ] Check clean-submodule folder and PHAR builds, failed downloads and mismatched data versions. Record server, client and data versions in the results.
+- [x] A clean local clone initialized the pinned data submodule and passed DevTools folder validation and PHAR build. Axolotl-PM 5.53.0 ran the PHAR with bundled data and with a failed loopback download. Manifest tests cover exact and fallback versions and reject malformed metadata. No Bedrock client was connected.
 - [ ] Test commands, permissions, translations, packets and client behavior with Golem or a Bedrock client. #126 and #130 require the corresponding proxy or anti-cheat environment.
 
 ## M4 — Commands, patterns and usability
