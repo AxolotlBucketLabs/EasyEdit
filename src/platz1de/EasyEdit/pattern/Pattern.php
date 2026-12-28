@@ -48,7 +48,7 @@ abstract class Pattern
 		$sum = array_sum(array_map(static function (Pattern $pattern): int {
 			return $pattern->getWeight();
 		}, $this->pieces));
-		$rand = random_int(0, max($sum, 100));
+		$rand = random_int(1, max($sum, 100));
 
 		foreach ($this->pieces as $piece) {
 			$rand -= $piece->getWeight();
