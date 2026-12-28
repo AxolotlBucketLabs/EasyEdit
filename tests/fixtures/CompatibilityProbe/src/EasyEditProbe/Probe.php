@@ -86,6 +86,7 @@ final class Probe extends PluginBase
 		if (!$message instanceof CleanStorageTask || $message->fastSerialize() !== $stream->getBuffer()) {
 			throw new RuntimeException("Worker message failed to round-trip");
 		}
+		$this->getServer()->getPluginManager()->registerEvents(new OutgoingPacketProbe($this), $this);
 		$this->getLogger()->info("EasyEdit compatibility probe passed");
 	}
 }
