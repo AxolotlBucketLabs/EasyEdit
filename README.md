@@ -37,7 +37,9 @@ AXOLOTL_PM_DIR=/path/to/Axolotl-PM /path/to/phpstan analyse -c phpstan.neon
 
 Run `php tests/conversion-data.php` with the same `AXOLOTL_PM_DIR` to validate the bundled conversion and rotation data.
 
-The boot probe and Golem scenario cover selected behavior. A real Bedrock client connection and all editing commands remain unverified. Block conversion uses the bundled data and its version fallback where an exact mapping is unavailable. Automatic data downloads are controlled by `download-data` in the plugin configuration.
+The boot probe and Golem scenarios cover selected behavior. Real Bedrock rendering and third-party integrations remain unverified. Block conversion uses the bundled data and its version fallback where an exact mapping is unavailable. Automatic data downloads are controlled by `download-data` in the plugin configuration.
+
+See [local verification](docs/TESTING.md) for the expanded regression scenarios and [diagnostic evidence](docs/DIAGNOSTICS.md) for crash-report settings.
 
 See the [plugin API](docs/PLUGIN-API.md), [Axolotl-PM roadmap](docs/ROADMAP.md) and [upstream issue and PR triage](docs/UPSTREAM-TRIAGE.md) for compatibility work and remaining validation.
 

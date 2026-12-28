@@ -20,4 +20,4 @@ Represent regions in one world and visit the union of their positions. Overlap m
 
 Copy must preserve holes as unselected cells through paste, rotation and flipping. Undo must record only changed cells, including tile data, and restore each position once. Outlines should show the actual boundary and refresh after chunk delivery. Test overlapping regions, concavity, negative chunk boundaries, thin shapes, copy/paste, tiles and undo/redo on a disposable world before exposing each mode.
 
-The fork implementations are useful references. The current selection, command and outline contracts differ enough that a direct cherry-pick would risk editing outside the selected area. These modes remain unimplemented until the contracts and tests above are in place.
+The fork implementations are useful references. The current selection, command and outline contracts differ enough that a direct cherry-pick would risk editing outside the selected area. Defer these modes for this release. Revisit each one after its serialization, editing and outline contracts have dedicated tests. The existing chunk selection is available now.

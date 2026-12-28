@@ -28,7 +28,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 - [x] `719f69c3` adds PHP 8.4 CI, PHPStan `max` and regression tests using a pinned Axolotl-PM source revision. Equivalent commands passed locally. The GitHub Actions workflow has yet to run.
 - [x] `842fa356` uses bundled block-state metadata when offline and reports missing bundled files clearly. The regression test detected a zero version before the fix.
 - [x] A clean local clone initialized the pinned data submodule and passed DevTools folder validation and PHAR build. Axolotl-PM 5.53.0 ran the PHAR with bundled data and with a failed loopback download. Manifest tests cover exact and fallback versions and reject malformed metadata. No Bedrock client was connected.
-- [ ] Verify client rendering and third-party integrations with a Bedrock client. Golem covers selected commands and packet paths, and CI checks keys and placeholders in all eight translations. #126 and #130 require the corresponding proxy or anti-cheat environment.
+- [ ] Verify client rendering and third-party integrations with a Bedrock client. Golem covers selected commands, permission denial and operator access, and packet paths. CI checks keys and placeholders in all eight translations. #126 and #130 require the corresponding proxy or anti-cheat environment.
 
 ## M4 — Commands, patterns and usability
 
@@ -41,7 +41,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 ## M5 — Selections and performance
 
 - [x] `//chunk` selects the current chunk through the full world height. `//chunk --selection` expands the selection bounds to whole chunks. Tests cover negative coordinates and the selection command.
-- [x] Evaluated Iridia's chunk commands and documented the [selection contracts](SELECTION-DESIGN.md) for polygon, convex and multiple-region modes. These modes remain unimplemented pending their respective tests.
+- [x] Evaluated Iridia's chunk commands and documented the [selection contracts](SELECTION-DESIGN.md) for polygon, convex and multiple-region modes. Defer the latter modes because bounds-only editing could modify unselected blocks. Revisit them with dedicated serialization, editing and outline tests.
 - [x] The [traversal benchmark](SELECTION-PERFORMANCE.md) checks counts and simulated tile positions. A disposable-world comparison measures set, copy, paste and undo with a real chest for the current loop and an adapted historical vector loop. The single-run samples show no consistent end-to-end gain. The original fork's separate lookup changes were not isolated.
 
 ## M6 — Features requiring design
@@ -76,6 +76,6 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 Set `AXOLOTL_PM_DIR` to an Axolotl-PM 5.53.0 checkout with Composer dependencies installed. Run PHPStan with `php "$AXOLOTL_PM_DIR/vendor/bin/phpstan.phar" analyse -c phpstan.neon` and run the CLI tests in `tests/`. The `quality.yml` workflow runs these tests on PHP 8.4. Run `tests/fixtures/ChunkPersistenceProbe` only on a disposable server and world because it edits a block and shuts down the server.
 
-Local validation used PHP 8.4.28 and Axolotl-PM 5.53.0. PHPStan `max` reported no errors, 329 PHP files passed syntax checks, and seven CLI tests passed. DevTools 4.3.0 checked the project structure and built the PHAR. Selected source files and bundled metadata were compared with the PHAR. Golem exercised set, undo, redo, command completion and iteminfo on the PHAR with `download-data: false`. The server exited with code 0. A separate probe confirmed chunk save and reload.
+Local validation used PHP 8.4.28 and Axolotl-PM 5.53.0. PHPStan `max` reported no errors. PHP syntax checks and 15 CLI regression tests passed, including translation checks for eight languages. DevTools 4.3.0 checked the project structure and built the PHAR. Sixteen Golem scenarios passed together, the permission scenario passed separately, and the shutdown-during-edit probe passed. The servers exited with code 0. See [local verification](TESTING.md) for scope and instructions.
 
-These checks cover individual parts of the workflow. Unchecked items still need testing or design as described above. Client rendering, third-party plugins and all history operations have yet to be fully verified.
+The remaining external evidence includes original issue worlds and logs, real-client rendering, and the reported proxy and anti-cheat environments. Polygon, convex and multiple-region selections remain design proposals under the [selection contracts](SELECTION-DESIGN.md).
