@@ -1,0 +1,19 @@
+{"op":"spawn","args":{"name":"EasyPyramid"}}
+{"op":"op","player":"EasyPyramid"}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-pyramid.php","params":{"action":"prepare"}}}
+{"op":"wait","args":{"ticks":100}}
+{"op":"script","args":{"file":"easyedit-pyramid.php","params":{"action":"setup"}}}
+{"op":"chat","player":"EasyPyramid","args":{"message":"//pyramid 3 stone 4"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-pyramid.php","params":{"action":"solid"}}}
+{"op":"chat","player":"EasyPyramid","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-pyramid.php","params":{"action":"undone"}}}
+{"op":"chat","player":"EasyPyramid","args":{"message":"//pyramid 3 stone 4 -h"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-pyramid.php","params":{"action":"hollow"}}}
+{"op":"chat","player":"EasyPyramid","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-pyramid.php","params":{"action":"undone"}}}
+{"op":"reset"}
