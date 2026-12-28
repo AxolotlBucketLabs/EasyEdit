@@ -12,6 +12,13 @@ class SessionManager
 	 */
 	private static array $sessions = [];
 
+	public static function clearWorld(string $world): void
+	{
+		foreach (self::$sessions as $session) {
+			$session->clearWorld($world);
+		}
+	}
+
 	/**
 	 * @param Player|SessionIdentifier|string $player
 	 * @param bool                            $create

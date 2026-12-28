@@ -38,11 +38,11 @@ class StorageModule
 		if (Thread::getCurrentThread() instanceof EditThread) {
 			$id = ++self::$storageSlot;
 			self::$storage[$id] = $selection;
-			$identifier = new StoredSelectionIdentifier($id);
+			$identifier = new StoredSelectionIdentifier($id, $selection->getWorldName() !== "" ? $selection->getWorldName() : null);
 			EditThread::getInstance()->getStats()->updateStorage(count(self::$storage));
 			return $identifier;
 		}
-		$identifier = new StoredSelectionIdentifier(--self::$storageSlot);
+		$identifier = new StoredSelectionIdentifier(--self::$storageSlot, $selection->getWorldName() !== "" ? $selection->getWorldName() : null);
 		InsertStorageTask::from($identifier, $selection);
 		return $identifier;
 	}

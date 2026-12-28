@@ -21,6 +21,7 @@ use pocketmine\event\player\PlayerItemUseEvent;
 use pocketmine\event\player\PlayerJoinEvent;
 use pocketmine\event\player\PlayerMoveEvent;
 use pocketmine\event\player\PlayerQuitEvent;
+use pocketmine\event\world\WorldUnloadEvent;
 use pocketmine\item\Axe;
 use pocketmine\item\BlazeRod;
 use pocketmine\item\Shovel;
@@ -40,6 +41,14 @@ class DefaultEventListener implements Listener
 	 */
 	private static array $cooldown = [];
 	private const CREATIVE_REACH = 5;
+
+	/** @priority MONITOR */
+	public function onWorldUnload(WorldUnloadEvent $event): void
+	{
+		if (!$event->isCancelled()) {
+			SessionManager::clearWorld($event->getWorld()->getFolderName());
+		}
+	}
 
 	/**
 	 * @param BlockBreakEvent $event

@@ -21,7 +21,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 - [x] `cba99a6e` resends virtual window and outline blocks after a client receives a chunk. Visual behavior still needs verification with a Bedrock client.
 - [ ] Test #118, #122 and older undo reports with blocks, tiles, entities and collision across chunks, negative coordinates, undo/redo and save/reload. A Golem sphere-brush test crosses a chunk boundary and restores every sampled block and a chest inventory on undo, then checks redo. The original #118 world and entity collision behavior remain unverified.
 - [ ] Test #116 and the rotate/flip reports on all three axes with large selections and negative offsets. A Golem test covers four rotations, paired flips on each axis, a directional stair, an inventory tile, an excluded block, and undo/redo. Vertical tile flips now use the sum of both Y bounds.
-- [ ] Test `history-depth`, copy/cut/paste and cleanup when a world unloads. Verify rendering and persistence separately.
+- [ ] Test `history-depth`, copy/cut/paste and cleanup when a world unloads. A Golem scenario verifies that unloading removes that world's selection and undo entries, preserves another world's history and retains the independent clipboard. History-depth and cut/paste coverage remain open. Verify rendering and persistence separately.
 
 ## M3 — Compatibility and automated checks
 

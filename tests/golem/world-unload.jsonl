@@ -1,0 +1,12 @@
+{"op":"spawn","args":{"name":"EasyUnload"}}
+{"op":"op","player":"EasyUnload"}
+{"op":"wait","args":{"ticks":100}}
+{"op":"script","args":{"file":"easyedit-world-unload.php","params":{"action":"main"}}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-world-unload.php","params":{"action":"other"}}}
+{"op":"wait","args":{"ticks":120}}
+{"op":"script","args":{"file":"easyedit-world-unload.php","params":{"action":"copy"}}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-world-unload.php","params":{"action":"unload"}}}
+{"op":"wait","args":{"ticks":60}}
+{"op":"script","args":{"file":"easyedit-world-unload.php","params":{"action":"check"}}}

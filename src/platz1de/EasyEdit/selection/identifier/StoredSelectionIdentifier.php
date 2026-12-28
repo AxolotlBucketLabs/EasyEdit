@@ -14,7 +14,12 @@ class StoredSelectionIdentifier implements BlockListSelectionIdentifier
 	/**
 	 * @param int $id
 	 */
-	final public function __construct(private int $id) { }
+	final public function __construct(private int $id, private ?string $world = null) { }
+
+	public function getWorldName(): ?string
+	{
+		return $this->world;
+	}
 
 	public static function invalid(): StoredSelectionIdentifier
 	{
@@ -44,14 +49,20 @@ class StoredSelectionIdentifier implements BlockListSelectionIdentifier
 		$stream = new ExtendedBinaryStream();
 		$stream->putInt($this->id);
 		$stream->putBool($this->delete);
+		$stream->putBool($this->world !== null);
+		if ($this->world !== null) {
+			$stream->putString($this->world);
+		}
 		return $stream->getBuffer();
 	}
 
 	public static function fastDeserialize(string $data): static
 	{
 		$stream = new ExtendedBinaryStream($data);
-		$id = new static($stream->getInt());
-		$id->delete = $stream->getBool();
+		$slot = $stream->getInt();
+		$delete = $stream->getBool();
+		$id = new static($slot, $stream->getBool() ? $stream->getString() : null);
+		$id->delete = $delete;
 		return $id;
 	}
 

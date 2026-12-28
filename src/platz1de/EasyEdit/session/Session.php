@@ -130,6 +130,10 @@ class Session
 		if (!$id->isValid()) {
 			return;
 		}
+		if ($id->getWorldName() !== null && Server::getInstance()->getWorldManager()->getWorldByName($id->getWorldName()) === null) {
+			CleanStorageTask::from([$id]);
+			return;
+		}
 		$this->past->unshift($id);
 
 		if (ConfigManager::getHistoryDepth() !== -1) {
@@ -215,10 +219,41 @@ class Session
 		if (!$id->isValid()) {
 			return;
 		}
+		if ($id->getWorldName() !== null && Server::getInstance()->getWorldManager()->getWorldByName($id->getWorldName()) === null) {
+			CleanStorageTask::from([$id]);
+			return;
+		}
 		if ($this->clipboard->isValid()) {
 			CleanStorageTask::from([$this->clipboard]);
 		}
 		$this->clipboard = $id;
+	}
+
+	/** Release selections and history belonging to an unloaded world. */
+	public function clearWorld(string $world): void
+	{
+		$discard = [];
+		foreach (['past', 'future'] as $property) {
+			$stack = $this->$property;
+			for ($i = $stack->count() - 1; $i >= 0; --$i) {
+				$id = $stack->offsetGet($i);
+				if ($id->getWorldName() === $world) {
+					$discard[] = $id;
+					$stack->offsetUnset($i);
+				}
+			}
+		}
+		if ($this->clipboard->isValid() && $this->clipboard->getWorldName() === $world) {
+			$discard[] = $this->clipboard;
+			$this->clipboard = StoredSelectionIdentifier::invalid();
+		}
+		if (isset($this->selection) && $this->selection->getWorldName() === $world) {
+			unset($this->selection);
+			$this->updateSelectionHighlight();
+		}
+		if ($discard !== []) {
+			CleanStorageTask::from($discard);
+		}
 	}
 
 	/**
