@@ -13,7 +13,7 @@ use platz1de\EasyEdit\world\ReferencedChunkManager;
 
 abstract class ThreadEnvironmentHandler
 {
-	abstract public function submitResultingChunks(ChunkController $controller): void;
+	abstract public function submitResultingChunks(ChunkController $controller, bool $fullChunks = false): void;
 
 	/**
 	 * @param string           $world

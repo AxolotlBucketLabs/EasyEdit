@@ -87,6 +87,7 @@ Selection:
 | //istack [direction] [count]                      | Stack the selected area without overwriting existing terrain | easyedit.edit   |
 | //count [radius] [-d]                             | Count blocks in the selected area                            | easyedit.select |
 | //size [--count]                                  | Show selection bounds and world, optionally scan selected blocks | easyedit.select |
+| //biome <id>                                     | Set the biome within the selection using a registered biome ID | easyedit.edit |
 | //chunk [--selection]                             | Select the current chunk or expand the selection to whole chunks | easyedit.select |
 | //extinguish [radius]                             | Extinguish fire in the selected area                         | easyedit.edit   | //ext                                                                           |
 | //view                                            | View the selected area                                       | easyedit.select | //show<br>also allows exporting as a 3d model (thank mojang for buggy textures) |

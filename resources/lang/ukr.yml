@@ -42,6 +42,7 @@ pattern-invalid: "§cВведений вами шаблон недійсний:\
 
 #Args: {time} {changed}
 blocks-set: "{changed} блоків встановлено за {time} секунд"
+biomes-set: "Оновлено позицій біому: {changed} за {time} секунд"
 blocks-copied: "{changed} блоків скопійовано за {time} секунд"
 blocks-pasted: "{changed} блоків вставлено за {time} секунд"
 blocks-rotated: "{changed} блоків повернуто за {time} секунд"

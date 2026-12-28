@@ -42,6 +42,7 @@ pattern-invalid: "§cMẫu bạn đã nhập không hợp lệ:\n{message}"
 
 #Args: {time} {changed}
 blocks-set: "{changed} khối đã được đặt trong {time}s"
+biomes-set: "Đã cập nhật {changed} vị trí quần xã trong {time}s"
 blocks-copied: "{changed} khối đã được sao chép trong {time}s"
 blocks-pasted: "{changed} khối đã được dán trong {time}s"
 blocks-rotated: "{changed} khối đã được xoay trong {time}s"

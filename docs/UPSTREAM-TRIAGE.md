@@ -86,7 +86,7 @@ GitHub states reflect the audit snapshot. Decisions describe the proposed handli
 | [#81](https://github.com/platz1de/EasyEdit/issues/81) | Closed | Requested brush masks or filters. Checkblock patterns covered part of the request. | M4 · Compare existing brushes and patterns before extending them. |
 | [#82](https://github.com/platz1de/EasyEdit/issues/82) | Closed | Rotate and flip returned zero or failed on a closed generator for large selections. PR #91 is related. | M2 · Test copy, transformations and paste across chunk boundaries. |
 | [#83](https://github.com/platz1de/EasyEdit/issues/83) | Open | Requested skipping selected block types during copy. Merge only skips air during paste. | M4 · Implemented `//copy --exclude <block>`. Golem verified paste, undo and redo. |
-| [#84](https://github.com/platz1de/EasyEdit/issues/84) | Open | Requested biome editing. | M6 · Group with #119 and #141. Include biome history and reload tests. |
+| [#84](https://github.com/platz1de/EasyEdit/issues/84) | Open | Requested biome editing. | M6 · `//biome <id>` supports registered biome IDs with history and save/reload tests. |
 | [#85](https://github.com/platz1de/EasyEdit/issues/85) | Closed | Merge reportedly turned leaves into air. The report lacked confirmation. | M2 · Test copy, transformations and paste across chunk boundaries. |
 | [#86](https://github.com/platz1de/EasyEdit/issues/86) | Closed | CopyTask returned a float where an int was declared. | M2 · Test editing, history and recovery in a disposable world. |
 | [#87](https://github.com/platz1de/EasyEdit/issues/87) | Closed | Asked how to use the held block for set. The maintainer said it was supported. | M4 · Compare current command syntax, block data and behavior. |
@@ -121,7 +121,7 @@ GitHub states reflect the audit snapshot. Decisions describe the proposed handli
 | [#116](https://github.com/platz1de/EasyEdit/issues/116) | Open | A Y-axis flip reported success without changing the structure. The report suggested axis aliases. | M2 · Test Y-axis flips with negative coordinates, directional blocks and tiles. Main contains offset logic. |
 | [#117](https://github.com/platz1de/EasyEdit/issues/117) | Closed | A pasted schematic showed only half the structure. Evidence was incomplete. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
 | [#118](https://github.com/platz1de/EasyEdit/issues/118) | Open | Brush undo turned the area around a sphere into air in one world, risking data loss. | M2 · Prioritize brush undo tests on a copy of the world. The reported data loss remains unconfirmed. |
-| [#119](https://github.com/platz1de/EasyEdit/issues/119) | Open | Requested a //biome command. | M6 · Group with #84 and #141. Test biome save, reload and undo. |
+| [#119](https://github.com/platz1de/EasyEdit/issues/119) | Open | Requested a //biome command. | M6 · Implemented `//biome <id>`, with vertical biome history and save/reload tests. |
 | [#120](https://github.com/platz1de/EasyEdit/issues/120) | Closed | Saving .schem damaged slab and grass states. The maintainer linked a 1.21 data update. | M2 · Test with Axolotl-PM schematic, tile and mapping data. |
 | [#121](https://github.com/platz1de/EasyEdit/issues/121) | Closed | Using /fill outside a selection flooded the map. The reporter misunderstood the command. | M4 · Compare current command syntax, block data and behavior. |
 | [#122](https://github.com/platz1de/EasyEdit/pull/122) | Merged | PR clearing collision-box cache when injecting chunks so entities move correctly. | M2 · Full chunks use World::setChunk and the injection path clears collision cache. See c53c4bfd. |
@@ -143,7 +143,7 @@ GitHub states reflect the audit snapshot. Decisions describe the proposed handli
 | [#138](https://github.com/platz1de/EasyEdit/pull/138) | Closed, unmerged | PR replacing PacketSerializer with ByteBufferWriter, closed without merging. | M3 · Check against the target Axolotl-PM and PHP versions. |
 | [#139](https://github.com/platz1de/EasyEdit/issues/139) | Closed | Missing PacketSerializer. The maintainer identified a duplicate of #134. | M3 · Check against the target Axolotl-PM and PHP versions. |
 | [#140](https://github.com/platz1de/EasyEdit/issues/140) | Closed | Small spheres behaved incorrectly. The maintainer explained the fast-set path difference. | M4 · Compare current command syntax, block data and behavior. |
-| [#141](https://github.com/platz1de/EasyEdit/issues/141) | Open | Requested a biome command, related to #119 and #84. | M6 · Group with #84 and #119. The biome command is not implemented. |
+| [#141](https://github.com/platz1de/EasyEdit/issues/141) | Open | Requested a biome command, related to #119 and #84. | M6 · Implemented `//biome <id>` with undo/redo. |
 | [#142](https://github.com/platz1de/EasyEdit/pull/142) | Merged | PR fixing implicit nullable declarations deprecated in PHP 8.4. | M3 · Main uses explicit nullable declarations for PHP 8.4. |
 | [#143](https://github.com/platz1de/EasyEdit/issues/143) | Closed | Set failed because of PacketSerializer. The maintainer suspected a duplicate of #134. | M3 · Check against the target Axolotl-PM and PHP versions. |
 | [#144](https://github.com/platz1de/EasyEdit/issues/144) | Closed | PacketSerializer was missing. The maintainer identified a duplicate of #134. | M3 · Check against the target Axolotl-PM and PHP versions. |

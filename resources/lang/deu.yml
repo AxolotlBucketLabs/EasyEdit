@@ -42,6 +42,7 @@ pattern-invalid: "§cDas eingegebene Muster ist fehlerhaft:\n{message}"
 
 #Args: {time} {changed}
 blocks-set: "{changed} Blöcke wurden in {time}s gesetzt"
+biomes-set: "{changed} Biompositionen wurden in {time}s aktualisiert"
 blocks-copied: "{changed} Blöcke wurden in {time}s kopiert"
 blocks-pasted: "{changed} Blöcke wurden in {time}s eingefügt"
 blocks-rotated: "{changed} Blöcke wurden in {time}s gedreht"

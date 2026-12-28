@@ -1,0 +1,15 @@
+{"op":"spawn","args":{"name":"EasyBiome"}}
+{"op":"op","player":"EasyBiome"}
+{"op":"script","args":{"file":"easyedit-biome.php","params":{"action":"setup"}}}
+{"op":"chat","player":"EasyBiome","args":{"message":"//pos1 271 90 271"}}
+{"op":"chat","player":"EasyBiome","args":{"message":"//pos2 272 91 271"}}
+{"op":"chat","player":"EasyBiome","args":{"message":"//biome 2"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-biome.php","params":{"action":"set"}}}
+{"op":"script","args":{"file":"easyedit-biome.php","params":{"action":"persist"}}}
+{"op":"chat","player":"EasyBiome","args":{"message":"//undo"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-biome.php","params":{"action":"undone"}}}
+{"op":"chat","player":"EasyBiome","args":{"message":"//redo"}}
+{"op":"wait","args":{"ticks":40}}
+{"op":"script","args":{"file":"easyedit-biome.php","params":{"action":"set"}}}

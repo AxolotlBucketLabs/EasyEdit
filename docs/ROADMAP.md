@@ -46,7 +46,7 @@ Independent changes are committed locally on `main`. Fork changes are adapted to
 
 ## M6 — Features requiring design
 
-- [ ] #84, #119 and #141 request biome editing. Design vertical biome storage, undo/redo, client synchronization and save/reload. The current history primarily tracks blocks.
+- [x] `//biome <id>` implements #84, #119 and #141 for registered biome IDs. History stores changed positions and their previous biome, including Y. Undo/redo use full chunk updates for biome changes. A disposable-server test checks vertical and chunk boundaries, adjacent data, a chest inventory, and save/reload. Real Bedrock rendering remains unverified.
 - [ ] #24 and #93 request `//fix`. Define the blocks to repair, mapping rules and a preview before changing the world.
 - [ ] #101 requests an API for other plugins. Define world access, task lifecycle, cancellation and API stability.
 

@@ -43,6 +43,7 @@ pattern-invalid: "§cThe pattern you entered is invalid:\n{message}"
 
 #Args: {time} {changed}
 blocks-set: "{changed} blocks were set in {time}s"
+biomes-set: "{changed} biome positions were updated in {time}s"
 blocks-copied: "{changed} blocks were copied in {time}s"
 blocks-pasted: "{changed} blocks were pasted in {time}s"
 blocks-rotated: "{changed} blocks were rotated in {time}s"

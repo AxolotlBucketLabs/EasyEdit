@@ -42,6 +42,7 @@ pattern-invalid: "§cPola yang anda masukkan tidak valid:\n{message}"
 
 #Args: {time} {changed}
 blocks-set: "{changed} block ditetapkan dalam {time} detik"
+biomes-set: "{changed} posisi bioma diperbarui dalam {time} detik"
 blocks-copied: "{changed} block disalin dalam {time} detik"
 blocks-pasted: "{changed} block ditempel dalam {time} detik"
 blocks-rotated: "{changed} block dirotasi dalam {time} detik "

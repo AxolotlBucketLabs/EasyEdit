@@ -18,6 +18,17 @@ abstract class BlockListSelection extends Selection implements BlockListSelectio
 	 * @var CompoundTag[]
 	 */
 	private array $tiles = [];
+	private ?BiomeChanges $biomes = null;
+
+	public function addBiome(int $x, int $y, int $z, int $biome): void
+	{
+		($this->biomes ??= new BiomeChanges())->add($x, $y, $z, $biome);
+	}
+
+	public function getBiomes(): ?BiomeChanges
+	{
+		return $this->biomes;
+	}
 
 	/**
 	 * @param int  $x
@@ -67,6 +78,7 @@ abstract class BlockListSelection extends Selection implements BlockListSelectio
 	{
 		parent::putData($stream);
 		$stream->putCompounds($this->tiles);
+		($this->biomes ?? new BiomeChanges())->putData($stream);
 	}
 
 	/**
@@ -76,17 +88,19 @@ abstract class BlockListSelection extends Selection implements BlockListSelectio
 	{
 		parent::parseData($stream);
 		$this->tiles = $stream->getCompounds();
+		$this->biomes = BiomeChanges::readFrom($stream);
 	}
 
 	public function free(): void
 	{
 		$this->tiles = [];
+		$this->biomes = null;
 	}
 
 	abstract public function createSafeClone(): BlockListSelection;
 
 	public function containsData(): bool
 	{
-		return count($this->tiles) > 0;
+		return count($this->tiles) > 0 || ($this->biomes?->count() ?? 0) > 0;
 	}
 }

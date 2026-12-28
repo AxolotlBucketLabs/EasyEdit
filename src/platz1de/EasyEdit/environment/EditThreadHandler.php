@@ -23,9 +23,9 @@ use platz1de\EasyEdit\world\ReferencedChunkManager;
  */
 class EditThreadHandler extends ThreadEnvironmentHandler
 {
-	public function submitResultingChunks(ChunkController $controller): void
+	public function submitResultingChunks(ChunkController $controller, bool $fullChunks = false): void
 	{
-		if (!$controller instanceof InjectingSubChunkController) {
+		if ($fullChunks || !$controller instanceof InjectingSubChunkController) {
 			$injections = [];
 		} else {
 			$injections = array_map(static function (InjectingData $injection) {

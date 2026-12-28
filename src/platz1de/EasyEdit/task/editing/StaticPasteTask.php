@@ -71,6 +71,9 @@ class StaticPasteTask extends SelectionEditTask
 			}, $this->context);
 		}
 		yield new RawShapeConstructor(function (int $chunk) use ($handler, $selection): void {
+			foreach ($selection->getBiomes()?->forChunk($chunk) ?? [] as [$x, $y, $z, $biome]) {
+				$handler->changeBiome($x, $y, $z, $biome);
+			}
 			$min = VectorUtils::getChunkPosition($chunk);
 			$max = $min->add(15, World::Y_MAX - World::Y_MIN - 1, 15);
 			foreach ($selection->getTiles($min, $max) as $tile) {

@@ -8,6 +8,7 @@ use platz1de\EasyEdit\session\Session;
 use pocketmine\block\Block;
 use pocketmine\block\tile\Tile;
 use pocketmine\data\bedrock\block\BlockStateData;
+use pocketmine\world\biome\BiomeRegistry;
 
 class BlockInfoTool
 {
@@ -26,7 +27,11 @@ class BlockInfoTool
 		$java = BlockParser::toStateString(BlockStateConvertor::bedrockToJava(BlockParser::fromStateString($java, BlockStateData::CURRENT_VERSION)));
 		$position = $block->getPosition();
 		$world = $position->getWorld();
-		$biome = $world->getBiome($position->getFloorX(), $position->getFloorY(), $position->getFloorZ());
+		$x = $position->getFloorX();
+		$y = $position->getFloorY();
+		$z = $position->getFloorZ();
+		$chunk = $world->loadChunk($x >> 4, $z >> 4);
+		$biome = $chunk === null ? $world->getBiome($x, $y, $z) : BiomeRegistry::getInstance()->getBiome($chunk->getBiomeId($x & 15, $y, $z & 15));
 		$session->sendMessage("block-info", [
 			"{state}" => $state,
 			"{id}" => (string) $block->getTypeId(),

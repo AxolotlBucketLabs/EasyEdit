@@ -42,6 +42,7 @@ pattern-invalid: "§cEl patrón introducido no es válido:\n{message}"
 
 #Args: {time} {changed}
 blocks-set: "{changed} bloques se fijaron en {time}s"
+biomes-set: "Se actualizaron {changed} posiciones de bioma en {time}s"
 blocks-copied: "{changed} bloques se copiaron en {time}s"
 blocks-pasted: "{changed} bloques se pegaron en {time}s"
 blocks-rotated: "{changed} bloques se rotaron en {time}s"

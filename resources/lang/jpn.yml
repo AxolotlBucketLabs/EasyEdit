@@ -42,6 +42,7 @@ pattern-invalid: "§cパターンが無効です:\n{message}"
 
 #Args: {time} {changed}
 blocks-set: "{changed} ブロックを {time} 秒で設置しました"
+biomes-set: "{changed} 箇所のバイオームを {time} 秒で更新しました"
 blocks-copied: "{changed} ブロックを {time} 秒でコピーしました"
 blocks-pasted: "{changed} ブロックを {time} 秒でペーストしました"
 blocks-rotated: "{changed} ブロックを {time} 秒で回転しました"

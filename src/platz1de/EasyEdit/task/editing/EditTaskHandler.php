@@ -14,11 +14,14 @@ use platz1de\EasyEdit\world\ChunkInformation;
 use platz1de\EasyEdit\world\ReferencedChunkManager;
 use pocketmine\block\tile\Tile;
 use pocketmine\nbt\tag\CompoundTag;
+use pocketmine\world\World;
 
 class EditTaskHandler
 {
 	private ChunkController $origin; //Read-only
 	private ChunkController $result; //Write-only
+	private bool $hasBiomeChanges = false;
+	private int $changedBiomes = 0;
 
 	/**
 	 * @param BlockListSelection $changes Saves made changes, used for undoing
@@ -49,7 +52,7 @@ class EditTaskHandler
 	 */
 	public function getChangedBlockCount(): int
 	{
-		return $this->result->getWrittenBlockCount();
+		return $this->result->getWrittenBlockCount() + $this->changedBiomes;
 	}
 
 	/**
@@ -79,7 +82,8 @@ class EditTaskHandler
 
 	public function finish(): void
 	{
-		EasyEdit::getEnv()->submitResultingChunks($this->result);
+		EasyEdit::getEnv()->submitResultingChunks($this->result, $this->hasBiomeChanges);
+		$this->hasBiomeChanges = false;
 		$this->origin->reset();
 		$this->result->reset();
 	}
@@ -136,6 +140,21 @@ class EditTaskHandler
 	public function getTile(int $x, int $y, int $z): ?CompoundTag
 	{
 		return $this->origin->getTile($x, $y, $z);
+	}
+
+	public function changeBiome(int $x, int $y, int $z, int $biome): void
+	{
+		$this->origin->moveTo($x, $y, $z);
+		$old = $this->origin->currentChunk->getChunk()->getBiomeId($x & 15, $y, $z & 15);
+		if ($old === $biome) {
+			return;
+		}
+		$this->changes->addBiome($x, $y, $z, $old);
+		$chunk = $this->result->getManager()->getChunk(World::chunkHash($x >> 4, $z >> 4));
+		$chunk->use();
+		$chunk->getChunk()->setBiomeId($x & 15, $y, $z & 15, $biome);
+		$this->hasBiomeChanges = true;
+		++$this->changedBiomes;
 	}
 
 	/**

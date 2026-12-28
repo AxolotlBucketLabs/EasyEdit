@@ -68,7 +68,7 @@ abstract class ChunkManagedBlockList extends BlockListSelection
 	 */
 	public function getNeededChunks(): array
 	{
-		$chunks = [];
+		$chunks = $this->getBiomes()?->getChunks() ?? [];
 		for ($x = $this->pos1->x >> 4; $x <= $this->pos2->x >> 4; $x++) {
 			for ($z = $this->pos1->z >> 4; $z <= $this->pos2->z >> 4; $z++) {
 				$chunk = World::chunkHash($x, $z);
@@ -81,7 +81,7 @@ abstract class ChunkManagedBlockList extends BlockListSelection
 				}
 			}
 		}
-		return $chunks;
+		return array_values(array_unique($chunks));
 	}
 
 	/**
