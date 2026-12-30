@@ -1,0 +1,32 @@
+{"op": "spawn", "args": {"name": "EasyConnections"}}
+{"op": "op", "player": "EasyConnections"}
+{"op": "script", "args": {"file": "easyedit-connected-rotation.php", "params": {"action": "source", "stage": 0}}}
+{"op": "chat", "player": "EasyConnections", "args": {"message": "//pos1 256 90 256"}}
+{"op": "chat", "player": "EasyConnections", "args": {"message": "//pos2 258 90 256"}}
+{"op": "chat", "player": "EasyConnections", "args": {"message": "//copy"}}
+{"op": "wait", "args": {"ticks": 60}}
+{"op": "chat", "player": "EasyConnections", "args": {"message": "//rotate"}}
+{"op": "wait", "args": {"ticks": 60}}
+{"op": "script", "args": {"file": "easyedit-connected-rotation.php", "params": {"action": "target", "stage": 0}}}
+{"op": "chat", "player": "EasyConnections", "args": {"message": "//paste"}}
+{"op": "wait", "args": {"ticks": 80}}
+{"op": "script", "args": {"file": "easyedit-connected-rotation.php", "params": {"action": "check", "stage": 0}}}
+{"op": "chat", "player": "EasyConnections", "args": {"message": "//flip x"}}
+{"op": "wait", "args": {"ticks": 60}}
+{"op": "script", "args": {"file": "easyedit-connected-rotation.php", "params": {"action": "target", "stage": 1}}}
+{"op": "chat", "player": "EasyConnections", "args": {"message": "//paste"}}
+{"op": "wait", "args": {"ticks": 80}}
+{"op": "script", "args": {"file": "easyedit-connected-rotation.php", "params": {"action": "check", "stage": 1}}}
+{"op": "chat", "player": "EasyConnections", "args": {"message": "//flip z"}}
+{"op": "wait", "args": {"ticks": 60}}
+{"op": "script", "args": {"file": "easyedit-connected-rotation.php", "params": {"action": "target", "stage": 2}}}
+{"op": "chat", "player": "EasyConnections", "args": {"message": "//paste"}}
+{"op": "wait", "args": {"ticks": 80}}
+{"op": "script", "args": {"file": "easyedit-connected-rotation.php", "params": {"action": "check", "stage": 2}}}
+{"op": "chat", "player": "EasyConnections", "args": {"message": "//flip y"}}
+{"op": "wait", "args": {"ticks": 60}}
+{"op": "script", "args": {"file": "easyedit-connected-rotation.php", "params": {"action": "target", "stage": 3}}}
+{"op": "chat", "player": "EasyConnections", "args": {"message": "//paste"}}
+{"op": "wait", "args": {"ticks": 80}}
+{"op": "script", "args": {"file": "easyedit-connected-rotation.php", "params": {"action": "check", "stage": 3}}}
+{"op": "reset"}

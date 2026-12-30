@@ -4,6 +4,10 @@ This file tracks changes to the AxolotlBucketLabs fork. The original release his
 
 ## Unreleased
 
+### Fixed
+
+- Preserve fence and other horizontal connection states when rotating or flipping selections.
+
 ## 3.2.0
 
 ### Added

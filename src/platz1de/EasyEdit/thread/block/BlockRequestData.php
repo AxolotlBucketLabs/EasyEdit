@@ -14,12 +14,13 @@ class BlockRequestData extends OutputData
 	 * @param bool                   $type
 	 * @param bool                   $suppress
 	 * @param bool                   $full
+	 * @param int|null               $connectionTransform
 	 */
-	public function __construct(private array $states, private bool $type, private bool $suppress = false, private bool $full = false) {}
+	public function __construct(private array $states, private bool $type, private bool $suppress = false, private bool $full = false, private ?int $connectionTransform = null) {}
 
 	public function handle(): void
 	{
-		BlockStateTranslationManager::handleStateToRuntime($this->states, $this->type, $this->suppress, $this->full);
+		BlockStateTranslationManager::handleStateToRuntime($this->states, $this->type, $this->suppress, $this->full, $this->connectionTransform);
 	}
 
 	public function putData(ExtendedBinaryStream $stream): void
@@ -41,6 +42,10 @@ class BlockRequestData extends OutputData
 		}
 		$stream->putBool($this->suppress);
 		$stream->putBool($this->full);
+		$stream->putBool($this->connectionTransform !== null);
+		if ($this->connectionTransform !== null) {
+			$stream->putInt($this->connectionTransform);
+		}
 	}
 
 	public function parseData(ExtendedBinaryStream $stream): void
@@ -53,5 +58,6 @@ class BlockRequestData extends OutputData
 		$this->states = $states;
 		$this->suppress = $stream->getBool();
 		$this->full = $stream->getBool();
+		$this->connectionTransform = $stream->getBool() ? $stream->getInt() : null;
 	}
 }

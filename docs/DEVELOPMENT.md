@@ -41,6 +41,7 @@ golem --data C:/path/to/GolemAgent-data --input tests/golem/edit-history.jsonl
 ```
 
 The other JSONL files cover selection, masks, clipboard transforms, generation, schematics, permissions and history. Restart scenarios require stopping the disposable server and removing or reinstalling EasyEdit between the corresponding files. Start with a fresh world when comparing benchmark variants.
+Run [connected rotation](../tests/golem/connected-rotation.jsonl) to check fence, wall and gate states after rotation and flips.
 
 Disable server crash submission with `auto-report.enabled: false` in the test server's `pocketmine.yml`. Disable anonymous statistics and automatic updates there if the server should make no such requests.
 

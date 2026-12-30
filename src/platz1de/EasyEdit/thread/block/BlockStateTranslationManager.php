@@ -7,10 +7,13 @@ use platz1de\EasyEdit\EasyEdit;
 use platz1de\EasyEdit\task\CancelException;
 use platz1de\EasyEdit\thread\EditThread;
 use pocketmine\block\RuntimeBlockStateRegistry;
+use pocketmine\block\utils\HorizontalConnectable;
 use pocketmine\data\bedrock\block\BlockStateData;
 use pocketmine\data\bedrock\block\BlockStateDeserializeException;
 use pocketmine\data\bedrock\block\BlockStateSerializeException;
 use pocketmine\data\bedrock\block\convert\UnsupportedBlockStateException;
+use pocketmine\math\Axis;
+use pocketmine\math\Facing;
 use pocketmine\world\format\io\GlobalBlockStateHandlers;
 
 /**
@@ -21,6 +24,8 @@ use pocketmine\world\format\io\GlobalBlockStateHandlers;
 class BlockStateTranslationManager
 {
 	private static ?BlockInputData $request;
+
+	public const ROTATE_CONNECTIONS = -1;
 
 	/**
 	 * @param BlockStateData[] $states
@@ -76,6 +81,41 @@ class BlockStateTranslationManager
 		return $res;
 	}
 
+	/**
+	 * Transform connection flags using runtime states, since Bedrock serialization
+	 * can omit them for fences and other horizontally connected blocks.
+	 *
+	 * @param int[] $ids
+	 * @return array<int, int>
+	 * @throws CancelException
+	 */
+	public static function requestConnections(array $ids, int $transform): array
+	{
+		if (!in_array($transform, [self::ROTATE_CONNECTIONS, Axis::X, Axis::Y, Axis::Z], true)) {
+			throw new InvalidArgumentException("Invalid connection transform");
+		}
+		if ($ids === []) {
+			return [];
+		}
+		self::$request = null;
+		EditThread::getInstance()->sendOutput(new BlockRequestData(array_combine($ids, $ids), false, false, false, $transform));
+		while (self::waitingForResponse()) {
+			EditThread::getInstance()->waitForData();
+		}
+		$request = self::takeResponse();
+		if (!$request->isRuntime()) {
+			throw new BlockStateSerializeException("Expected runtime IDs, got block states");
+		}
+		$result = [];
+		foreach ($request->getStates() as $key => $state) {
+			if (!is_int($key) || !is_int($state)) {
+				throw new BlockStateSerializeException("Invalid connection transform response");
+			}
+			$result[$key] = $state;
+		}
+		return $result;
+	}
+
 	private static function takeResponse(): BlockInputData
 	{
 		$request = self::$request ?? throw new BlockStateSerializeException("Missing block state response");
@@ -108,12 +148,13 @@ class BlockStateTranslationManager
 	private static array $done;
 	private static bool $toRuntime;
 	private static bool $suppress;
+	private static ?int $connectionTransform;
 
 	/**
 	 * @param BlockStateData[]|int[] $states
 	 * @param bool                   $type Whether to convert to runtime or block state
 	 */
-	public static function handleStateToRuntime(array $states, bool $type, bool $suppress, bool $full): void
+	public static function handleStateToRuntime(array $states, bool $type, bool $suppress, bool $full, ?int $connectionTransform = null): void
 	{
 		if (self::$isRunning) { //probably from a request before the thread crashed
 			EasyEdit::getInstance()->getLogger()->warning("BlockStateTranslationManager is already running");
@@ -121,7 +162,8 @@ class BlockStateTranslationManager
 		if ($full && $states !== []) {
 			throw new InvalidArgumentException("Full block state data can only be requested for empty states");
 		}
-		self::$toRuntime = $type;
+		self::$toRuntime = $connectionTransform !== null || $type;
+		self::$connectionTransform = $connectionTransform;
 		self::$suppress = $suppress;
 		self::$missing = $full ? null : $states;
 		self::$done = [];
@@ -147,7 +189,32 @@ class BlockStateTranslationManager
 				break;
 			}
 
-			if (self::$toRuntime) {
+			if (self::$connectionTransform !== null) {
+				if (!is_int($state)) {
+					throw new InvalidArgumentException("Expected a runtime block state ID");
+				}
+				$block = RuntimeBlockStateRegistry::getInstance()->fromStateId($state);
+				if ($block instanceof HorizontalConnectable) {
+					$connections = [];
+					foreach (Facing::HORIZONTAL as $face) {
+						$connections[$face] = $block->isConnectedAt($face);
+					}
+					foreach ($connections as $face => $connected) {
+						$target = match (self::$connectionTransform) {
+							self::ROTATE_CONNECTIONS => match ($face) {
+								Facing::NORTH => Facing::EAST, Facing::EAST => Facing::SOUTH,
+								Facing::SOUTH => Facing::WEST, Facing::WEST => Facing::NORTH,
+							},
+							Axis::X => $face === Facing::EAST || $face === Facing::WEST ? Facing::opposite($face) : $face,
+							Axis::Y => $face,
+							Axis::Z => $face === Facing::NORTH || $face === Facing::SOUTH ? Facing::opposite($face) : $face,
+							default => throw new InvalidArgumentException("Invalid connection transform")
+						};
+						$block->setConnectedAt($target, $connected);
+					}
+					self::$done[$key] = $block->getStateId();
+				}
+			} elseif (self::$toRuntime) {
 				/** @var BlockStateData $state */
 				try {
 					$state = GlobalBlockStateHandlers::getUpgrader()->getBlockStateUpgrader()->upgrade($state);

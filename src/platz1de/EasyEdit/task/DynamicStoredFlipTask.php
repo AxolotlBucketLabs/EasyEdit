@@ -52,6 +52,9 @@ class DynamicStoredFlipTask extends ExecutableTask
 			$palette[$key] = BlockRotationManipulator::flip($this->axis, $state);
 		}
 		$map = $palette === [] ? [] : BlockStateTranslationManager::requestRuntimeId($palette);
+		foreach (BlockStateTranslationManager::requestConnections(array_keys($palette), $this->axis) as $id => $state) {
+			$map[$id] = $state;
+		}
 
 		//TODO: Add a less wasteful way to copy a selection properly
 		$flipped = $selection->createSafeClone();

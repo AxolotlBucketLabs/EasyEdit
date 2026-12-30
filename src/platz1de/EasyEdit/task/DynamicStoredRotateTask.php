@@ -50,6 +50,9 @@ class DynamicStoredRotateTask extends ExecutableTask
 			$palette[$key] = BlockRotationManipulator::rotate($state);
 		}
 		$map = $palette === [] ? [] : BlockStateTranslationManager::requestRuntimeId($palette);
+		foreach (BlockStateTranslationManager::requestConnections(array_keys($palette), BlockStateTranslationManager::ROTATE_CONNECTIONS) as $id => $state) {
+			$map[$id] = $state;
+		}
 
 		$rotated = $selection->createSafeClone();
 		$rotated->free();
