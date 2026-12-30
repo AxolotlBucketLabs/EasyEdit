@@ -2,7 +2,7 @@
 
 This file tracks changes to the AxolotlBucketLabs fork. The original release history is included below.
 
-## Unreleased
+## 3.2.1
 
 ### Fixed
 
